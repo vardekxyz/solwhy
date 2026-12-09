@@ -1,7 +1,9 @@
 //! The work behind each command, returning data. The terminal renderer and the
 //! MCP server both call these.
 
+use std::collections::BTreeMap;
 use std::path::PathBuf;
+use std::sync::Mutex;
 
 use anyhow::{Context, Result, bail};
 use serde_json::{Value, json};
@@ -68,10 +70,30 @@ pub fn exit_code(r: &Report) -> u8 {
     }
 }
 
+/// IDL lookups cached for the life of the process, keyed by RPC host and
+/// program. Matters for `solwhy mcp`, which answers many calls; misses are
+/// cached too, but RPC errors are not.
+static IDL_CACHE: Mutex<BTreeMap<(String, String), Option<catalog::CatalogFile>>> =
+    Mutex::new(BTreeMap::new());
+const IDL_CACHE_MAX: usize = 512;
+
 fn idl_lookup(rpc: &Rpc) -> impl Fn(&str) -> Option<catalog::CatalogFile> + '_ {
-    move |p: &str| match idl::fetch(rpc, p) {
-        Ok(Some(f)) => Some(idl::catalog_from_idl(p, &f)),
-        _ => None,
+    move |p: &str| {
+        let key = (rpc.host(), p.to_string());
+        if let Some(hit) = IDL_CACHE.lock().ok().and_then(|c| c.get(&key).cloned()) {
+            return hit;
+        }
+        let found = match idl::fetch(rpc, p) {
+            Ok(found) => found.map(|f| idl::catalog_from_idl(p, &f)),
+            Err(_) => return None,
+        };
+        if let Ok(mut c) = IDL_CACHE.lock() {
+            if c.len() >= IDL_CACHE_MAX {
+                c.clear();
+            }
+            c.insert(key, found.clone());
+        }
+        found
     }
 }
 
@@ -220,14 +242,19 @@ pub fn lookup_err(program: &str, code: &str, o: &Opts) -> Result<Value> {
     });
     if hit.is_none() && !o.no_idl {
         let rpc = Rpc::new(rpc_url(&o.rpc));
-        if let Ok(Some(f)) = idl::fetch(&rpc, &program) {
-            let cat = idl::catalog_from_idl(&program, &f);
+        if let Some(cat) = idl_lookup(&rpc)(&program) {
+            let at = cat
+                .source
+                .as_deref()
+                .and_then(|s| s.rsplit(" at ").next())
+                .unwrap_or("on-chain")
+                .to_string();
             hit = cat
                 .errors
                 .iter()
                 .find(|e| e.code == code)
                 .cloned()
-                .map(|e| (e, format!("idl:{}", f.address)));
+                .map(|e| (e, format!("idl:{at}")));
         }
     }
     if hit.is_none() && (100..6000).contains(&code) {

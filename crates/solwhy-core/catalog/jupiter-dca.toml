@@ -1,0 +1,239 @@
+program = "DCA265Vj8a9CEuX1eb1LWRnDT7uK6q1xMipnNyatn23M"
+name = "Jupiter DCA"
+anchor = true
+source = "on-chain IDL (anchor-idl) at DxEPUzEaJVCjQDZRbqVcBXb5ZpB8bJr3S1G6HBtRMGxF"
+
+[[errors]]
+code = 6000
+name = "InvalidAmount"
+message = "Invalid deposit amount"
+
+[[errors]]
+code = 6001
+name = "InvalidCycleAmount"
+message = "Invalid deposit amount"
+
+[[errors]]
+code = 6002
+name = "InvalidPair"
+message = "Invalid pair"
+
+[[errors]]
+code = 6003
+name = "TooFrequent"
+message = "Too frequent DCA cycle"
+
+[[errors]]
+code = 6004
+name = "InvalidMinPrice"
+message = "Minimum price constraint must be greater than 0"
+
+[[errors]]
+code = 6005
+name = "InvalidMaxPrice"
+message = "Maximum price constraint must be greater than 0"
+
+[[errors]]
+code = 6006
+name = "InAmountInsufficient"
+message = "In amount needs to be more than in amount per cycle"
+
+[[errors]]
+code = 6007
+name = "Unauthorized"
+message = "Wrong user"
+
+[[errors]]
+code = 6008
+name = "NoInATA"
+message = "inAta not passed in"
+
+[[errors]]
+code = 6009
+name = "NoUserInATA"
+message = "userInAta not passed in"
+
+[[errors]]
+code = 6010
+name = "NoOutATA"
+message = "outAta not passed in"
+
+[[errors]]
+code = 6011
+name = "NoUserOutATA"
+message = "userOutAta not passed in"
+
+[[errors]]
+code = 6012
+name = "InsufficientBalanceInProgram"
+message = "Trying to withdraw more than available"
+
+[[errors]]
+code = 6013
+name = "InvalidDepositAmount"
+message = "Deposit should be more than 0"
+
+[[errors]]
+code = 6014
+name = "UserInsufficientBalance"
+message = "User has insufficient balance"
+
+[[errors]]
+code = 6015
+name = "UnauthorizedKeeper"
+message = "Unauthorized Keeper"
+
+[[errors]]
+code = 6016
+name = "UnrecognizedProgram"
+message = "Unrecognized Program"
+
+[[errors]]
+code = 6017
+name = "MathErrors"
+message = "Calculation errors"
+
+[[errors]]
+code = 6018
+name = "KeeperNotTimeToFill"
+message = "Not time to fill"
+
+[[errors]]
+code = 6019
+name = "OrderFillAmountWrong"
+message = "Order amount wrong"
+
+[[errors]]
+code = 6020
+name = "SwapOutAmountBelowMinimum"
+message = "Out amount below expectations"
+
+[[errors]]
+code = 6021
+name = "WrongAdmin"
+message = "Wrong admin"
+
+[[errors]]
+code = 6022
+name = "MathOverflow"
+message = "Overflow in arithmetic operation"
+
+[[errors]]
+code = 6023
+name = "AddressMismatch"
+message = "Address Mismatch"
+
+[[errors]]
+code = 6024
+name = "ProgramMismatch"
+message = "Program Mismatch"
+
+[[errors]]
+code = 6025
+name = "IncorrectRepaymentAmount"
+message = "Incorrect Repayment Amount"
+
+[[errors]]
+code = 6026
+name = "CannotBorrowBeforeRepay"
+message = "Cannot Borrow Before Repay"
+
+[[errors]]
+code = 6027
+name = "NoRepaymentInstructionFound"
+message = "No Repayment Found"
+
+[[errors]]
+code = 6028
+name = "MissingSwapInstructions"
+message = "Missing Swap Instruction"
+
+[[errors]]
+code = 6029
+name = "UnexpectedSwapProgram"
+message = "Expected Instruction to use Jupiter Swap Program"
+
+[[errors]]
+code = 6030
+name = "InvalidSwapMint"
+message = "Invalid Swap Mint"
+
+[[errors]]
+code = 6031
+name = "UnknownInstruction"
+message = "Unknown Instruction"
+
+[[errors]]
+code = 6032
+name = "MissingRepayInstructions"
+message = "Missing Repay Instruction"
+
+[[errors]]
+code = 6033
+name = "KeeperShortchanged"
+message = "Keeper Shortchanged"
+
+[[errors]]
+code = 6034
+name = "WrongSwapOutAccount"
+message = "Jup Swap to Wrong Out Account"
+
+[[errors]]
+code = 6035
+name = "WrongTransferAmount"
+message = "Transfer amount should be exactly account balance"
+
+[[errors]]
+code = 6036
+name = "InsufficientBalanceForRent"
+message = "Insufficient balance for rent"
+
+[[errors]]
+code = 6037
+name = "UnexpectedSolBalance"
+message = "Unexpected SOL amount in intermediate account"
+
+[[errors]]
+code = 6038
+name = "InsufficientWsolForTransfer"
+message = "Too little WSOL to perform transfer"
+
+[[errors]]
+code = 6039
+name = "MissedInstruction"
+message = "Did not call initiate_flash_fill"
+
+[[errors]]
+code = 6040
+name = "WrongProgram"
+message = "Did not call this program's initiate_flash_fill"
+
+[[errors]]
+code = 6041
+name = "BalanceNotZero"
+message = "Can't close account with balance"
+
+[[errors]]
+code = 6042
+name = "UnexpectedWSOLLeftover"
+message = "Should not have WSOL leftover in DCA out-token account"
+
+[[errors]]
+code = 6043
+name = "IntermediateAccountNotSet"
+message = "Should pass in a WSOL intermediate account when transferring SOL"
+
+[[errors]]
+code = 6044
+name = "UnexpectedSwapInstruction"
+message = "Did not call jup swap"
+
+[[errors]]
+code = 6045
+name = "SwapOutLessThanUserMinimum"
+message = "Expect more from swap"
+
+[[errors]]
+code = 6046
+name = "SwapOutMoreThanUserMaximum"
+message = "Expect less from swap"

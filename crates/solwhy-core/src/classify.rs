@@ -203,7 +203,22 @@ pub fn class_from_text(name: &str, message: &str) -> Option<Class> {
     ]) {
         return Some(Class::ComputeExhausted);
     }
-    if has(&["stale", "oracle", "confidence", "pricefeed", "pythprice"]) {
+    // "Oracle" alone is often a config or wrong-account error; only freshness,
+    // confidence and price-validity failures are a stale oracle.
+    if has(&[
+        "stale",
+        "confidence",
+        "pricefeed",
+        "pythprice",
+        "publishtime",
+        "publish time",
+        "pricediff",
+        "price diff",
+        "oracleprice",
+        "oracle price",
+        "pythstatus",
+        "pyth oracle status",
+    ]) {
         return Some(Class::StaleOracle);
     }
     if has(&[
@@ -253,13 +268,21 @@ pub fn class_from_text(name: &str, message: &str) -> Option<Class> {
         return Some(Class::AlreadyInitialized);
     }
     if has(&[
-        "signer",
+        "missingsign",
+        "missing sign",
+        "mustsign",
+        "must sign",
+        "must be signed",
+        "notsigner",
+        "not signer",
+        "not a signer",
         "signature",
-        "unauthorized",
-        "invalidauthority",
-        "authority",
     ]) {
         return Some(Class::MissingSignature);
+    }
+    // A wrong authority, admin or signer account is the wrong account, not a missing signature.
+    if has(&["unauthorized", "authority", "signer", "admin", "oracle"]) {
+        return Some(Class::ConstraintMismatch);
     }
     if has(&[
         "constraint",
@@ -289,6 +312,53 @@ fn normalize(name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn wrong_authority_is_not_a_missing_signature() {
+        let c = |n: &str, m: &str| class_from_text(n, m);
+        assert_eq!(
+            c(
+                "InvalidFreezeAuthority",
+                "Pool token mint has a freeze authority"
+            ),
+            Some(Class::ConstraintMismatch)
+        );
+        assert_eq!(
+            c("Unauthorized", "Wrong user"),
+            Some(Class::ConstraintMismatch)
+        );
+        assert_eq!(
+            c(
+                "LeafAuthorityMustSign",
+                "Tx must be signed by leaf owner or leaf delegate"
+            ),
+            Some(Class::MissingSignature)
+        );
+        assert_eq!(
+            c("MissingRequiredSignature", ""),
+            Some(Class::MissingSignature)
+        );
+    }
+
+    #[test]
+    fn only_freshness_and_price_failures_are_stale_oracle() {
+        let c = |n: &str, m: &str| class_from_text(n, m);
+        assert_eq!(
+            c("OracleStale", "an oracle is stale"),
+            Some(Class::StaleOracle)
+        );
+        assert_eq!(
+            c("InvalidPythStatus", "Pyth oracle status is not 'trading'"),
+            Some(Class::StaleOracle)
+        );
+        assert_eq!(
+            c(
+                "InvalidOracleTypes",
+                "Cannot combine two oracles of different providers"
+            ),
+            Some(Class::ConstraintMismatch)
+        );
+    }
 
     #[test]
     fn replay_guards_are_already_processed() {

@@ -1,0 +1,164 @@
+program = "LanMV9sAd7wArD4vJFi2qDdfnVhFxYSUg6eADduJ3uj"
+name = "Raydium LaunchLab"
+anchor = true
+source = "on-chain IDL (program-metadata) at 9VQi55u948cj5z2PYq97jceWs62zFkbbrsP38pS567Ww"
+
+[[errors]]
+code = 6000
+name = "NotApproved"
+message = "Not approved"
+
+[[errors]]
+code = 6001
+name = "InvalidOwner"
+message = "Input account owner is not the program address"
+
+[[errors]]
+code = 6002
+name = "InvalidInput"
+message = "InvalidInput"
+
+[[errors]]
+code = 6003
+name = "InputNotMatchCurveConfig"
+message = "The input params are not match with curve type in config"
+
+[[errors]]
+code = 6004
+name = "ExceededSlippage"
+message = "Exceeds desired slippage limit"
+
+[[errors]]
+code = 6005
+name = "PoolFunding"
+message = "Pool funding"
+
+[[errors]]
+code = 6006
+name = "PoolMigrated"
+message = "Pool migrated"
+
+[[errors]]
+code = 6007
+name = "MigrateTypeNotMatch"
+message = "Migrate type not match"
+
+[[errors]]
+code = 6008
+name = "MathOverflow"
+message = "Math overflow"
+
+[[errors]]
+code = 6009
+name = "NoAssetsToCollect"
+message = "No assets to collect"
+
+[[errors]]
+code = 6010
+name = "VestingRatioTooHigh"
+message = "Vesting ratio too high"
+
+[[errors]]
+code = 6011
+name = "VestingSettingEnded"
+message = "Vesting setting ended"
+
+[[errors]]
+code = 6012
+name = "VestingNotStarted"
+message = "Vesting not started"
+
+[[errors]]
+code = 6013
+name = "NoVestingSchedule"
+message = "No vesting schedule"
+
+[[errors]]
+code = 6014
+name = "InvalidPlatformInfo"
+message = "The platform info input is invalid"
+
+[[errors]]
+code = 6015
+name = "PoolNotMigrated"
+message = "Pool not migrated"
+
+[[errors]]
+code = 6016
+name = "InvalidCpSwapConfig"
+message = "The input cp swap config account is invalid"
+
+[[errors]]
+code = 6017
+name = "NoSupportExtension"
+message = "No support extension"
+
+[[errors]]
+code = 6018
+name = "NotEnoughRemainingAccounts"
+message = "Not enough remaining accounts"
+
+[[errors]]
+code = 6019
+name = "TransferFeeCalculateNotMatch"
+message = "TransferFee calculate not match"
+
+[[errors]]
+code = 6020
+name = "CurveParamIsNotExist"
+message = "Curve param is not exist"
+
+[[errors]]
+code = 6021
+name = "InvalidTotalLockedAmount"
+message = "Total locked amount must great or equal to the platform vesting share amount"
+
+[[errors]]
+code = 6022
+name = "InvalidPlatformAllowConfig"
+message = "Invalid platform allow config account"
+
+[[errors]]
+code = 6023
+name = "CalculateOverflow"
+message = "Calculation overflowed"
+
+[[errors]]
+code = 6024
+name = "InvalidPlatformCurveRule"
+message = "Invalid platform curve rule account"
+
+[[errors]]
+code = 6025
+name = "CurveParamNotMatchPlatformRule"
+message = "The curve param does not match any check group of the platform curve rule"
+
+[[errors]]
+code = 6026
+name = "CurveRuleGroupNotExist"
+message = "The curve rule group is not exist"
+
+[[errors]]
+code = 6027
+name = "CurveRuleGroupsExceeded"
+message = "The number of curve rule groups exceeds the limit"
+
+[[errors]]
+code = 6028
+name = "InvalidCurveRuleConstraint"
+message = "The curve rule constraint is invalid"
+
+[[errors]]
+code = 6029
+name = "InvalidCurveRuleAuthority"
+message = "The signer is neither the curve rule manager nor the platform admin"
+
+[[errors]]
+code = 6030
+name = "CurveRuleFieldNotSupportedByCurve"
+message = "The curve rule field is not supported by the curve of the global config"
+
+[[errors]]
+code = 6031
+name = "LamportsCalculateError"
+message = "Lamports calculate error"

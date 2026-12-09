@@ -50,11 +50,17 @@ $ solwhy sim tx.b64 --resim
 
 ## Install
 
+Prebuilt binaries for macOS, Linux and Windows are on [Releases](https://github.com/0xNyk/solwhy/releases). Each comes with a SHA-256 checksum and a GitHub build-provenance attestation:
+
 ```
-cargo install solwhy
+gh attestation verify solwhy-v0.1.1-<target>.tar.gz --repo 0xNyk/solwhy
 ```
 
-Or download a prebuilt binary for macOS, Linux or Windows from [Releases](https://github.com/0xNyk/solwhy/releases). Each one comes with a SHA-256 checksum and a GitHub build-provenance attestation (`gh attestation verify <file> --repo 0xNyk/solwhy`).
+From source (Rust 1.85 or newer):
+
+```
+cargo install --git https://github.com/0xNyk/solwhy --tag v0.1.1 solwhy
+```
 
 ## Usage
 
@@ -94,13 +100,14 @@ Built-in catalogs:
 - System
 - SPL Token, Token-2022, Associated Token Account
 - Anchor framework
-- Jupiter v6
-- Raydium AMM v4, CLMM, CPMM
+- Jupiter v6, DCA, Limit Order v2, Perpetuals
+- Raydium AMM v4, CLMM, CPMM, LaunchLab
 - Orca Whirlpool
-- Meteora DLMM, DAMM v2
-- Pump.fun, PumpSwap
-- Kamino Lend
-- marginfi v2
+- Meteora DLMM, DAMM v1, DAMM v2, Dynamic Bonding Curve
+- Pump.fun, PumpSwap, Pump fees
+- Lifinity v2, OpenBook v2
+- Kamino Lend, marginfi v2
+- Marinade, Squads v4, Metaplex Bubblegum
 
 ## Use it from an agent
 

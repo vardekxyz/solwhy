@@ -1,0 +1,159 @@
+program = "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ"
+name = "Pump fees"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 6hgWp61YgGzJ9QmvxyFtLnGfA8MYgx93Hby6fdq8gG31"
+
+[[errors]]
+code = 6000
+name = "UnauthorizedProgram"
+message = "Only Pump and PumpSwap programs can call this instruction"
+
+[[errors]]
+code = 6001
+name = "InvalidAdmin"
+message = "Invalid admin"
+
+[[errors]]
+code = 6002
+name = "NoFeeTiers"
+message = "No fee tiers provided"
+
+[[errors]]
+code = 6003
+name = "TooManyFeeTiers"
+message = "format"
+
+[[errors]]
+code = 6004
+name = "OffsetNotContinuous"
+message = "The offset should be <= fee_config.fee_tiers.len()"
+
+[[errors]]
+code = 6005
+name = "FeeTiersNotSorted"
+message = "Fee tiers must be sorted by market cap threshold (ascending)"
+
+[[errors]]
+code = 6006
+name = "InvalidFeeTotal"
+message = "Fee total must not exceed 10_000bps"
+
+[[errors]]
+code = 6007
+name = "InvalidSharingConfig"
+message = "Invalid Sharing Config"
+
+[[errors]]
+code = 6008
+name = "InvalidPool"
+message = "Invalid Pool"
+
+[[errors]]
+code = 6009
+name = "SharingConfigAdminRevoked"
+message = "Sharing config authority has been revoked - sharing config can only be updated once"
+
+[[errors]]
+code = 6010
+name = "NoShareholders"
+message = "No shareholders provided"
+
+[[errors]]
+code = 6011
+name = "TooManyShareholders"
+message = "format"
+
+[[errors]]
+code = 6012
+name = "DuplicateShareholder"
+message = "Duplicate shareholder address"
+
+[[errors]]
+code = 6013
+name = "NotEnoughRemainingAccounts"
+message = "Not enough remaining accounts"
+
+[[errors]]
+code = 6014
+name = "InvalidShareTotal"
+message = "Invalid share total - must equal 10_000 basis points"
+
+[[errors]]
+code = 6015
+name = "ShareCalculationOverflow"
+message = "Share calculation overflow"
+
+[[errors]]
+code = 6016
+name = "NotAuthorized"
+message = "The given account is not authorized to execute this instruction."
+
+[[errors]]
+code = 6017
+name = "ZeroShareNotAllowed"
+message = "Shareholder cannot have zero share"
+
+[[errors]]
+code = 6018
+name = "SharingConfigNotActive"
+message = "Fee sharing config is not active"
+
+[[errors]]
+code = 6019
+name = "AmmAccountsRequiredForGraduatedCoin"
+message = "AMM accounts are required for graduated coins"
+
+[[errors]]
+code = 6020
+name = "ShareholderAccountMismatch"
+message = "Remaining account key doesn't match shareholder address"
+
+[[errors]]
+code = 6021
+name = "FeatureDeactivated"
+message = "Feature is currently deactivated"
+
+[[errors]]
+code = 6022
+name = "UserIdTooLong"
+message = "User ID exceeds maximum length"
+
+[[errors]]
+code = 6023
+name = "DeprecatedInstruction"
+message = "Instruction is deprecated"
+
+[[errors]]
+code = 6024
+name = "FeeSharesAlreadyUpdated"
+message = "Reward split can only be updated once"
+
+[[errors]]
+code = 6025
+name = "MathOverflow"
+message = "Math overflow"
+
+[[errors]]
+code = 6026
+name = "InvalidBuybackIndex"
+message = "Invalid buybackindex"
+
+[[errors]]
+code = 6027
+name = "ClaimRateLimitExceeded"
+message = "Claim rate limit exceeded"
+
+[[errors]]
+code = 6028
+name = "InvalidFeeConfigAccount"
+message = "Account is not a valid FeeConfig for this instruction"
+
+[[errors]]
+code = 6029
+name = "AccountTypeNotSupported"
+message = "Account type not supported"
+
+[[errors]]
+code = 6030
+name = "InvalidMint"
+message = "Mint does not match quote mint"

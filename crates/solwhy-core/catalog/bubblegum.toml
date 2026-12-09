@@ -1,0 +1,204 @@
+program = "BGUMAp9Gq7iTEuizy4pqaxsTyUCBK68MDfK752saRPUY"
+name = "Metaplex Bubblegum"
+anchor = true
+source = "on-chain IDL (anchor-idl) at FkEqjp7yVqKgKr7CjkcmDYpD4KxjzFvsUAQeySTqQBVk"
+
+[[errors]]
+code = 6000
+name = "AssetOwnerMismatch"
+message = ""
+
+[[errors]]
+code = 6001
+name = "PublicKeyMismatch"
+message = ""
+
+[[errors]]
+code = 6002
+name = "HashingMismatch"
+message = ""
+
+[[errors]]
+code = 6003
+name = "UnsupportedSchemaVersion"
+message = ""
+
+[[errors]]
+code = 6004
+name = "CreatorShareTotalMustBe100"
+message = ""
+
+[[errors]]
+code = 6005
+name = "DuplicateCreatorAddress"
+message = ""
+
+[[errors]]
+code = 6006
+name = "CreatorDidNotVerify"
+message = "Creator did not verify the metadata"
+
+[[errors]]
+code = 6007
+name = "CreatorNotFound"
+message = ""
+
+[[errors]]
+code = 6008
+name = "NoCreatorsPresent"
+message = "No creators in creator Vec"
+
+[[errors]]
+code = 6009
+name = "CreatorHashMismatch"
+message = "Provided creator Vec must result in provided creator hash"
+
+[[errors]]
+code = 6010
+name = "DataHashMismatch"
+message = "Provided metadata must result in provided data hash"
+
+[[errors]]
+code = 6011
+name = "CreatorsTooLong"
+message = "Creators list too long"
+
+[[errors]]
+code = 6012
+name = "MetadataNameTooLong"
+message = ""
+
+[[errors]]
+code = 6013
+name = "MetadataSymbolTooLong"
+message = ""
+
+[[errors]]
+code = 6014
+name = "MetadataUriTooLong"
+message = ""
+
+[[errors]]
+code = 6015
+name = "MetadataBasisPointsTooHigh"
+message = "Basis points cannot exceed 10000"
+
+[[errors]]
+code = 6016
+name = "TreeAuthorityIncorrect"
+message = "Tree creator or tree delegate must sign."
+
+[[errors]]
+code = 6017
+name = "InsufficientMintCapacity"
+message = "Not enough unapproved mints left"
+
+[[errors]]
+code = 6018
+name = "NumericalOverflowError"
+message = ""
+
+[[errors]]
+code = 6019
+name = "IncorrectOwner"
+message = "r"
+
+[[errors]]
+code = 6020
+name = "CollectionCannotBeVerifiedInThisInstruction"
+message = ""
+
+[[errors]]
+code = 6021
+name = "CollectionNotFound"
+message = "Collection Not Found on Metadata"
+
+[[errors]]
+code = 6022
+name = "AlreadyVerified"
+message = ""
+
+[[errors]]
+code = 6023
+name = "AlreadyUnverified"
+message = ""
+
+[[errors]]
+code = 6024
+name = "UpdateAuthorityIncorrect"
+message = "Incorrect leaf metadata update authority."
+
+[[errors]]
+code = 6025
+name = "LeafAuthorityMustSign"
+message = "Tx must be signed by leaf owner or leaf delegate"
+
+[[errors]]
+code = 6026
+name = "CollectionMustBeSized"
+message = ""
+
+[[errors]]
+code = 6027
+name = "MetadataMintMismatch"
+message = "Metadata mint does not match collection mint"
+
+[[errors]]
+code = 6028
+name = "InvalidCollectionAuthority"
+message = ""
+
+[[errors]]
+code = 6029
+name = "InvalidDelegateRecord"
+message = ""
+
+[[errors]]
+code = 6030
+name = "CollectionMasterEditionAccountInvalid"
+message = "Edition account doesnt match collection"
+
+[[errors]]
+code = 6031
+name = "CollectionMustBeAUniqueMasterEdition"
+message = "Collection Must Be a Unique Master Edition v2"
+
+[[errors]]
+code = 6032
+name = "UnknownExternalError"
+message = "Could not convert to BubblegumError"
+
+[[errors]]
+code = 6033
+name = "DecompressionDisabled"
+message = "Decompression disabled for this tree."
+
+[[errors]]
+code = 6034
+name = "MissingCollectionMintAccount"
+message = "Missing collection mint account"
+
+[[errors]]
+code = 6035
+name = "MissingCollectionMetadataAccount"
+message = "Missing collection metadata account"
+
+[[errors]]
+code = 6036
+name = "CollectionMismatch"
+message = "Collection mismatch"
+
+[[errors]]
+code = 6037
+name = "MetadataImmutable"
+message = "Metadata not mutable"
+
+[[errors]]
+code = 6038
+name = "PrimarySaleCanOnlyBeFlippedToTrue"
+message = "Can only update primary sale to true"
+
+[[errors]]
+code = 6039
+name = "CreatorDidNotUnverify"
+message = "Creator did not unverify the metadata"

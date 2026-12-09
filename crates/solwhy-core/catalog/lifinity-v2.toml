@@ -1,0 +1,209 @@
+program = "2wT8Yq49kHgDzXuPxZSaeLaH1qbmGXtEyPy64bL7aD3c"
+name = "Lifinity v2"
+anchor = true
+source = "on-chain IDL (anchor-idl) at n5VzBjC1UwzrzZ2yH659maigGFNc2zto64VTrF7bee9"
+
+[[errors]]
+code = 6000
+name = "AlreadyInUse"
+message = "Swap account already in use"
+
+[[errors]]
+code = 6001
+name = "InvalidProgramAddress"
+message = "Invalid program address generated from bump seed and key"
+
+[[errors]]
+code = 6002
+name = "InvalidOwner"
+message = "Input account owner is not the program address"
+
+[[errors]]
+code = 6003
+name = "InvalidOutputOwner"
+message = "Output pool account owner cannot be the program address"
+
+[[errors]]
+code = 6004
+name = "ExpectedMint"
+message = "Deserialized account is not an SPL Token mint"
+
+[[errors]]
+code = 6005
+name = "ExpectedAccount"
+message = "Deserialized account is not an SPL Token account"
+
+[[errors]]
+code = 6006
+name = "EmptySupply"
+message = "Input token account empty"
+
+[[errors]]
+code = 6007
+name = "InvalidSupply"
+message = "Pool token mint has a non-zero supply"
+
+[[errors]]
+code = 6008
+name = "InvalidDelegate"
+message = "Token account has a delegate"
+
+[[errors]]
+code = 6009
+name = "InvalidInput"
+message = "InvalidInput"
+
+[[errors]]
+code = 6010
+name = "IncorrectSwapAccount"
+message = "Address of the provided swap token account is incorrect"
+
+[[errors]]
+code = 6011
+name = "IncorrectPoolMint"
+message = "Address of the provided pool token mint is incorrect"
+
+[[errors]]
+code = 6012
+name = "InvalidOutput"
+message = "InvalidOutput"
+
+[[errors]]
+code = 6013
+name = "CalculationFailure"
+message = "General calculation failure due to overflow or underflow"
+
+[[errors]]
+code = 6014
+name = "InvalidInstruction"
+message = "Invalid instruction"
+
+[[errors]]
+code = 6015
+name = "RepeatedMint"
+message = "Swap input token accounts have the same mint"
+
+[[errors]]
+code = 6016
+name = "ExceededSlippage"
+message = "Swap instruction exceeds desired slippage limit"
+
+[[errors]]
+code = 6017
+name = "InvalidCloseAuthority"
+message = "Token account has a close authority"
+
+[[errors]]
+code = 6018
+name = "InvalidFreezeAuthority"
+message = "Pool token mint has a freeze authority"
+
+[[errors]]
+code = 6019
+name = "IncorrectFeeAccount"
+message = "Pool fee token account incorrect"
+
+[[errors]]
+code = 6020
+name = "ZeroTradingTokens"
+message = "Given pool token amount results in zero trading tokens"
+
+[[errors]]
+code = 6021
+name = "FeeCalculationFailure"
+message = "Fee calculation failed due to overflow, underflow, or unexpected 0"
+
+[[errors]]
+code = 6022
+name = "ConversionFailure"
+message = "Conversion to u64 failed with an overflow or underflow"
+
+[[errors]]
+code = 6023
+name = "InvalidFee"
+message = "The provided fee does not match the program owner's constraints"
+
+[[errors]]
+code = 6024
+name = "IncorrectTokenProgramId"
+message = "The provided token program does not match the token program expected by the swap"
+
+[[errors]]
+code = 6025
+name = "IncorrectOracleAccount"
+message = "Address of the provided oracle account is incorrect"
+
+[[errors]]
+code = 6026
+name = "IncorrectConfigAccount"
+message = "Address of the provided config account is incorrect"
+
+[[errors]]
+code = 6027
+name = "UnsupportedCurveType"
+message = "The provided curve type is not supported by the program owner"
+
+[[errors]]
+code = 6028
+name = "InvalidCurve"
+message = "The provided curve parameters are invalid"
+
+[[errors]]
+code = 6029
+name = "UnsupportedCurveOperation"
+message = "The operation cannot be performed on the given curve"
+
+[[errors]]
+code = 6030
+name = "InvalidPythStatus"
+message = "Pyth oracle status is not 'trading'"
+
+[[errors]]
+code = 6031
+name = "InvalidPythPrice"
+message = "Could not retrieve updated price feed from the Pyth oracle"
+
+[[errors]]
+code = 6032
+name = "IncorrectSigner"
+message = "Address of the provided signer account is incorrect"
+
+[[errors]]
+code = 6033
+name = "ExceedPoolBalance"
+message = "Swap amount exceeds pool balance"
+
+[[errors]]
+code = 6034
+name = "ProgramIsFrozen"
+message = "Program is frozen"
+
+[[errors]]
+code = 6035
+name = "OracleConfidence"
+message = "Oracle confidence is too high"
+
+[[errors]]
+code = 6036
+name = "OverCapAmount"
+message = "Over Pool Cap Amount"
+
+[[errors]]
+code = 6037
+name = "InvalidUpdateAccount"
+message = "Invalid update wallet address"
+
+[[errors]]
+code = 6038
+name = "InvalidUpdateParam"
+message = "Invalid update param"
+
+[[errors]]
+code = 6039
+name = "InvalidInnerSwapAccount"
+message = "Invalid inner swap account"
+
+[[errors]]
+code = 6040
+name = "ExceptionErr"
+message = "Exception err"

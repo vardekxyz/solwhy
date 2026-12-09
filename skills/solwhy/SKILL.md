@@ -10,7 +10,7 @@ description: >-
   sending a transaction you built, or to name a program error code. Read-only:
   it never signs or sends.
 metadata:
-  version: "0.1.0"
+  version: "0.1.1"
 ---
 
 # solwhy
@@ -20,7 +20,7 @@ runtime logs, finds the instruction that actually failed (even deep in a CPI
 chain), decodes the error from built-in catalogs, the program's on-chain IDL,
 or Anchor error logs, and prints a fix. It never signs or sends anything.
 
-Install: `cargo install solwhy` (or a binary from the GitHub releases page).
+Install: a binary from https://github.com/0xNyk/solwhy/releases, or `cargo install --git https://github.com/0xNyk/solwhy solwhy`.
 Check: `solwhy --version`.
 
 ## Which command

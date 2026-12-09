@@ -1,0 +1,116 @@
+program = "j1o2qRpjcyUwEvwtcfhEQefh773ZgjxcVRry7LDqg5X"
+name = "Jupiter Limit Order v2"
+anchor = true
+source = "on-chain IDL (anchor-idl) at AT3kDBuUxx72dHzk62HTnMeoAcNEEtydEK6twXXW65ku"
+
+[[errors]]
+code = 6000
+name = "InvalidMakingAmount"
+
+[[errors]]
+code = 6001
+name = "InvalidTakingAmount"
+
+[[errors]]
+code = 6002
+name = "InvalidMaxTakingAmount"
+
+[[errors]]
+code = 6003
+name = "InvalidInputAccount"
+
+[[errors]]
+code = 6004
+name = "InvalidMakerOutputAccount"
+
+[[errors]]
+code = 6005
+name = "InvalidTakerOutputAccount"
+
+[[errors]]
+code = 6006
+name = "InvalidPair"
+
+[[errors]]
+code = 6007
+name = "OrderExpired"
+
+[[errors]]
+code = 6008
+name = "OrderNotExpired"
+
+[[errors]]
+code = 6009
+name = "InvalidAdmin"
+
+[[errors]]
+code = 6010
+name = "InvalidKeeper"
+
+[[errors]]
+code = 6011
+name = "MathOverflow"
+
+[[errors]]
+code = 6012
+name = "ProgramMismatch"
+
+[[errors]]
+code = 6013
+name = "UnknownInstruction"
+
+[[errors]]
+code = 6014
+name = "MissingRepayInstructions"
+
+[[errors]]
+code = 6015
+name = "InvalidOrder"
+
+[[errors]]
+code = 6016
+name = "InvalidBorrowMakingAmount"
+
+[[errors]]
+code = 6017
+name = "InvalidExpiredDate"
+
+[[errors]]
+code = 6018
+name = "FeeBpsTooLow"
+
+[[errors]]
+code = 6019
+name = "FeeBpsTooHigh"
+
+[[errors]]
+code = 6020
+name = "TransferTaxMint"
+
+[[errors]]
+code = 6021
+name = "InvalidOutputMint"
+
+[[errors]]
+code = 6022
+name = "InvalidMinTakingAmount"
+
+[[errors]]
+code = 6023
+name = "InvalidSwapData"
+
+[[errors]]
+code = 6024
+name = "InvalidSwapInputAmount"
+
+[[errors]]
+code = 6025
+name = "InvalidSwappedAmount"
+
+[[errors]]
+code = 6026
+name = "InvalidDustOrder"
+
+[[errors]]
+code = 6027
+name = "UnsupportedMint"

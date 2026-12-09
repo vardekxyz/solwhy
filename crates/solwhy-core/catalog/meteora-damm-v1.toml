@@ -1,0 +1,269 @@
+program = "Eo7WjKq67rjJQSZxS6z3YkapzY3eMj6Xy8X5EQVn5UaB"
+name = "Meteora DAMM v1"
+anchor = true
+source = "on-chain IDL (anchor-idl) at CxthXv8iiNpX29cuiYgSs7rZSSveWfgQKDtvTCp8bxia"
+
+[[errors]]
+code = 6000
+name = "MathOverflow"
+message = "Math operation overflow"
+
+[[errors]]
+code = 6001
+name = "InvalidFee"
+message = "Invalid fee setup"
+
+[[errors]]
+code = 6002
+name = "InvalidInvariant"
+message = "Invalid invariant d"
+
+[[errors]]
+code = 6003
+name = "FeeCalculationFailure"
+message = "Fee calculation failure"
+
+[[errors]]
+code = 6004
+name = "ExceededSlippage"
+message = "Exceeded slippage tolerance"
+
+[[errors]]
+code = 6005
+name = "InvalidCalculation"
+message = "Invalid curve calculation"
+
+[[errors]]
+code = 6006
+name = "ZeroTradingTokens"
+message = "Given pool token amount results in zero trading tokens"
+
+[[errors]]
+code = 6007
+name = "ConversionError"
+message = "Math conversion overflow"
+
+[[errors]]
+code = 6008
+name = "FaultyLpMint"
+message = "LP mint authority must be 'A' vault lp, without freeze authority, and 0 supply"
+
+[[errors]]
+code = 6009
+name = "MismatchedTokenMint"
+message = "Token mint mismatched"
+
+[[errors]]
+code = 6010
+name = "MismatchedLpMint"
+message = "LP mint mismatched"
+
+[[errors]]
+code = 6011
+name = "MismatchedOwner"
+message = "Invalid lp token owner"
+
+[[errors]]
+code = 6012
+name = "InvalidVaultAccount"
+message = "Invalid vault account"
+
+[[errors]]
+code = 6013
+name = "InvalidVaultLpAccount"
+message = "Invalid vault lp account"
+
+[[errors]]
+code = 6014
+name = "InvalidPoolLpMintAccount"
+message = "Invalid pool lp mint account"
+
+[[errors]]
+code = 6015
+name = "PoolDisabled"
+message = "Pool disabled"
+
+[[errors]]
+code = 6016
+name = "InvalidAdminAccount"
+message = "Invalid admin account"
+
+[[errors]]
+code = 6017
+name = "InvalidProtocolFeeAccount"
+message = "Invalid protocol fee account"
+
+[[errors]]
+code = 6018
+name = "SameAdminAccount"
+message = "Same admin account"
+
+[[errors]]
+code = 6019
+name = "IdenticalSourceDestination"
+message = "Identical user source and destination token account"
+
+[[errors]]
+code = 6020
+name = "ApyCalculationError"
+message = "Apy calculation error"
+
+[[errors]]
+code = 6021
+name = "InsufficientSnapshot"
+message = "Insufficient virtual price snapshot"
+
+[[errors]]
+code = 6022
+name = "NonUpdatableCurve"
+message = "Current curve is non-updatable"
+
+[[errors]]
+code = 6023
+name = "MisMatchedCurve"
+message = "New curve is mismatched with old curve"
+
+[[errors]]
+code = 6024
+name = "InvalidAmplification"
+message = "Amplification is invalid"
+
+[[errors]]
+code = 6025
+name = "UnsupportedOperation"
+message = "Operation is not supported"
+
+[[errors]]
+code = 6026
+name = "ExceedMaxAChanges"
+message = "Exceed max amplification changes"
+
+[[errors]]
+code = 6027
+name = "InvalidRemainingAccountsLen"
+message = "Invalid remaining accounts length"
+
+[[errors]]
+code = 6028
+name = "InvalidRemainingAccounts"
+message = "Invalid remaining account"
+
+[[errors]]
+code = 6029
+name = "MismatchedDepegMint"
+message = "Token mint B doesn't matches depeg type token mint"
+
+[[errors]]
+code = 6030
+name = "InvalidApyAccount"
+message = "Invalid APY account"
+
+[[errors]]
+code = 6031
+name = "InvalidTokenMultiplier"
+message = "Invalid token multiplier"
+
+[[errors]]
+code = 6032
+name = "InvalidDepegInformation"
+message = "Invalid depeg information"
+
+[[errors]]
+code = 6033
+name = "UpdateTimeConstraint"
+message = "Update time constraint violated"
+
+[[errors]]
+code = 6034
+name = "ExceedMaxFeeBps"
+message = "Exceeded max fee bps"
+
+[[errors]]
+code = 6035
+name = "InvalidAdmin"
+message = "Invalid admin"
+
+[[errors]]
+code = 6036
+name = "PoolIsNotPermissioned"
+message = "Pool is not permissioned"
+
+[[errors]]
+code = 6037
+name = "InvalidDepositAmount"
+message = "Invalid deposit amount"
+
+[[errors]]
+code = 6038
+name = "InvalidFeeOwner"
+message = "Invalid fee owner"
+
+[[errors]]
+code = 6039
+name = "NonDepletedPool"
+message = "Pool is not depleted"
+
+[[errors]]
+code = 6040
+name = "AmountNotPeg"
+message = "Token amount is not 1:1"
+
+[[errors]]
+code = 6041
+name = "AmountIsZero"
+message = "Amount is zero"
+
+[[errors]]
+code = 6042
+name = "TypeCastFailed"
+message = "Type cast error"
+
+[[errors]]
+code = 6043
+name = "AmountIsNotEnough"
+message = "Amount is not enough"
+
+[[errors]]
+code = 6044
+name = "InvalidActivationDuration"
+message = "Invalid activation duration"
+
+[[errors]]
+code = 6045
+name = "PoolIsNotLaunchPool"
+message = "Pool is not launch pool"
+
+[[errors]]
+code = 6046
+name = "UnableToModifyActivationPoint"
+message = "Unable to modify activation point"
+
+[[errors]]
+code = 6047
+name = "InvalidAuthorityToCreateThePool"
+message = "Invalid authority to create the pool"
+
+[[errors]]
+code = 6048
+name = "InvalidActivationType"
+message = "Invalid activation type"
+
+[[errors]]
+code = 6049
+name = "InvalidActivationPoint"
+message = "Invalid activation point"
+
+[[errors]]
+code = 6050
+name = "PreActivationSwapStarted"
+message = "Pre activation swap window started"
+
+[[errors]]
+code = 6051
+name = "InvalidPoolType"
+message = "Invalid pool type"
+
+[[errors]]
+code = 6052
+name = "InvalidQuoteMint"
+message = "Quote token must be SOL,USDC"

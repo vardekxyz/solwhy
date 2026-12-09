@@ -1,0 +1,219 @@
+program = "opnb2LAfJYbRMAHHvqjCwQxanZn7ReEHp1k81EohpZb"
+name = "OpenBook v2"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 6HsCgDXQq6JZ7VsgHzmB6hqpTh7ZZhqQRktDru9TXn9L"
+
+[[errors]]
+code = 6000
+name = "SomeError"
+message = ""
+
+[[errors]]
+code = 6001
+name = "InvalidInputNameLength"
+message = "Name lenght above limit"
+
+[[errors]]
+code = 6002
+name = "InvalidInputMarketExpired"
+message = "Market cannot be created as expired"
+
+[[errors]]
+code = 6003
+name = "InvalidInputMarketFees"
+message = "Taker fees should be positive and if maker fees are negative, greater or equal to their abs value"
+
+[[errors]]
+code = 6004
+name = "InvalidInputLots"
+message = "Lots cannot be negative"
+
+[[errors]]
+code = 6005
+name = "InvalidInputLotsSize"
+message = "Lots size above market limits"
+
+[[errors]]
+code = 6006
+name = "InvalidInputOrdersAmounts"
+message = "Input amounts above limits"
+
+[[errors]]
+code = 6007
+name = "InvalidInputCancelSize"
+message = "Price lots should be greater than zero"
+
+[[errors]]
+code = 6008
+name = "InvalidInputPriceLots"
+message = "Expected cancel size should be greater than zero"
+
+[[errors]]
+code = 6009
+name = "InvalidInputPegLimit"
+message = "Peg limit should be greater than zero"
+
+[[errors]]
+code = 6010
+name = "InvalidInputOrderType"
+message = "The order type is invalid. A taker order must be Market or ImmediateOrCancel"
+
+[[errors]]
+code = 6011
+name = "InvalidInputOrderId"
+message = "Order id cannot be zero"
+
+[[errors]]
+code = 6012
+name = "InvalidInputHeapSlots"
+message = "Slot above heap limit"
+
+[[errors]]
+code = 6013
+name = "InvalidOracleTypes"
+message = "Cannot combine two oracles of different providers"
+
+[[errors]]
+code = 6014
+name = "InvalidSecondOracle"
+message = "Cannot configure secondary oracle without primary"
+
+[[errors]]
+code = 6015
+name = "NoCloseMarketAdmin"
+message = "This market does not have a `close_market_admin` and thus cannot be closed."
+
+[[errors]]
+code = 6016
+name = "InvalidCloseMarketAdmin"
+message = "The signer of this transaction is not this market's `close_market_admin`."
+
+[[errors]]
+code = 6017
+name = "InvalidOpenOrdersAdmin"
+message = "The `open_orders_admin` required by this market to sign all instructions that creates orders is missing or is not valid"
+
+[[errors]]
+code = 6018
+name = "InvalidConsumeEventsAdmin"
+message = "The `consume_events_admin` required by this market to sign all instructions that consume events is missing or is not valid"
+
+[[errors]]
+code = 6019
+name = "InvalidMarketVault"
+message = "Provided `market_vault` is invalid"
+
+[[errors]]
+code = 6020
+name = "IndexerActiveOO"
+message = "Cannot be closed due to the existence of open orders accounts"
+
+[[errors]]
+code = 6021
+name = "OraclePegInvalidOracleState"
+message = "Cannot place a peg order due to invalid oracle state"
+
+[[errors]]
+code = 6022
+name = "UnknownOracleType"
+message = "oracle type cannot be determined"
+
+[[errors]]
+code = 6023
+name = "OracleConfidence"
+message = "an oracle does not reach the confidence threshold"
+
+[[errors]]
+code = 6024
+name = "OracleStale"
+message = "an oracle is stale"
+
+[[errors]]
+code = 6025
+name = "OrderIdNotFound"
+message = "Order id not found on the orderbook"
+
+[[errors]]
+code = 6026
+name = "EventHeapContainsElements"
+message = "Event heap contains elements and market can't be closed"
+
+[[errors]]
+code = 6027
+name = "InvalidOrderPostIOC"
+message = "ImmediateOrCancel is not a PostOrderType"
+
+[[errors]]
+code = 6028
+name = "InvalidOrderPostMarket"
+message = "Market is not a PostOrderType"
+
+[[errors]]
+code = 6029
+name = "WouldSelfTrade"
+message = "would self trade"
+
+[[errors]]
+code = 6030
+name = "MarketHasExpired"
+message = "The Market has already expired."
+
+[[errors]]
+code = 6031
+name = "InvalidPriceLots"
+message = "Price lots should be greater than zero"
+
+[[errors]]
+code = 6032
+name = "InvalidOraclePrice"
+message = "Oracle price above market limits"
+
+[[errors]]
+code = 6033
+name = "MarketHasNotExpired"
+message = "The Market has not expired yet."
+
+[[errors]]
+code = 6034
+name = "NoOwnerOrDelegate"
+message = "No correct owner or delegate."
+
+[[errors]]
+code = 6035
+name = "NoOwner"
+message = "No correct owner"
+
+[[errors]]
+code = 6036
+name = "OpenOrdersFull"
+message = "No free order index in open orders account"
+
+[[errors]]
+code = 6037
+name = "BookContainsElements"
+message = "Book contains elements"
+
+[[errors]]
+code = 6038
+name = "OpenOrdersOrderNotFound"
+message = "Could not find order in user account"
+
+[[errors]]
+code = 6039
+name = "InvalidPostAmount"
+message = "Amount to post above book limits"
+
+[[errors]]
+code = 6040
+name = "DisabledOraclePeg"
+message = "Oracle peg orders are not enabled for this market"
+
+[[errors]]
+code = 6041
+name = "NonEmptyMarket"
+message = "Cannot close a non-empty market"
+
+[[errors]]
+code = 6042
+name = "NonEmptyOpenOrdersPosition"
+message = "Cannot close a non-empty open orders account"

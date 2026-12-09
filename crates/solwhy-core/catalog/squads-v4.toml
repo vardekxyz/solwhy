@@ -1,0 +1,204 @@
+program = "SQDS4ep65T869zMMBKyuUq6aD6EgTu8psMjkvj52pCf"
+name = "Squads v4"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 6i4UjrDtkc7dqEmCyNDRfoxnAhDKSrY92u96Z74nRFdX"
+
+[[errors]]
+code = 6000
+name = "DuplicateMember"
+message = "Found multiple members with the same pubkey"
+
+[[errors]]
+code = 6001
+name = "EmptyMembers"
+message = "Members array is empty"
+
+[[errors]]
+code = 6002
+name = "TooManyMembers"
+message = "Too many members, can be up to 65535"
+
+[[errors]]
+code = 6003
+name = "InvalidThreshold"
+message = "Invalid threshold, must be between 1 and number of members with Vote permission"
+
+[[errors]]
+code = 6004
+name = "Unauthorized"
+message = "Attempted to perform an unauthorized action"
+
+[[errors]]
+code = 6005
+name = "NotAMember"
+message = "Provided pubkey is not a member of multisig"
+
+[[errors]]
+code = 6006
+name = "InvalidTransactionMessage"
+message = "TransactionMessage is malformed."
+
+[[errors]]
+code = 6007
+name = "StaleProposal"
+message = "Proposal is stale"
+
+[[errors]]
+code = 6008
+name = "InvalidProposalStatus"
+message = "Invalid proposal status"
+
+[[errors]]
+code = 6009
+name = "InvalidTransactionIndex"
+message = "Invalid transaction index"
+
+[[errors]]
+code = 6010
+name = "AlreadyApproved"
+message = "Member already approved the transaction"
+
+[[errors]]
+code = 6011
+name = "AlreadyRejected"
+message = "Member already rejected the transaction"
+
+[[errors]]
+code = 6012
+name = "AlreadyCancelled"
+message = "Member already cancelled the transaction"
+
+[[errors]]
+code = 6013
+name = "InvalidNumberOfAccounts"
+message = "Wrong number of accounts provided"
+
+[[errors]]
+code = 6014
+name = "InvalidAccount"
+message = "Invalid account provided"
+
+[[errors]]
+code = 6015
+name = "RemoveLastMember"
+message = "Cannot remove last member"
+
+[[errors]]
+code = 6016
+name = "NoVoters"
+message = "Members don't include any voters"
+
+[[errors]]
+code = 6017
+name = "NoProposers"
+message = "Members don't include any proposers"
+
+[[errors]]
+code = 6018
+name = "NoExecutors"
+message = "Members don't include any executors"
+
+[[errors]]
+code = 6019
+name = "InvalidStaleTransactionIndex"
+message = "`stale_transaction_index` must be <= `transaction_index`"
+
+[[errors]]
+code = 6020
+name = "NotSupportedForControlled"
+message = "Instruction not supported for controlled multisig"
+
+[[errors]]
+code = 6021
+name = "TimeLockNotReleased"
+message = "Proposal time lock has not been released"
+
+[[errors]]
+code = 6022
+name = "NoActions"
+message = "Config transaction must have at least one action"
+
+[[errors]]
+code = 6023
+name = "MissingAccount"
+message = "Missing account"
+
+[[errors]]
+code = 6024
+name = "InvalidMint"
+message = "Invalid mint"
+
+[[errors]]
+code = 6025
+name = "InvalidDestination"
+message = "Invalid destination"
+
+[[errors]]
+code = 6026
+name = "SpendingLimitExceeded"
+message = "Spending limit exceeded"
+
+[[errors]]
+code = 6027
+name = "DecimalsMismatch"
+message = "Decimals don't match the mint"
+
+[[errors]]
+code = 6028
+name = "UnknownPermission"
+message = "Member has unknown permission"
+
+[[errors]]
+code = 6029
+name = "ProtectedAccount"
+message = "Account is protected, it cannot be passed into a CPI as writable"
+
+[[errors]]
+code = 6030
+name = "TimeLockExceedsMaxAllowed"
+message = "Time lock exceeds the maximum allowed (90 days)"
+
+[[errors]]
+code = 6031
+name = "IllegalAccountOwner"
+message = "Account is not owned by Multisig program"
+
+[[errors]]
+code = 6032
+name = "RentReclamationDisabled"
+message = "Rent reclamation is disabled for this multisig"
+
+[[errors]]
+code = 6033
+name = "InvalidRentCollector"
+message = "Invalid rent collector address"
+
+[[errors]]
+code = 6034
+name = "ProposalForAnotherMultisig"
+message = "Proposal is for another multisig"
+
+[[errors]]
+code = 6035
+name = "TransactionForAnotherMultisig"
+message = "Transaction is for another multisig"
+
+[[errors]]
+code = 6036
+name = "TransactionNotMatchingProposal"
+message = "Transaction doesn't match proposal"
+
+[[errors]]
+code = 6037
+name = "TransactionNotLastInBatch"
+message = "Transaction is not last in batch"
+
+[[errors]]
+code = 6038
+name = "BatchNotEmpty"
+message = "Batch is not empty"
+
+[[errors]]
+code = 6039
+name = "SpendingLimitInvalidAmount"
+message = "Invalid SpendingLimit amount"

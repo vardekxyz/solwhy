@@ -1,0 +1,468 @@
+program = "MarBmsSgKXdrN1egZf5sqe1TMai9K1rChYNDJgjq7aD"
+name = "Marinade"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 9jWC3EixD3D7ChMrrSRw3opnGHQ8YxZGJqGkzcup3tAn"
+
+[[errors]]
+code = 6000
+name = "WrongReserveOwner"
+message = "Wrong reserve owner. Must be a system account"
+
+[[errors]]
+code = 6001
+name = "NonEmptyReserveData"
+message = "Reserve must have no data, but has data"
+
+[[errors]]
+code = 6002
+name = "InvalidInitialReserveLamports"
+message = "Invalid initial reserve lamports"
+
+[[errors]]
+code = 6003
+name = "ZeroValidatorChunkSize"
+message = "Zero validator chunk size"
+
+[[errors]]
+code = 6004
+name = "TooBigValidatorChunkSize"
+message = "Too big validator chunk size"
+
+[[errors]]
+code = 6005
+name = "ZeroCreditChunkSize"
+message = "Zero credit chunk size"
+
+[[errors]]
+code = 6006
+name = "TooBigCreditChunkSize"
+message = "Too big credit chunk size"
+
+[[errors]]
+code = 6007
+name = "TooLowCreditFee"
+message = "Too low credit fee"
+
+[[errors]]
+code = 6008
+name = "InvalidMintAuthority"
+message = "Invalid mint authority"
+
+[[errors]]
+code = 6009
+name = "MintHasInitialSupply"
+message = "Non empty initial mint supply"
+
+[[errors]]
+code = 6010
+name = "InvalidOwnerFeeState"
+message = "Invalid owner fee state"
+
+[[errors]]
+code = 6011
+name = "InvalidProgramId"
+message = "Invalid program id. For using program from another account please update id in the code"
+
+[[errors]]
+code = 6012
+name = "UnexpectedAccount"
+message = "Unexpected account"
+
+[[errors]]
+code = 6013
+name = "CalculationFailure"
+message = "Calculation failure"
+
+[[errors]]
+code = 6014
+name = "StakeAccountWithLockup"
+message = "You can't deposit a stake-account with lockup"
+
+[[errors]]
+code = 6015
+name = "MinStakeIsTooLow"
+message = "Min stake is too low"
+
+[[errors]]
+code = 6016
+name = "LpMaxFeeIsTooHigh"
+message = "Lp max fee is too high"
+
+[[errors]]
+code = 6017
+name = "BasisPointsOverflow"
+message = "Basis points overflow"
+
+[[errors]]
+code = 6018
+name = "LpFeesAreWrongWayRound"
+message = "LP min fee > LP max fee"
+
+[[errors]]
+code = 6019
+name = "LiquidityTargetTooLow"
+message = "Liquidity target too low"
+
+[[errors]]
+code = 6020
+name = "TicketNotDue"
+message = "Ticket not due. Wait more epochs"
+
+[[errors]]
+code = 6021
+name = "TicketNotReady"
+message = "Ticket not ready. Wait a few hours and try again"
+
+[[errors]]
+code = 6022
+name = "WrongBeneficiary"
+message = "Wrong Ticket Beneficiary"
+
+[[errors]]
+code = 6023
+name = "StakeAccountNotUpdatedYet"
+message = "Stake Account not updated yet"
+
+[[errors]]
+code = 6024
+name = "StakeNotDelegated"
+message = "Stake Account not delegated"
+
+[[errors]]
+code = 6025
+name = "StakeAccountIsEmergencyUnstaking"
+message = "Stake Account is emergency unstaking"
+
+[[errors]]
+code = 6026
+name = "InsufficientLiquidity"
+message = "Insufficient Liquidity in the Liquidity Pool"
+
+[[errors]]
+code = 6027
+name = "NotUsed6027"
+
+[[errors]]
+code = 6028
+name = "InvalidAdminAuthority"
+message = "Invalid admin authority"
+
+[[errors]]
+code = 6029
+name = "InvalidValidatorManager"
+message = "Invalid validator system manager"
+
+[[errors]]
+code = 6030
+name = "InvalidStakeListDiscriminator"
+message = "Invalid stake list account discriminator"
+
+[[errors]]
+code = 6031
+name = "InvalidValidatorListDiscriminator"
+message = "Invalid validator list account discriminator"
+
+[[errors]]
+code = 6032
+name = "TreasuryCutIsTooHigh"
+message = "Treasury cut is too high"
+
+[[errors]]
+code = 6033
+name = "RewardsFeeIsTooHigh"
+message = "Reward fee is too high"
+
+[[errors]]
+code = 6034
+name = "StakingIsCapped"
+message = "Staking is capped"
+
+[[errors]]
+code = 6035
+name = "LiquidityIsCapped"
+message = "Liquidity is capped"
+
+[[errors]]
+code = 6036
+name = "UpdateWindowIsTooLow"
+message = "Update window is too low"
+
+[[errors]]
+code = 6037
+name = "MinWithdrawIsTooHigh"
+message = "Min withdraw is too high"
+
+[[errors]]
+code = 6038
+name = "WithdrawAmountIsTooLow"
+message = "Withdraw amount is too low"
+
+[[errors]]
+code = 6039
+name = "DepositAmountIsTooLow"
+message = "Deposit amount is too low"
+
+[[errors]]
+code = 6040
+name = "NotEnoughUserFunds"
+message = "Not enough user funds"
+
+[[errors]]
+code = 6041
+name = "WrongTokenOwnerOrDelegate"
+message = "Wrong token owner or delegate"
+
+[[errors]]
+code = 6042
+name = "TooEarlyForStakeDelta"
+message = "Too early for stake delta"
+
+[[errors]]
+code = 6043
+name = "RequiredDelegatedStake"
+message = "Required delegated stake"
+
+[[errors]]
+code = 6044
+name = "RequiredActiveStake"
+message = "Required active stake"
+
+[[errors]]
+code = 6045
+name = "RequiredDeactivatingStake"
+message = "Required deactivating stake"
+
+[[errors]]
+code = 6046
+name = "DepositingNotActivatedStake"
+message = "Depositing not activated stake"
+
+[[errors]]
+code = 6047
+name = "TooLowDelegationInDepositingStake"
+message = "Too low delegation in the depositing stake"
+
+[[errors]]
+code = 6048
+name = "WrongStakeBalance"
+message = "Wrong deposited stake balance"
+
+[[errors]]
+code = 6049
+name = "WrongValidatorAccountOrIndex"
+message = "Wrong validator account or index"
+
+[[errors]]
+code = 6050
+name = "WrongStakeAccountOrIndex"
+message = "Wrong stake account or index"
+
+[[errors]]
+code = 6051
+name = "UnstakingOnPositiveDelta"
+message = "Delta stake is positive so we must stake instead of unstake"
+
+[[errors]]
+code = 6052
+name = "StakingOnNegativeDelta"
+message = "Delta stake is negative so we must unstake instead of stake"
+
+[[errors]]
+code = 6053
+name = "MovingStakeIsCapped"
+message = "Moving stake during an epoch is capped"
+
+[[errors]]
+code = 6054
+name = "StakeMustBeUninitialized"
+message = "Stake must be uninitialized"
+
+[[errors]]
+code = 6055
+name = "DestinationStakeMustBeDelegated"
+message = "Destination stake must be delegated"
+
+[[errors]]
+code = 6056
+name = "DestinationStakeMustNotBeDeactivating"
+message = "Destination stake must not be deactivating"
+
+[[errors]]
+code = 6057
+name = "DestinationStakeMustBeUpdated"
+message = "Destination stake must be updated"
+
+[[errors]]
+code = 6058
+name = "InvalidDestinationStakeDelegation"
+message = "Invalid destination stake delegation"
+
+[[errors]]
+code = 6059
+name = "SourceStakeMustBeDelegated"
+message = "Source stake must be delegated"
+
+[[errors]]
+code = 6060
+name = "SourceStakeMustNotBeDeactivating"
+message = "Source stake must not be deactivating"
+
+[[errors]]
+code = 6061
+name = "SourceStakeMustBeUpdated"
+message = "Source stake must be updated"
+
+[[errors]]
+code = 6062
+name = "InvalidSourceStakeDelegation"
+message = "Invalid source stake delegation"
+
+[[errors]]
+code = 6063
+name = "InvalidDelayedUnstakeTicket"
+message = "Invalid delayed unstake ticket"
+
+[[errors]]
+code = 6064
+name = "ReusingDelayedUnstakeTicket"
+message = "Reusing delayed unstake ticket"
+
+[[errors]]
+code = 6065
+name = "EmergencyUnstakingFromNonZeroScoredValidator"
+message = "Emergency unstaking from non zero scored validator"
+
+[[errors]]
+code = 6066
+name = "WrongValidatorDuplicationFlag"
+message = "Wrong validator duplication flag"
+
+[[errors]]
+code = 6067
+name = "RedepositingMarinadeStake"
+message = "Redepositing marinade stake"
+
+[[errors]]
+code = 6068
+name = "RemovingValidatorWithBalance"
+message = "Removing validator with balance"
+
+[[errors]]
+code = 6069
+name = "RedelegateOverTarget"
+message = "Redelegate will put validator over stake target"
+
+[[errors]]
+code = 6070
+name = "SourceAndDestValidatorsAreTheSame"
+message = "Source and Dest Validators are the same"
+
+[[errors]]
+code = 6071
+name = "UnregisteredMsolMinted"
+message = "Some mSOL tokens was minted outside of marinade contract"
+
+[[errors]]
+code = 6072
+name = "UnregisteredLPMinted"
+message = "Some LP tokens was minted outside of marinade contract"
+
+[[errors]]
+code = 6073
+name = "ListIndexOutOfBounds"
+message = "List index out of bounds"
+
+[[errors]]
+code = 6074
+name = "ListOverflow"
+message = "List overflow"
+
+[[errors]]
+code = 6075
+name = "AlreadyPaused"
+message = "Requested pause and already Paused"
+
+[[errors]]
+code = 6076
+name = "NotPaused"
+message = "Requested resume, but not Paused"
+
+[[errors]]
+code = 6077
+name = "ProgramIsPaused"
+message = "Emergency Pause is Active"
+
+[[errors]]
+code = 6078
+name = "InvalidPauseAuthority"
+message = "Invalid pause authority"
+
+[[errors]]
+code = 6079
+name = "SelectedStakeAccountHasNotEnoughFunds"
+message = "Selected Stake account has not enough funds"
+
+[[errors]]
+code = 6080
+name = "BasisPointCentsOverflow"
+message = "Basis point CENTS overflow"
+
+[[errors]]
+code = 6081
+name = "WithdrawStakeAccountIsNotEnabled"
+message = "Withdraw stake account is not enabled"
+
+[[errors]]
+code = 6082
+name = "WithdrawStakeAccountFeeIsTooHigh"
+message = "Withdraw stake account fee is too high"
+
+[[errors]]
+code = 6083
+name = "DelayedUnstakeFeeIsTooHigh"
+message = "Delayed unstake fee is too high"
+
+[[errors]]
+code = 6084
+name = "WithdrawStakeLamportsIsTooLow"
+message = "Withdraw stake account value is too low"
+
+[[errors]]
+code = 6085
+name = "StakeAccountRemainderTooLow"
+message = "Stake account remainder too low"
+
+[[errors]]
+code = 6086
+name = "ShrinkingListWithDeletingContents"
+message = "Capacity of the list must be not less than it's current size"
+
+[[errors]]
+code = 6087
+name = "UpgradingInvariantViolation"
+message = "Upgrading invariant violation"
+
+[[errors]]
+code = 6088
+name = "DelinquentUpgraderIsNotDone"
+message = "Delinquent upgrader is not done"
+
+[[errors]]
+code = 6089
+name = "CanonicalStakeAccountAlreadyCreated"
+message = "Canonical stake account for this validator already exists"
+
+[[errors]]
+code = 6090
+name = "InvalidCanonicalStakeAccountAddress"
+message = "Invalid canonical stake account address"
+
+[[errors]]
+code = 6091
+name = "DepositStakeAccountFeeIsTooHigh"
+message = "Deposit stake account fee is too high"
+
+[[errors]]
+code = 6092
+name = "DepositSolFeeIsTooHigh"
+message = "Deposit SOL fee is too high"

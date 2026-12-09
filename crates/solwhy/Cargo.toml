@@ -16,7 +16,7 @@ name = "solwhy"
 path = "src/main.rs"
 
 [dependencies]
-solwhy-core = { path = "../solwhy-core", version = "0.1.0" }
+solwhy-core = { path = "../solwhy-core", version = "0.1.1" }
 serde_json.workspace = true
 anyhow = "1"
 clap = { version = "4", features = ["derive", "env"] }

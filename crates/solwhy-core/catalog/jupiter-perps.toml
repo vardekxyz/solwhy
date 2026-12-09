@@ -1,0 +1,339 @@
+program = "PERPHjGBqRHArX4DySjwM6UJHiR3sWAatqfdBS2qQJu"
+name = "Jupiter Perpetuals"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 38GK1i4cQPAxqrbfKX4RRMNfXpKRn5PgLFHVJeXm1C8Y"
+
+[[errors]]
+code = 6000
+name = "MathOverflow"
+message = "Overflow in arithmetic operation"
+
+[[errors]]
+code = 6001
+name = "UnsupportedOracle"
+message = "Unsupported price oracle"
+
+[[errors]]
+code = 6002
+name = "InvalidOracleAccount"
+message = "Invalid oracle account"
+
+[[errors]]
+code = 6003
+name = "StaleOraclePrice"
+message = "Stale oracle price"
+
+[[errors]]
+code = 6004
+name = "InvalidOraclePrice"
+message = "Invalid oracle price"
+
+[[errors]]
+code = 6005
+name = "InvalidEnvironment"
+message = "Instruction is not allowed in production"
+
+[[errors]]
+code = 6006
+name = "InvalidCollateralAccount"
+message = "Invalid collateral account"
+
+[[errors]]
+code = 6007
+name = "InvalidCollateralAmount"
+message = "Invalid collateral amount"
+
+[[errors]]
+code = 6008
+name = "CollateralSlippage"
+message = "Collateral slippage"
+
+[[errors]]
+code = 6009
+name = "InvalidPositionState"
+message = "Invalid position state"
+
+[[errors]]
+code = 6010
+name = "InvalidPerpetualsConfig"
+message = "Invalid perpetuals config"
+
+[[errors]]
+code = 6011
+name = "InvalidPoolConfig"
+message = "Invalid pool config"
+
+[[errors]]
+code = 6012
+name = "InvalidInstruction"
+message = "Invalid instruction"
+
+[[errors]]
+code = 6013
+name = "InvalidCustodyConfig"
+message = "Invalid custody config"
+
+[[errors]]
+code = 6014
+name = "InvalidCustodyBalance"
+message = "Invalid custody balance"
+
+[[errors]]
+code = 6015
+name = "InvalidArgument"
+message = "Invalid argument"
+
+[[errors]]
+code = 6016
+name = "InvalidPositionRequest"
+message = "Invalid position request"
+
+[[errors]]
+code = 6017
+name = "InvalidPositionRequestInputAta"
+message = "Invalid position request input ata"
+
+[[errors]]
+code = 6018
+name = "InvalidMint"
+message = "Invalid mint"
+
+[[errors]]
+code = 6019
+name = "InsufficientTokenAmount"
+message = "Insufficient token amount"
+
+[[errors]]
+code = 6020
+name = "InsufficientAmountReturned"
+message = "Insufficient token amount returned"
+
+[[errors]]
+code = 6021
+name = "MaxPriceSlippage"
+message = "Price slippage limit exceeded"
+
+[[errors]]
+code = 6022
+name = "MaxLeverage"
+message = "Position leverage limit exceeded"
+
+[[errors]]
+code = 6023
+name = "CustodyAmountLimit"
+message = "Custody amount limit exceeded"
+
+[[errors]]
+code = 6024
+name = "PoolAmountLimit"
+message = "Pool amount limit exceeded"
+
+[[errors]]
+code = 6025
+name = "PersonalPoolAmountLimit"
+message = "Personal pool amount limit exceeded"
+
+[[errors]]
+code = 6026
+name = "UnsupportedToken"
+message = "Token is not supported"
+
+[[errors]]
+code = 6027
+name = "InstructionNotAllowed"
+message = "Instruction is not allowed at this time"
+
+[[errors]]
+code = 6028
+name = "JupiterProgramMismatch"
+message = "Jupiter Program ID mismatch"
+
+[[errors]]
+code = 6029
+name = "ProgramMismatch"
+message = "Program ID mismatch"
+
+[[errors]]
+code = 6030
+name = "AddressMismatch"
+message = "Address mismatch"
+
+[[errors]]
+code = 6031
+name = "KeeperATAMissing"
+message = "Missing keeper ATA"
+
+[[errors]]
+code = 6032
+name = "SwapAmountMismatch"
+message = "Swap amount mismatch"
+
+[[errors]]
+code = 6033
+name = "CPINotAllowed"
+message = "CPI not allowed"
+
+[[errors]]
+code = 6034
+name = "InvalidKeeper"
+message = "Invalid Keeper"
+
+[[errors]]
+code = 6035
+name = "ExceedExecutionPeriod"
+message = "Exceed execution period"
+
+[[errors]]
+code = 6036
+name = "InvalidRequestType"
+message = "Invalid Request Type"
+
+[[errors]]
+code = 6037
+name = "InvalidTriggerPrice"
+message = "Invalid Trigger Price"
+
+[[errors]]
+code = 6038
+name = "TriggerPriceSlippage"
+message = "Trigger Price Slippage"
+
+[[errors]]
+code = 6039
+name = "MissingTriggerPrice"
+message = "Missing Trigger Price"
+
+[[errors]]
+code = 6040
+name = "MissingPriceSlippage"
+message = "Missing Price Slippage"
+
+[[errors]]
+code = 6041
+name = "InvalidPriceCalcMode"
+message = "Invalid Price Calc Mode"
+
+[[errors]]
+code = 6042
+name = "RequestUpdatedTooRecent"
+message = "Request Updated Too Recent"
+
+[[errors]]
+code = 6043
+name = "ExceedTokenWeightage"
+message = "Exceed Token Weightage"
+
+[[errors]]
+code = 6044
+name = "OraclePublishTimeTooEarly"
+message = "Oracle Publish Time Too Early"
+
+[[errors]]
+code = 6045
+name = "PullOraclePublishTimeTooEarly"
+message = "Pull Oracle Publish Time Too Early"
+
+[[errors]]
+code = 6046
+name = "StalePullOraclePrice"
+message = "Stale Pull Oracle Price"
+
+[[errors]]
+code = 6047
+name = "InvalidPullOraclePrice"
+message = "Invalid Pull Oracle Price"
+
+[[errors]]
+code = 6048
+name = "PullOracleNotVerified"
+message = "Pull Oracle Not Verified"
+
+[[errors]]
+code = 6049
+name = "PriceDiffTooLarge"
+message = "Price Diff Between Pull and Push Oracle is Too Large"
+
+[[errors]]
+code = 6050
+name = "InvalidDovesOraclePrice"
+message = "Invalid Doves Oracle Price"
+
+[[errors]]
+code = 6051
+name = "InvalidRequestTime"
+message = "Invalid Request Time"
+
+[[errors]]
+code = 6052
+name = "PositionUpdatedTooRecent"
+message = "Position Updated Too Recent"
+
+[[errors]]
+code = 6053
+name = "LedgerTokenAccountDoesNotMatch"
+message = "Ledger token account does not match"
+
+[[errors]]
+code = 6054
+name = "InvalidTokenLedger"
+message = "Invalid token ledger"
+
+[[errors]]
+code = 6055
+name = "OraclePriceDifferenceTooLarge"
+message = "Oracle Price Difference Too Large"
+
+[[errors]]
+code = 6056
+name = "InvalidOracleSigner"
+message = "Invalid Oracle Signer"
+
+[[errors]]
+code = 6057
+name = "InvalidOracleTimestamp"
+message = "Invalid Oracle Timestamp"
+
+[[errors]]
+code = 6058
+name = "InvalidMaxGlobalLongSize"
+message = "New Max Global Long Size Too Low"
+
+[[errors]]
+code = 6059
+name = "InvalidMaxGlobalShortSize"
+message = "New Max Global Short Size Too Low"
+
+[[errors]]
+code = 6060
+name = "BorrowsDisabled"
+message = "Borrows disabled for this custody"
+
+[[errors]]
+code = 6061
+name = "BorrowLimitsExceeded"
+message = "Borrows limit exceeded for this custody"
+
+[[errors]]
+code = 6062
+name = "WithdrawExceedsMarginLimits"
+message = "Withdraw exceeds margin of the custody"
+
+[[errors]]
+code = 6063
+name = "CannotLiquidate"
+message = "Cannot liquidate"
+
+[[errors]]
+code = 6064
+name = "CannotDelegateStake"
+message = "Cannot delegate stake to deactivated account"
+
+[[errors]]
+code = 6065
+name = "ExceededMaxTotalStakedAmount"
+message = "Max total staked amount exceeded"
+
+[[errors]]
+code = 6066
+name = "LpTokenPriceChangeLimitExceeded"
+message = "LP token price change exceeds limit"
