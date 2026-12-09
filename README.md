@@ -57,7 +57,7 @@ cargo install solwhy
 Needs Rust 1.85 or newer. Prebuilt binaries for macOS, Linux and Windows are also on [Releases](https://github.com/0xNyk/solwhy/releases). Each comes with a SHA-256 checksum and a GitHub build-provenance attestation:
 
 ```
-gh attestation verify solwhy-v0.1.1-<target>.tar.gz --repo 0xNyk/solwhy
+gh attestation verify solwhy-v0.1.2-<target>.tar.gz --repo 0xNyk/solwhy
 ```
 
 The library is [`solwhy-core`](https://crates.io/crates/solwhy-core) if you want to embed the explainer.

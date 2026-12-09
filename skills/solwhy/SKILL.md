@@ -10,7 +10,7 @@ description: >-
   sending a transaction you built, or to name a program error code. Read-only:
   it never signs or sends.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 
 # solwhy
