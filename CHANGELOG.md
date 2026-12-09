@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `solwhy err` accepts looser program names: `token`, `SPL_Token` and `spl token` all resolve to SPL Token.
+
 ## 0.1.1
 
 - 12 more error catalogs from on-chain IDLs: Jupiter DCA, Limit Order v2 and Perpetuals; Raydium LaunchLab; Meteora DAMM v1 and Dynamic Bonding Curve; Pump fees; Lifinity v2; OpenBook v2; Marinade; Squads v4; Metaplex Bubblegum. 37 programs in total.

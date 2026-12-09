@@ -442,6 +442,23 @@ fn err_catalog_stem_resolves_code_to_name() {
 }
 
 #[test]
+fn err_loose_aliases_resolve_to_the_same_program() {
+    for (alias, program) in [
+        ("token", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+        ("SPL_Token", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+        ("spl token", "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
+        ("Jupiter V6", "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"),
+    ] {
+        let v = json_out(&solwhy(&["err", alias, "1", "--json", "--no-idl"]));
+        assert_eq!(v["program"], program, "alias {alias}: {v}");
+    }
+    let v = json_out(&solwhy(&["err", "token", "1", "--json", "--no-idl"]));
+    assert_eq!(v["name"], "InsufficientFunds");
+    let v = json_out(&solwhy(&["err", "token-2022", "1", "--json", "--no-idl"]));
+    assert_eq!(v["program"], "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+}
+
+#[test]
 fn err_json_reports_slippage_name_class_and_source() {
     let o = solwhy(&["err", "jupiter-v6", "6001", "--json", "--no-idl"]);
     assert_eq!(code(&o), 0);

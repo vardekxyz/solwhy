@@ -20,7 +20,7 @@ runtime logs, finds the instruction that actually failed (even deep in a CPI
 chain), decodes the error from built-in catalogs, the program's on-chain IDL,
 or Anchor error logs, and prints a fix. It never signs or sends anything.
 
-Install: a binary from https://github.com/0xNyk/solwhy/releases, or `cargo install --git https://github.com/0xNyk/solwhy solwhy`.
+Install: `cargo install solwhy`, or a binary from https://github.com/0xNyk/solwhy/releases.
 Check: `solwhy --version`.
 
 ## Which command

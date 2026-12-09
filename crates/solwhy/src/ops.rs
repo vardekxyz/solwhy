@@ -212,15 +212,31 @@ pub fn resolve_program_alias(c: &Catalogs, s: &str) -> String {
     if c.program(s).is_some() {
         return s.to_string();
     }
-    let want = s.to_ascii_lowercase();
+    // Compare on letters and digits only, so "spl_token", "SPL Token" and
+    // "spl-token" all match, and allow dropping a leading "spl" ("token").
+    fn norm(x: &str) -> String {
+        x.chars()
+            .filter(char::is_ascii_alphanumeric)
+            .map(|ch| ch.to_ascii_lowercase())
+            .collect()
+    }
+    let want = norm(s);
+    if want.is_empty() {
+        return s.to_string();
+    }
     c.iter()
         .find(|e| {
-            e.origin
+            let stem = e
+                .origin
                 .rsplit('/')
                 .next()
                 .and_then(|f| f.strip_suffix(".toml"))
-                .is_some_and(|f| f == want)
-                || e.file.name.to_ascii_lowercase() == want
+                .map(norm)
+                .unwrap_or_default();
+            let name = norm(&e.file.name);
+            [&stem, &name]
+                .iter()
+                .any(|k| **k == want || k.strip_prefix("spl") == Some(want.as_str()))
         })
         .map(|e| e.file.program.clone())
         .unwrap_or_else(|| s.to_string())
