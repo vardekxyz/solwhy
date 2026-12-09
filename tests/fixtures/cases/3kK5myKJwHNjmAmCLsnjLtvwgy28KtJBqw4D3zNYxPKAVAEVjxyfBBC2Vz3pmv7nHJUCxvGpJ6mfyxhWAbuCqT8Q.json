@@ -1,0 +1,106 @@
+{
+ "source": "system",
+ "signature": "3kK5myKJwHNjmAmCLsnjLtvwgy28KtJBqw4D3zNYxPKAVAEVjxyfBBC2Vz3pmv7nHJUCxvGpJ6mfyxhWAbuCqT8Q",
+ "getTransaction": {
+  "blockTime": 1796844433,
+  "meta": {
+   "computeUnitsConsumed": 171,
+   "costUnits": 1853,
+   "err": {
+    "InstructionError": [
+     0,
+     {
+      "Custom": 5457
+     }
+    ]
+   },
+   "fee": 5885,
+   "innerInstructions": [],
+   "loadedAddresses": {
+    "readonly": [],
+    "writable": []
+   },
+   "logMessages": [
+    "Program ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch invoke [1]",
+    "Program ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch consumed 171 of 368 compute units",
+    "Program ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch failed: custom program error: 0x1551"
+   ],
+   "postBalances": [
+    11399996617,
+    9590102406,
+    21701760,
+    1,
+    1844441
+   ],
+   "postTokenBalances": [],
+   "preBalances": [
+    11400002502,
+    9590102406,
+    21701760,
+    1,
+    1844441
+   ],
+   "preTokenBalances": [],
+   "rewards": [],
+   "status": {
+    "Err": {
+     "InstructionError": [
+      0,
+      {
+       "Custom": 5457
+      }
+     ]
+    }
+   }
+  },
+  "slot": 479513947,
+  "transaction": {
+   "message": {
+    "accountKeys": [
+     "83TSSS7qojPowqrrvH23mCrhEJjnJG2ygaf7FEq9ZgKC",
+     "AStRAnpi6kFrKypragExgeRoJ1QnKH7pbSjLAKQVWUum",
+     "HLixVmXdBqzP1sXT9au4BHcvUjDgx5ev16cEJdd9tUSM",
+     "11111111111111111111111111111111",
+     "ojh19ojaKduoJZuaJADhcVGp4xt1TcdAvZmpVsCorch"
+    ],
+    "header": {
+     "numReadonlySignedAccounts": 0,
+     "numReadonlyUnsignedAccounts": 2,
+     "numRequiredSignatures": 1
+    },
+    "instructions": [
+     {
+      "accounts": [
+       0,
+       2
+      ],
+      "data": "8soas7NdetvR6PZEziz2VMRMDyg55GsaHCP4ZUhrqLk7H8g6VQWcAbM7iX1FrvVeSxeoLTFNd6SmYEodFKwrYNB4PyDEkYA9hUS8wLh5JBWV",
+      "programIdIndex": 4,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [
+       0,
+       1
+      ],
+      "data": "3Bxs43ZMjSRQLs6o",
+      "programIdIndex": 3,
+      "stackHeight": 1
+     }
+    ],
+    "recentBlockhash": "4xu1scDPbZZSmpGAK9TmC75GfvpbAZFnLU9sxLAMGfrk",
+    "transactionConfig": {
+     "computeUnitLimit": 368,
+     "heapSize": 32768,
+     "loadedAccountsDataSizeLimit": 174336,
+     "priorityFee": 885
+    }
+   },
+   "signatures": [
+    "3kK5myKJwHNjmAmCLsnjLtvwgy28KtJBqw4D3zNYxPKAVAEVjxyfBBC2Vz3pmv7nHJUCxvGpJ6mfyxhWAbuCqT8Q"
+   ]
+  },
+  "transactionIndex": 514,
+  "version": 1
+ }
+}

@@ -1,0 +1,348 @@
+program = "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+name = "Token-2022"
+source = "https://github.com/solana-program/token-2022/blob/main/interface/src/error.rs"
+
+[[errors]]
+code = 0
+name = "NotRentExempt"
+message = "Lamport balance below rent-exempt threshold"
+
+[[errors]]
+code = 1
+name = "InsufficientFunds"
+message = "Insufficient funds"
+
+[[errors]]
+code = 2
+name = "InvalidMint"
+message = "Invalid Mint"
+
+[[errors]]
+code = 3
+name = "MintMismatch"
+message = "Account not associated with this Mint"
+
+[[errors]]
+code = 4
+name = "OwnerMismatch"
+message = "Owner does not match"
+
+[[errors]]
+code = 5
+name = "FixedSupply"
+message = "Fixed supply"
+
+[[errors]]
+code = 6
+name = "AlreadyInUse"
+message = "Already in use"
+
+[[errors]]
+code = 7
+name = "InvalidNumberOfProvidedSigners"
+message = "Invalid number of provided signers"
+
+[[errors]]
+code = 8
+name = "InvalidNumberOfRequiredSigners"
+message = "Invalid number of required signers"
+
+[[errors]]
+code = 9
+name = "UninitializedState"
+message = "State is uninitialized"
+
+[[errors]]
+code = 10
+name = "NativeNotSupported"
+message = "Instruction does not support native tokens"
+
+[[errors]]
+code = 11
+name = "NonNativeHasBalance"
+message = "Non-native account can only be closed if its balance is zero"
+
+[[errors]]
+code = 12
+name = "InvalidInstruction"
+message = "Invalid instruction"
+
+[[errors]]
+code = 13
+name = "InvalidState"
+message = "State is invalid for requested operation"
+
+[[errors]]
+code = 14
+name = "Overflow"
+message = "Operation overflowed"
+
+[[errors]]
+code = 15
+name = "AuthorityTypeNotSupported"
+message = "Account does not support specified authority type"
+
+[[errors]]
+code = 16
+name = "MintCannotFreeze"
+message = "This token mint cannot freeze accounts"
+
+[[errors]]
+code = 17
+name = "AccountFrozen"
+message = "Account is frozen"
+
+[[errors]]
+code = 18
+name = "MintDecimalsMismatch"
+message = "The provided decimals value different from the Mint decimals"
+
+[[errors]]
+code = 19
+name = "NonNativeNotSupported"
+message = "Instruction does not support non-native tokens"
+
+[[errors]]
+code = 20
+name = "ExtensionTypeMismatch"
+message = "Extension type does not match already existing extensions"
+
+[[errors]]
+code = 21
+name = "ExtensionBaseMismatch"
+message = "Extension does not match the base type provided"
+
+[[errors]]
+code = 22
+name = "ExtensionAlreadyInitialized"
+message = "Extension already initialized on this account"
+
+[[errors]]
+code = 23
+name = "ConfidentialTransferAccountHasBalance"
+message = "An account can only be closed if its confidential balance is zero"
+
+[[errors]]
+code = 24
+name = "ConfidentialTransferAccountNotApproved"
+message = "Account not approved for confidential transfers"
+
+[[errors]]
+code = 25
+name = "ConfidentialTransferDepositsAndTransfersDisabled"
+message = "Account not accepting deposits or transfers"
+
+[[errors]]
+code = 26
+name = "ConfidentialTransferElGamalPubkeyMismatch"
+message = "ElGamal public key mismatch"
+
+[[errors]]
+code = 27
+name = "ConfidentialTransferBalanceMismatch"
+message = "Balance mismatch"
+
+[[errors]]
+code = 28
+name = "MintHasSupply"
+message = "Mint has non-zero supply. Burn all tokens before closing the mint"
+
+[[errors]]
+code = 29
+name = "NoAuthorityExists"
+message = "No authority exists to perform the desired operation"
+
+[[errors]]
+code = 30
+name = "TransferFeeExceedsMaximum"
+message = "Transfer fee exceeds maximum of 10,000 basis points"
+
+[[errors]]
+code = 31
+name = "MintRequiredForTransfer"
+message = "Mint required for this account to transfer tokens, use `transfer_checked` or `transfer_checked_with_fee`"
+
+[[errors]]
+code = 32
+name = "FeeMismatch"
+message = "Calculated fee does not match expected fee"
+
+[[errors]]
+code = 33
+name = "FeeParametersMismatch"
+message = "Fee parameters associated with zero-knowledge proofs do not match fee parameters in mint"
+
+[[errors]]
+code = 34
+name = "ImmutableOwner"
+message = "The owner authority cannot be changed"
+
+[[errors]]
+code = 35
+name = "AccountHasWithheldTransferFees"
+message = "An account can only be closed if its withheld fee balance is zero, harvest fees to the mint and try again"
+
+[[errors]]
+code = 36
+name = "NoMemo"
+message = "No memo in previous instruction; required for recipient to receive a transfer"
+
+[[errors]]
+code = 37
+name = "NonTransferable"
+message = "Transfer is disabled for this mint"
+
+[[errors]]
+code = 38
+name = "NonTransferableNeedsImmutableOwnership"
+message = "Non-transferable tokens can't be minted to an account without immutable ownership"
+
+[[errors]]
+code = 39
+name = "MaximumPendingBalanceCreditCounterExceeded"
+message = "The total number of `Deposit` and `Transfer` instructions to an account cannot exceed the associated `maximum_pending_balance_credit_counter`"
+
+[[errors]]
+code = 40
+name = "MaximumDepositAmountExceeded"
+message = "Deposit amount exceeds maximum limit"
+
+[[errors]]
+code = 41
+name = "CpiGuardSettingsLocked"
+message = "CPI Guard cannot be enabled or disabled in CPI"
+
+[[errors]]
+code = 42
+name = "CpiGuardTransferBlocked"
+message = "CPI Guard is enabled, and a program attempted to transfer user funds via CPI without using a delegate"
+
+[[errors]]
+code = 43
+name = "CpiGuardBurnBlocked"
+message = "CPI Guard is enabled, and a program attempted to burn user funds via CPI without using a delegate"
+
+[[errors]]
+code = 44
+name = "CpiGuardCloseAccountBlocked"
+message = "CPI Guard is enabled, and a program attempted to close an account via CPI without returning lamports to owner"
+
+[[errors]]
+code = 45
+name = "CpiGuardApproveBlocked"
+message = "CPI Guard is enabled, and a program attempted to approve a delegate via CPI"
+
+[[errors]]
+code = 46
+name = "CpiGuardSetAuthorityBlocked"
+message = "CPI Guard is enabled, and a program attempted to add or replace an authority via CPI"
+
+[[errors]]
+code = 47
+name = "CpiGuardOwnerChangeBlocked"
+message = "Account ownership cannot be changed while CPI Guard is enabled"
+
+[[errors]]
+code = 48
+name = "ExtensionNotFound"
+message = "Extension not found in account data"
+
+[[errors]]
+code = 49
+name = "NonConfidentialTransfersDisabled"
+message = "Non-confidential transfers disabled"
+
+[[errors]]
+code = 50
+name = "ConfidentialTransferFeeAccountHasWithheldFee"
+message = "An account can only be closed if the confidential withheld fee is zero"
+
+[[errors]]
+code = 51
+name = "InvalidExtensionCombination"
+message = "A mint or an account is initialized to an invalid combination of extensions"
+
+[[errors]]
+code = 52
+name = "InvalidLengthForAlloc"
+message = "Extension allocation with overwrite must use the same length"
+
+[[errors]]
+code = 53
+name = "AccountDecryption"
+message = "Failed to decrypt a confidential transfer account"
+
+[[errors]]
+code = 54
+name = "ProofGeneration"
+message = "Failed to generate proof"
+
+[[errors]]
+code = 55
+name = "InvalidProofInstructionOffset"
+message = "An invalid proof instruction offset was provided"
+
+[[errors]]
+code = 56
+name = "HarvestToMintDisabled"
+message = "Harvest of withheld tokens to mint is disabled"
+
+[[errors]]
+code = 57
+name = "SplitProofContextStateAccountsNotSupported"
+message = "Split proof context state accounts not supported for instruction"
+
+[[errors]]
+code = 58
+name = "NotEnoughProofContextStateAccounts"
+message = "Not enough proof context state accounts provided"
+
+[[errors]]
+code = 59
+name = "MalformedCiphertext"
+message = "Ciphertext is malformed"
+
+[[errors]]
+code = 60
+name = "CiphertextArithmeticFailed"
+message = "Ciphertext arithmetic failed"
+
+[[errors]]
+code = 61
+name = "PedersenCommitmentMismatch"
+message = "Pedersen commitment mismatch"
+
+[[errors]]
+code = 62
+name = "RangeProofLengthMismatch"
+message = "Range proof length mismatch"
+
+[[errors]]
+code = 63
+name = "IllegalBitLength"
+message = "Illegal transfer amount bit length"
+
+[[errors]]
+code = 64
+name = "FeeCalculation"
+message = "Fee calculation failed"
+
+[[errors]]
+code = 65
+name = "IllegalMintBurnConversion"
+message = "Withdraw / Deposit not allowed for confidential-mint-burn"
+
+[[errors]]
+code = 66
+name = "InvalidScale"
+message = "Invalid scale for scaled ui amount"
+
+[[errors]]
+code = 67
+name = "MintPaused"
+message = "Transferring, minting, and burning is paused on this mint"
+
+[[errors]]
+code = 68
+name = "PendingBalanceNonZero"
+message = "Key rotation attempted while pending balance is not zero"

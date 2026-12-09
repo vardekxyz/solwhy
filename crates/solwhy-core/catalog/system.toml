@@ -1,0 +1,48 @@
+program = "11111111111111111111111111111111"
+name = "System Program"
+source = "https://github.com/solana-program/system/blob/main/clients/rust/src/generated/errors/system.rs"
+
+[[errors]]
+code = 0
+name = "AccountAlreadyInUse"
+message = "an account with the same address already exists"
+
+[[errors]]
+code = 1
+name = "ResultWithNegativeLamports"
+message = "account does not have enough SOL to perform the operation"
+
+[[errors]]
+code = 2
+name = "InvalidProgramId"
+message = "cannot assign account to this program id"
+
+[[errors]]
+code = 3
+name = "InvalidAccountDataLength"
+message = "cannot allocate account data of this length"
+
+[[errors]]
+code = 4
+name = "MaxSeedLengthExceeded"
+message = "length of requested seed is too long"
+
+[[errors]]
+code = 5
+name = "AddressWithSeedMismatch"
+message = "provided address does not match addressed derived from seed"
+
+[[errors]]
+code = 6
+name = "NonceNoRecentBlockhashes"
+message = "advancing stored nonce requires a populated RecentBlockhashes sysvar"
+
+[[errors]]
+code = 7
+name = "NonceBlockhashNotExpired"
+message = "stored nonce is still in recent_blockhashes"
+
+[[errors]]
+code = 8
+name = "NonceUnexpectedBlockhashValue"
+message = "specified nonce does not match stored nonce"

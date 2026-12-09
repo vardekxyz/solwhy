@@ -1,0 +1,979 @@
+program = "KLend2g3cP87fffoy8q1mQqGKjrxjC8boSyAYavgmjD"
+name = "Kamino Lend"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 8qLKwp1fk8WyqmzarkuMeZEX3AzL4VDSmA2UZTKT2aCJ"
+
+[[errors]]
+code = 6000
+name = "InvalidMarketAuthority"
+message = "Market authority is invalid"
+
+[[errors]]
+code = 6001
+name = "InvalidMarketOwner"
+message = "Market owner is invalid"
+
+[[errors]]
+code = 6002
+name = "InvalidAccountOwner"
+message = "Input account owner is not the program address"
+
+[[errors]]
+code = 6003
+name = "InvalidAmount"
+message = "Input amount is invalid"
+
+[[errors]]
+code = 6004
+name = "InvalidConfig"
+message = "Input config value is invalid"
+
+[[errors]]
+code = 6005
+name = "InvalidSigner"
+message = "Signer is not allowed to perform this action"
+
+[[errors]]
+code = 6006
+name = "InvalidAccountInput"
+message = "Invalid account input"
+
+[[errors]]
+code = 6007
+name = "MathOverflow"
+message = "Math operation overflow"
+
+[[errors]]
+code = 6008
+name = "InsufficientLiquidity"
+message = "Insufficient liquidity available"
+
+[[errors]]
+code = 6009
+name = "ReserveStale"
+message = "Reserve state needs to be refreshed"
+
+[[errors]]
+code = 6010
+name = "WithdrawTooSmall"
+message = "Withdraw amount too small"
+
+[[errors]]
+code = 6011
+name = "WithdrawTooLarge"
+message = "Withdraw amount too large"
+
+[[errors]]
+code = 6012
+name = "BorrowTooSmall"
+message = "Borrow amount too small to receive liquidity after fees"
+
+[[errors]]
+code = 6013
+name = "BorrowTooLarge"
+message = "Borrow amount too large for deposited collateral"
+
+[[errors]]
+code = 6014
+name = "RepayTooSmall"
+message = "Repay amount too small to transfer liquidity"
+
+[[errors]]
+code = 6015
+name = "LiquidationTooSmall"
+message = "Liquidation amount too small to receive collateral"
+
+[[errors]]
+code = 6016
+name = "ObligationHealthy"
+message = "Cannot liquidate healthy obligations"
+
+[[errors]]
+code = 6017
+name = "ObligationStale"
+message = "Obligation state needs to be refreshed"
+
+[[errors]]
+code = 6018
+name = "ObligationReserveLimit"
+message = "Obligation reserve limit exceeded"
+
+[[errors]]
+code = 6019
+name = "InvalidObligationOwner"
+message = "Obligation owner is invalid"
+
+[[errors]]
+code = 6020
+name = "ObligationDepositsEmpty"
+message = "Obligation deposits are empty"
+
+[[errors]]
+code = 6021
+name = "ObligationBorrowsEmpty"
+message = "Obligation borrows are empty"
+
+[[errors]]
+code = 6022
+name = "ObligationDepositsZero"
+message = "Obligation deposits have zero value"
+
+[[errors]]
+code = 6023
+name = "ObligationBorrowsZero"
+message = "Obligation borrows have zero value"
+
+[[errors]]
+code = 6024
+name = "InvalidObligationCollateral"
+message = "Invalid obligation collateral"
+
+[[errors]]
+code = 6025
+name = "InvalidObligationLiquidity"
+message = "Invalid obligation liquidity"
+
+[[errors]]
+code = 6026
+name = "ObligationCollateralEmpty"
+message = "Obligation collateral is empty"
+
+[[errors]]
+code = 6027
+name = "ObligationLiquidityEmpty"
+message = "Obligation liquidity is empty"
+
+[[errors]]
+code = 6028
+name = "NegativeInterestRate"
+message = "Interest rate is negative"
+
+[[errors]]
+code = 6029
+name = "InvalidOracleConfig"
+message = "Input oracle config is invalid"
+
+[[errors]]
+code = 6030
+name = "InsufficientProtocolFeesToRedeem"
+message = "Insufficient protocol fees to claim or no liquidity available"
+
+[[errors]]
+code = 6031
+name = "FlashBorrowCpi"
+message = "No cpi flash borrows allowed"
+
+[[errors]]
+code = 6032
+name = "NoFlashRepayFound"
+message = "No corresponding repay found for flash borrow"
+
+[[errors]]
+code = 6033
+name = "InvalidFlashRepay"
+message = "Invalid repay found"
+
+[[errors]]
+code = 6034
+name = "FlashRepayCpi"
+message = "No cpi flash repays allowed"
+
+[[errors]]
+code = 6035
+name = "MultipleFlashBorrows"
+message = "Multiple flash borrows not allowed in the same transaction"
+
+[[errors]]
+code = 6036
+name = "FlashLoansDisabled"
+message = "Flash loans are disabled for this reserve"
+
+[[errors]]
+code = 6037
+name = "SwitchboardV2Error"
+message = "Switchboard error"
+
+[[errors]]
+code = 6038
+name = "CouldNotDeserializeScope"
+message = "Cannot deserialize the scope price account"
+
+[[errors]]
+code = 6039
+name = "PriceTooOld"
+message = "Price too old"
+
+[[errors]]
+code = 6040
+name = "PriceTooDivergentFromTwap"
+message = "Price too divergent from twap"
+
+[[errors]]
+code = 6041
+name = "InvalidTwapPrice"
+message = "Invalid twap price"
+
+[[errors]]
+code = 6042
+name = "GlobalEmergencyMode"
+message = "Emergency mode is enabled"
+
+[[errors]]
+code = 6043
+name = "InvalidFlag"
+message = "Invalid lending market config"
+
+[[errors]]
+code = 6044
+name = "PriceNotValid"
+message = "Price is not valid"
+
+[[errors]]
+code = 6045
+name = "PriceIsBiggerThanHeuristic"
+message = "Price is bigger than allowed by heuristic"
+
+[[errors]]
+code = 6046
+name = "PriceIsLowerThanHeuristic"
+message = "Price lower than allowed by heuristic"
+
+[[errors]]
+code = 6047
+name = "PriceIsZero"
+message = "Price is zero"
+
+[[errors]]
+code = 6048
+name = "PriceConfidenceTooWide"
+message = "Price confidence too wide"
+
+[[errors]]
+code = 6049
+name = "IntegerOverflow"
+message = "Conversion between integers failed"
+
+[[errors]]
+code = 6050
+name = "NoFarmForReserve"
+message = "This reserve does not have a farm"
+
+[[errors]]
+code = 6051
+name = "IncorrectInstructionInPosition"
+message = "Wrong instruction at expected position"
+
+[[errors]]
+code = 6052
+name = "NoPriceFound"
+message = "No price found"
+
+[[errors]]
+code = 6053
+name = "InvalidTwapConfig"
+message = "Invalid Twap configuration: Twap is enabled but one of the enabled price doesn't have a twap"
+
+[[errors]]
+code = 6054
+name = "InvalidPythPriceAccount"
+message = "Pyth price account does not match configuration"
+
+[[errors]]
+code = 6055
+name = "InvalidSwitchboardAccount"
+message = "Switchboard account(s) do not match configuration"
+
+[[errors]]
+code = 6056
+name = "InvalidScopePriceAccount"
+message = "Scope price account does not match configuration"
+
+[[errors]]
+code = 6057
+name = "ObligationCollateralLtvZero"
+message = "The obligation has one collateral with an LTV set to 0. Withdraw it before withdrawing other collaterals"
+
+[[errors]]
+code = 6058
+name = "InvalidObligationSeedsValue"
+message = "Seeds must be default pubkeys for tag 0, and mint addresses for tag 1 or 2"
+
+[[errors]]
+code = 6059
+name = "DeprecatedInvalidObligationId"
+message = "[DEPRECATED] Obligation id must be 0"
+
+[[errors]]
+code = 6060
+name = "InvalidBorrowRateCurvePoint"
+message = "Invalid borrow rate curve point"
+
+[[errors]]
+code = 6061
+name = "InvalidUtilizationRate"
+message = "Invalid utilization rate"
+
+[[errors]]
+code = 6062
+name = "CannotSocializeObligationWithCollateral"
+message = "Obligation hasn't been fully liquidated and debt cannot be socialized."
+
+[[errors]]
+code = 6063
+name = "ObligationEmpty"
+message = "Obligation has no borrows or deposits."
+
+[[errors]]
+code = 6064
+name = "WithdrawalCapReached"
+message = "Withdrawal cap is reached"
+
+[[errors]]
+code = 6065
+name = "LastTimestampGreaterThanCurrent"
+message = "The last interval start timestamp is greater than the current timestamp"
+
+[[errors]]
+code = 6066
+name = "LiquidationRewardTooSmall"
+message = "The reward amount is less than the minimum acceptable received liquidity"
+
+[[errors]]
+code = 6067
+name = "IsolatedAssetTierViolation"
+message = "Isolated Asset Tier Violation"
+
+[[errors]]
+code = 6068
+name = "InconsistentElevationGroup"
+message = "The obligation's elevation group and the reserve's are not the same"
+
+[[errors]]
+code = 6069
+name = "InvalidElevationGroup"
+message = "The elevation group chosen for the reserve does not exist in the lending market"
+
+[[errors]]
+code = 6070
+name = "InvalidElevationGroupConfig"
+message = "The elevation group updated has wrong parameters set"
+
+[[errors]]
+code = 6071
+name = "UnhealthyElevationGroupLtv"
+message = "The current obligation must have most or all its debt repaid before changing the elevation group"
+
+[[errors]]
+code = 6072
+name = "ElevationGroupNewLoansDisabled"
+message = "Elevation group does not accept any new loans or any new borrows/withdrawals"
+
+[[errors]]
+code = 6073
+name = "ReserveDeprecated"
+message = "Reserve was deprecated, no longer usable"
+
+[[errors]]
+code = 6074
+name = "ReferrerAccountNotInitialized"
+message = "Referrer account not initialized"
+
+[[errors]]
+code = 6075
+name = "ReferrerAccountMintMissmatch"
+message = "Referrer account mint does not match the operation reserve mint"
+
+[[errors]]
+code = 6076
+name = "ReferrerAccountWrongAddress"
+message = "Referrer account address is not a valid program address"
+
+[[errors]]
+code = 6077
+name = "ReferrerAccountReferrerMissmatch"
+message = "Referrer account referrer does not match the owner referrer"
+
+[[errors]]
+code = 6078
+name = "ReferrerAccountMissing"
+message = "Referrer account missing for obligation with referrer"
+
+[[errors]]
+code = 6079
+name = "InsufficientReferralFeesToRedeem"
+message = "Insufficient referral fees to claim or no liquidity available"
+
+[[errors]]
+code = 6080
+name = "CpiDisabled"
+message = "CPI disabled for this instruction"
+
+[[errors]]
+code = 6081
+name = "ShortUrlNotAsciiAlphanumeric"
+message = "Referrer short_url is not ascii alphanumeric"
+
+[[errors]]
+code = 6082
+name = "ReserveObsolete"
+message = "Reserve is marked as obsolete"
+
+[[errors]]
+code = 6083
+name = "ElevationGroupAlreadyActivated"
+message = "Obligation already part of the same elevation group"
+
+[[errors]]
+code = 6084
+name = "ObligationInObsoleteReserve"
+message = "Obligation has a deposit or borrow in an obsolete reserve"
+
+[[errors]]
+code = 6085
+name = "ReferrerStateOwnerMismatch"
+message = "Referrer state owner does not match the given signer"
+
+[[errors]]
+code = 6086
+name = "UserMetadataOwnerAlreadySet"
+message = "User metadata owner is already set"
+
+[[errors]]
+code = 6087
+name = "CollateralNonLiquidatable"
+message = "This collateral cannot be liquidated (LTV set to 0)"
+
+[[errors]]
+code = 6088
+name = "BorrowingDisabled"
+message = "Borrowing is disabled"
+
+[[errors]]
+code = 6089
+name = "BorrowLimitExceeded"
+message = "Cannot borrow above borrow limit"
+
+[[errors]]
+code = 6090
+name = "DepositLimitExceeded"
+message = "Cannot deposit above deposit limit"
+
+[[errors]]
+code = 6091
+name = "BorrowingDisabledOutsideElevationGroup"
+message = "Reserve does not accept any new borrows outside elevation group"
+
+[[errors]]
+code = 6092
+name = "NetValueRemainingTooSmall"
+message = "Net value remaining too small"
+
+[[errors]]
+code = 6093
+name = "WorseLtvBlocked"
+message = "Cannot get the obligation in a worse position"
+
+[[errors]]
+code = 6094
+name = "LiabilitiesBiggerThanAssets"
+message = "Cannot have more liabilities than assets in a position"
+
+[[errors]]
+code = 6095
+name = "ReserveTokenBalanceMismatch"
+message = "Reserve state and token account cannot drift"
+
+[[errors]]
+code = 6096
+name = "ReserveVaultBalanceMismatch"
+message = "Reserve token account has been unexpectedly modified"
+
+[[errors]]
+code = 6097
+name = "ReserveAccountingMismatch"
+message = "Reserve internal state accounting has been unexpectedly modified"
+
+[[errors]]
+code = 6098
+name = "BorrowingAboveUtilizationRateDisabled"
+message = "Borrowing above set utilization rate is disabled"
+
+[[errors]]
+code = 6099
+name = "LiquidationBorrowFactorPriority"
+message = "Liquidation must prioritize the debt with the highest borrow factor"
+
+[[errors]]
+code = 6100
+name = "LiquidationLowestLiquidationLtvPriority"
+message = "Liquidation must prioritize the collateral with the lowest liquidation LTV"
+
+[[errors]]
+code = 6101
+name = "ElevationGroupBorrowLimitExceeded"
+message = "Elevation group borrow limit exceeded"
+
+[[errors]]
+code = 6102
+name = "ElevationGroupWithoutDebtReserve"
+message = "The elevation group does not have a debt reserve defined"
+
+[[errors]]
+code = 6103
+name = "ElevationGroupMaxCollateralReserveZero"
+message = "The elevation group does not allow any collateral reserves"
+
+[[errors]]
+code = 6104
+name = "ElevationGroupHasAnotherDebtReserve"
+message = "In elevation group attempt to borrow from a reserve that is not the debt reserve"
+
+[[errors]]
+code = 6105
+name = "ElevationGroupDebtReserveAsCollateral"
+message = "The elevation group's debt reserve cannot be used as a collateral reserve"
+
+[[errors]]
+code = 6106
+name = "ObligationCollateralExceedsElevationGroupLimit"
+message = "Obligation have more collateral than the maximum allowed by the elevation group"
+
+[[errors]]
+code = 6107
+name = "ObligationElevationGroupMultipleDebtReserve"
+message = "Obligation is an elevation group but have more than one debt reserve"
+
+[[errors]]
+code = 6108
+name = "UnsupportedTokenExtension"
+message = "Mint has a token (2022) extension that is not supported"
+
+[[errors]]
+code = 6109
+name = "InvalidTokenAccount"
+message = "Can't have an spl token mint with a t22 account"
+
+[[errors]]
+code = 6110
+name = "DepositDisabledOutsideElevationGroup"
+message = "Can't deposit into this reserve outside elevation group"
+
+[[errors]]
+code = 6111
+name = "DeprecatedCannotCalculateReferralAmountDueToSlotsMismatch"
+message = "[DEPRECATED] Cannot calculate referral amount due to slots mismatch"
+
+[[errors]]
+code = 6112
+name = "ObligationOwnersMustMatch"
+message = "Obligation owners must match"
+
+[[errors]]
+code = 6113
+name = "ObligationsMustMatch"
+message = "Obligations must match"
+
+[[errors]]
+code = 6114
+name = "LendingMarketsMustMatch"
+message = "Lending markets must match"
+
+[[errors]]
+code = 6115
+name = "ObligationCurrentlyMarkedForDeleveraging"
+message = "Obligation is already marked for deleveraging"
+
+[[errors]]
+code = 6116
+name = "MaximumWithdrawValueZero"
+message = "Maximum withdrawable value of this collateral is zero, LTV needs improved"
+
+[[errors]]
+code = 6117
+name = "ZeroMaxLtvAssetsInDeposits"
+message = "No max LTV 0 assets allowed in deposits for repay and withdraw"
+
+[[errors]]
+code = 6118
+name = "LowestLtvAssetsPriority"
+message = "Withdrawing must prioritize the collateral with the lowest reserve max-LTV"
+
+[[errors]]
+code = 6119
+name = "WorseLtvThanUnhealthyLtv"
+message = "Cannot get the obligation liquidatable"
+
+[[errors]]
+code = 6120
+name = "FarmAccountsMissing"
+message = "Farm accounts to refresh are missing"
+
+[[errors]]
+code = 6121
+name = "RepayTooSmallForFullLiquidation"
+message = "Repay amount is too small to satisfy the mandatory full liquidation"
+
+[[errors]]
+code = 6122
+name = "InsufficientRepayAmount"
+message = "Liquidator provided repay amount lower than required by liquidation rules"
+
+[[errors]]
+code = 6123
+name = "OrderIndexOutOfBounds"
+message = "Order of the given index cannot exist"
+
+[[errors]]
+code = 6124
+name = "InvalidOrderConfiguration"
+message = "Given order configuration has wrong parameters"
+
+[[errors]]
+code = 6125
+name = "OrderConfigurationNotSupportedByObligation"
+message = "Given order configuration cannot be used with the current state of the obligation"
+
+[[errors]]
+code = 6126
+name = "OperationNotPermittedWithCurrentObligationOrders"
+message = "Single debt, single collateral obligation orders have to be cancelled before changing the deposit/borrow count"
+
+[[errors]]
+code = 6127
+name = "OperationNotPermittedMarketImmutable"
+message = "Cannot update lending market because it is set as immutable"
+
+[[errors]]
+code = 6128
+name = "OrderCreationDisabled"
+message = "Creation of new orders is disabled"
+
+[[errors]]
+code = 6129
+name = "NoUpgradeAuthority"
+message = "Cannot initialize global config because there is no upgrade authority to the program"
+
+[[errors]]
+code = 6130
+name = "InitialAdminDepositExecuted"
+message = "Initial admin deposit in reserve already executed"
+
+[[errors]]
+code = 6131
+name = "ReserveHasNotReceivedInitialDeposit"
+message = "Reserve has not received the initial deposit, cannot update config"
+
+[[errors]]
+code = 6132
+name = "CTokenUsageBlocked"
+message = "CToken minting/redeeming is blocked for this reserve"
+
+[[errors]]
+code = 6133
+name = "CannotUseSameReserve"
+message = "Cannot call ix with same reserve"
+
+[[errors]]
+code = 6134
+name = "TransactionIncludesRestrictedPrograms"
+message = "Transaction includes restricted programs"
+
+[[errors]]
+code = 6135
+name = "BorrowOrderDebtLiquidityMintMismatch"
+message = "There is no borrow order requesting debt in the given asset"
+
+[[errors]]
+code = 6136
+name = "DebtReserveMaxBorrowRateExceeded"
+message = "Debt reserve's max borrow rate exceeds the owner's accepted maximum"
+
+[[errors]]
+code = 6137
+name = "DebtReserveMinDebtTermInsufficient"
+message = "Debt reserve's debt term is shorter than the owner's accepted minimum"
+
+[[errors]]
+code = 6138
+name = "BorrowOrderFillTimeLimitExceeded"
+message = "Borrow order can no longer be filled"
+
+[[errors]]
+code = 6139
+name = "ReserveDebtMaturityReached"
+message = "Cannot borrow from a reserve that reached its debt maturity timestamp"
+
+[[errors]]
+code = 6140
+name = "NonUpdatableOrderConfiguration"
+message = "Some piece of the order's configuration cannot be updated (the order should be cancelled and placed again)"
+
+[[errors]]
+code = 6141
+name = "BorrowOrderExecutionDisabled"
+message = "Execution of borrow orders is disabled"
+
+[[errors]]
+code = 6142
+name = "DebtReachedReserveDebtTerm"
+message = "Cannot increase the debt that has reached its end of term configured by the reserve"
+
+[[errors]]
+code = 6143
+name = "ExpectationNotMet"
+message = "The on-chain state does not meet expectation specified by the caller, so the operation must be aborted (to avoid race conditions)"
+
+[[errors]]
+code = 6144
+name = "BorrowOrderFillValueTooSmall"
+message = "Available liquidity could not satisfy the minimum required borrow order fill value"
+
+[[errors]]
+code = 6145
+name = "WithdrawTicketIssuanceDisabled"
+message = "Issuing new withdraw tickets is disabled by the market"
+
+[[errors]]
+code = 6146
+name = "WithdrawTicketRedemptionDisabled"
+message = "Redeeming withdraw tickets is disabled by the market"
+
+[[errors]]
+code = 6147
+name = "WithdrawTicketStillValid"
+message = "Recovering collateral is only available after the withdraw ticket has been marked invalid"
+
+[[errors]]
+code = 6148
+name = "WithdrawTicketRequiresFullRedemption"
+message = "The withdraw ticket's current state requires that it is fully redeemed (e.g. due to owner ATA creation), but there is not enough liquidity"
+
+[[errors]]
+code = 6149
+name = "UserTokenBalanceMismatch"
+message = "The user's token account has changed its balance in an unexpected way"
+
+[[errors]]
+code = 6150
+name = "WithdrawQueuedLiquidityValueTooSmall"
+message = "Available liquidity could not satisfy the minimum required ticketed withdrawal value"
+
+[[errors]]
+code = 6151
+name = "InvalidTokenAccountState"
+message = "Token account is in a state preventing the handler's operation (e.g. frozen or delegate)"
+
+[[errors]]
+code = 6152
+name = "WithdrawTicketInvalid"
+message = "Cannot use ticket that was already marked invalid"
+
+[[errors]]
+code = 6153
+name = "BorrowOrderValueTooSmall"
+message = "Borrow order's value would be below the market-configured minimum"
+
+[[errors]]
+code = 6154
+name = "WithdrawTicketValueTooSmall"
+message = "Withdraw ticket's value would be below the market-configured minimum"
+
+[[errors]]
+code = 6155
+name = "InvalidWithdrawTicketProgressCallbackConfig"
+message = "Invalid configuration or required custom accounts for the requested withdraw ticket callback type"
+
+[[errors]]
+code = 6156
+name = "WithdrawTicketProgressCallbackAccountsMissing"
+message = "One or more accounts required by the ticket's configured progress callback are missing"
+
+[[errors]]
+code = 6157
+name = "BorrowRolloverConfigurationDisabled"
+message = "Configuring auto-rollover on loans is disabled by market owner"
+
+[[errors]]
+code = 6158
+name = "InvalidObligationConfigUpdateSubject"
+message = "Invalid specification of the Obligation's part to be configured"
+
+[[errors]]
+code = 6159
+name = "BorrowRolloverLiquidityMintMismatch"
+message = "Auto-rollover must use a target reserve of the same token"
+
+[[errors]]
+code = 6160
+name = "ObligationBorrowRolloverNotApplicable"
+message = "The given borrow is not fixed-term and does not require rolling over"
+
+[[errors]]
+code = 6161
+name = "ObligationBorrowOutsideRolloverWindow"
+message = "The given borrow is outside the corresponding market-configured rollover window"
+
+[[errors]]
+code = 6162
+name = "ObligationBorrowRolloverNotEnabledByOwner"
+message = "Obligation's owner did not opt-in for auto-rollover of the given borrow"
+
+[[errors]]
+code = 6163
+name = "ObligationBorrowRolloverTargetReserveMismatch"
+message = "Obligation's owner did not allow to roll over into terms offered by the given reserve"
+
+[[errors]]
+code = 6164
+name = "BorrowRolloverExecutionDisabled"
+message = "Executing auto-rollover is disabled by market owner"
+
+[[errors]]
+code = 6165
+name = "ObligationAccountingMismatch"
+message = "Obligation internal state accounting has been unexpectedly modified"
+
+[[errors]]
+code = 6166
+name = "PartialRolloverValueTooSmall"
+message = "Partial rollover amount is below the market-configured minimum value"
+
+[[errors]]
+code = 6167
+name = "ObligationBorrowRolloverConfigMismatch"
+message = "Pre-existing rollover configuration of the loan cannot be overwritten by the operation"
+
+[[errors]]
+code = 6168
+name = "ObligationBorrowRolloverMustProlongDebtTerm"
+message = "Rollover into existing borrow must prolong the remaining debt term"
+
+[[errors]]
+code = 6169
+name = "RolloverNotSupportedInElevationGroup"
+message = "Rollover is not supported for obligations in an elevation group"
+
+[[errors]]
+code = 6170
+name = "WithdrawTicketCancellationDisabled"
+message = "Cancelling withdraw tickets is disabled by the market"
+
+[[errors]]
+code = 6171
+name = "WithdrawTicketFullyCancelled"
+message = "Cannot use ticket that was already fully-cancelled"
+
+[[errors]]
+code = 6172
+name = "CloneSourceReserveDisabled"
+message = "Cannot clone config from a reserve that is disabled"
+
+[[errors]]
+code = 6173
+name = "CloneTargetReserveAlreadyInUse"
+message = "Cannot clone config into a reserve that has been in use"
+
+[[errors]]
+code = 6174
+name = "ClonedReserveLiquidityMintMismatch"
+message = "Cannot clone config between reserves of different mints"
+
+[[errors]]
+code = 6175
+name = "ReserveEmergencyMode"
+message = "Reserve emergency mode is enabled"
+
+[[errors]]
+code = 6176
+name = "ObligationOwnershipTransferInProgress"
+message = "Obligation ownership transfer is in progress"
+
+[[errors]]
+code = 6177
+name = "ObligationOwnershipTransferNotInInitiatedState"
+message = "Obligation ownership transfer is not in initiated state"
+
+[[errors]]
+code = 6178
+name = "ObligationPendingOwnerNotSet"
+message = "Obligation pending owner not set"
+
+[[errors]]
+code = 6179
+name = "ObligationInvalidPendingOwner"
+message = "Invalid pending owner address"
+
+[[errors]]
+code = 6180
+name = "ObligationOwnershipTransferNotApproved"
+message = "Obligation ownership transfer not approved by admin"
+
+[[errors]]
+code = 6181
+name = "ObligationHasActiveBorrowOrders"
+message = "Obligation has active borrow orders"
+
+[[errors]]
+code = 6182
+name = "OnlyComputeBudgetCompanionIxsAllowed"
+message = "Only ComputeBudget instructions may accompany this instruction"
+
+[[errors]]
+code = 6183
+name = "MissingPermissioner"
+message = "Required permissioning account is missing"
+
+[[errors]]
+code = 6184
+name = "ReserveRewardsDisabled"
+message = "Reserve rewards are disabled on this market (reserve_rewards_max_apr_bps is 0)"
+
+[[errors]]
+code = 6185
+name = "TransactionIncludesNonceInstruction"
+message = "Transaction includes a nonce instruction, which is not allowed for admin operations"
+
+[[errors]]
+code = 6186
+name = "ObligationOrderExecutionDisabled"
+message = "Execution of obligation orders is disabled"
+
+[[errors]]
+code = 6187
+name = "ObligationOrderConditionNotMet"
+message = "Obligation order at the given index is inactive or its condition is not currently met"
+
+[[errors]]
+code = 6188
+name = "OrderExecutionSlippageExceeded"
+message = "Order execution breaches the executor's slippage bounds: liquidity given exceeds the max, or received is below the min"
+
+[[errors]]
+code = 6189
+name = "ObligationOrderDebtMintMismatch"
+message = "The given debt reserve's mint does not match the order's debt mint"
+
+[[errors]]
+code = 6190
+name = "ObligationOrderExecutionValueTooSmall"
+message = "Executed obligation order amount has value below the market-configured minimum"
+
+[[errors]]
+code = 6191
+name = "ObligationOrderRemainingValueTooSmall"
+message = "Obligation order's remaining amount would have value below the market-configured minimum"
+
+[[errors]]
+code = 6192
+name = "ObligationOrderCollateralMintMismatch"
+message = "The given collateral reserve's mint does not match the order's collateral mint"
+
+[[errors]]
+code = 6193
+name = "ObligationOrderOpportunityTypeMismatch"
+message = "The order's opportunity type does not match the one expected by the executor"
+
+[[errors]]
+code = 6194
+name = "ObligationHasActiveObligationOrders"
+message = "Obligation has active obligation orders"

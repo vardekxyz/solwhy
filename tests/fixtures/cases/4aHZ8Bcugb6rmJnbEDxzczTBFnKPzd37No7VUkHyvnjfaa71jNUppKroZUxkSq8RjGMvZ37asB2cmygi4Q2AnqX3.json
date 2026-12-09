@@ -1,0 +1,193 @@
+{
+ "source": "drift-v2",
+ "signature": "4aHZ8Bcugb6rmJnbEDxzczTBFnKPzd37No7VUkHyvnjfaa71jNUppKroZUxkSq8RjGMvZ37asB2cmygi4Q2AnqX3",
+ "getTransaction": {
+  "blockTime": 1796841910,
+  "meta": {
+   "computeUnitsConsumed": 5608,
+   "costUnits": 9181,
+   "err": {
+    "InstructionError": [
+     1,
+     {
+      "Custom": 101
+     }
+    ]
+   },
+   "fee": 5000,
+   "innerInstructions": [],
+   "loadedAddresses": {
+    "readonly": [
+     "5zpq7DvB6UdFFvpmBPspGPNfUGoBRRCE2HHg5u3gxcsN",
+     "DVYXHwLhwALZm94pChALZDJ2b6a7uZTKPXntAGMQtRoM",
+     "8UJgxaiQx5nTrdDgph5FiahMmzduuLTLf5WmsPegYA6W",
+     "25Eax9W8SA3wpCQFhJEGyHhQ2NDHEshZEDzyMNtthR8D",
+     "4VMtKepA6iFwMTJ7bBbdcGxavNRKiDjxxRr1CaB2NnFJ",
+     "3m6i4RFWEDw2Ft4tFHPJtYgmpPe21k56M3FHeWYrgGBz",
+     "9VCioxmni2gDLv11qufWzT3RDERhQE4iY5Gf7NTfYyAV",
+     "35MbvS1Juz2wf7GsyHrkCw8yfKciRLxVpEhfZDZFrB4R",
+     "93FG52TzNKCnMiasV14Ba34BYcHDb9p4zK4GjZnLwqWR"
+    ],
+    "writable": [
+     "6gMq3mRCKf8aP3ttTyYhuijVZ2LGi14oDsBbkgubfLB3",
+     "2UZMvVTBQR9yWxrEdzEQzXWE61bUjqQ5VpJAGqVb3B19"
+    ]
+   },
+   "logMessages": [
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH invoke [1]",
+    "Program log: AnchorError occurred. Error Code: InstructionFallbackNotFound. Error Number: 101. Error Message: Fallback functions are not supported.",
+    "Program dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH consumed 5458 of 599850 compute units",
+    "Program dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH failed: custom program error: 0x65"
+   ],
+   "postBalances": [
+    4655056,
+    31347840,
+    1,
+    49155476,
+    12044300,
+    6291851,
+    9354251,
+    7795213,
+    6291840,
+    54889725,
+    9354251,
+    1224960,
+    1224971,
+    1224971,
+    1224970,
+    1224971
+   ],
+   "postTokenBalances": [],
+   "preBalances": [
+    4660056,
+    31347840,
+    1,
+    49155476,
+    12044300,
+    6291851,
+    9354251,
+    7795213,
+    6291840,
+    54889725,
+    9354251,
+    1224960,
+    1224971,
+    1224971,
+    1224970,
+    1224971
+   ],
+   "preTokenBalances": [],
+   "rewards": [],
+   "status": {
+    "Err": {
+     "InstructionError": [
+      1,
+      {
+       "Custom": 101
+      }
+     ]
+    }
+   }
+  },
+  "slot": 479502201,
+  "transaction": {
+   "message": {
+    "accountKeys": [
+     "2zgfKhpLV1YbBC9mRjwvduWnJ271aKamttc6xQgYcZkJ",
+     "5u1nWWTxheCawddikeNZiyGFj8RgSwanN2kLW2Awnvf3",
+     "ComputeBudget111111111111111111111111111111",
+     "dRiftyHA39MWEi3m9aunc5MzRF1JYuBsbn6VPcn33UH",
+     "GXWqPpjQpdz7KZw9p7f5PX2eGxHAhvpNXiviFkAB8zXg"
+    ],
+    "addressTableLookups": [
+     {
+      "accountKey": "Fpys8GRa5RBWfyeN7AaDUwFGD1zkDCA4z3t4CJLV8dfL",
+      "readonlyIndexes": [
+       131,
+       119,
+       1,
+       5
+      ],
+      "writableIndexes": [
+       91,
+       3
+      ]
+     },
+     {
+      "accountKey": "EiWSskK5HXnBTptiS5DH6gpAJRVNQ3cAhTKBGaiaysAb",
+      "readonlyIndexes": [
+       157,
+       48,
+       42,
+       49,
+       41
+      ],
+      "writableIndexes": []
+     }
+    ],
+    "header": {
+     "numReadonlySignedAccounts": 0,
+     "numReadonlyUnsignedAccounts": 3,
+     "numRequiredSignatures": 1
+    },
+    "instructions": [
+     {
+      "accounts": [],
+      "data": "JzwPro",
+      "programIdIndex": 2,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [
+       7,
+       1,
+       0,
+       11,
+       12,
+       13,
+       14,
+       15,
+       8,
+       5,
+       9,
+       6,
+       10
+      ],
+      "data": "4Tfcx22B6pzky65EzopvbkTLcentK8bmVVymZ1MMG9U51LUrEhZEsrP",
+      "programIdIndex": 3,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [
+       7,
+       1,
+       0,
+       4,
+       11,
+       12,
+       13,
+       14,
+       15,
+       8,
+       5,
+       9,
+       6,
+       10
+      ],
+      "data": "3RuXFCANgJosCT",
+      "programIdIndex": 3,
+      "stackHeight": 1
+     }
+    ],
+    "recentBlockhash": "CANV4wKV3QF7pxuwg8jibMY3PhPAmGxEix3JAxrZ8CR3"
+   },
+   "signatures": [
+    "4aHZ8Bcugb6rmJnbEDxzczTBFnKPzd37No7VUkHyvnjfaa71jNUppKroZUxkSq8RjGMvZ37asB2cmygi4Q2AnqX3"
+   ]
+  },
+  "transactionIndex": 245,
+  "version": 0
+ }
+}

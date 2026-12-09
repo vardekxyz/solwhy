@@ -1,0 +1,308 @@
+program = "675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"
+name = "Raydium AMM v4"
+source = "https://github.com/raydium-io/raydium-amm/blob/master/program/src/error.rs"
+
+[[errors]]
+code = 0
+name = "AlreadyInUse"
+message = "Already in use."
+
+[[errors]]
+code = 1
+name = "InvalidProgramAddress"
+message = "Invalid program address."
+
+[[errors]]
+code = 2
+name = "ExpectedMint"
+message = "Expected mint."
+
+[[errors]]
+code = 3
+name = "ExpectedAccount"
+message = "Expected account."
+
+[[errors]]
+code = 4
+name = "InvalidCoinVault"
+message = "Invalid coin vault."
+
+[[errors]]
+code = 5
+name = "InvalidPCVault"
+message = "Invalid PC vault."
+
+[[errors]]
+code = 6
+name = "InvalidTokenLP"
+message = "Invalid token LP."
+
+[[errors]]
+code = 7
+name = "InvalidDestTokenCoin"
+message = "Invalid destination token coin."
+
+[[errors]]
+code = 8
+name = "InvalidDestTokenPC"
+message = "Invalid destination token PC."
+
+[[errors]]
+code = 9
+name = "InvalidPoolMint"
+message = "Invalid pool mint."
+
+[[errors]]
+code = 10
+name = "InvalidOpenOrders"
+message = "Invalid open orders."
+
+[[errors]]
+code = 11
+name = "InvalidMarket"
+message = "Invalid market."
+
+[[errors]]
+code = 12
+name = "InvalidMarketProgram"
+message = "Invalid market program."
+
+[[errors]]
+code = 13
+name = "InvalidTargetOrders"
+message = "Invalid target orders."
+
+[[errors]]
+code = 14
+name = "AccountNeedWriteable"
+message = "Account must be writable."
+
+[[errors]]
+code = 15
+name = "AccountNeedReadOnly"
+message = "Account must be read-only."
+
+[[errors]]
+code = 16
+name = "InvalidCoinMint"
+message = "Invalid coin mint."
+
+[[errors]]
+code = 17
+name = "InvalidPCMint"
+message = "Invalid PC mint."
+
+[[errors]]
+code = 18
+name = "InvalidOwner"
+message = "Invalid owner."
+
+[[errors]]
+code = 19
+name = "InvalidSupply"
+message = "Invalid supply."
+
+[[errors]]
+code = 20
+name = "InvalidDelegate"
+message = "Invalid delegate."
+
+[[errors]]
+code = 21
+name = "InvalidSignAccount"
+message = "Invalid sign account."
+
+[[errors]]
+code = 22
+name = "InvalidStatus"
+message = "Invalid status."
+
+[[errors]]
+code = 23
+name = "InvalidInstruction"
+message = "Invalid instruction."
+
+[[errors]]
+code = 24
+name = "WrongAccountsNumber"
+message = "Wrong accounts number."
+
+[[errors]]
+code = 25
+name = "InvalidTargetAccountOwner"
+message = "Invalid target account owner."
+
+[[errors]]
+code = 26
+name = "InvalidTargetOwner"
+message = "Invalid target owner."
+
+[[errors]]
+code = 27
+name = "InvalidAmmAccountOwner"
+message = "Invalid AMM account owner."
+
+[[errors]]
+code = 28
+name = "InvalidParamsSet"
+message = "Invalid parameter set."
+
+[[errors]]
+code = 29
+name = "InvalidInput"
+message = "Invalid input."
+
+[[errors]]
+code = 30
+name = "ExceededSlippage"
+message = "Exceeded desired slippage limit."
+
+[[errors]]
+code = 31
+name = "CalculationExRateFailure"
+message = "Calculation exchange rate failed."
+
+[[errors]]
+code = 32
+name = "CheckedSubOverflow"
+message = "Checked subtraction overflow."
+
+[[errors]]
+code = 33
+name = "CheckedAddOverflow"
+message = "Checked addition overflow."
+
+[[errors]]
+code = 34
+name = "CheckedMulOverflow"
+message = "Checked multiplication overflow."
+
+[[errors]]
+code = 35
+name = "CheckedDivOverflow"
+message = "Checked division overflow."
+
+[[errors]]
+code = 36
+name = "CheckedEmptyFunds"
+message = "Empty funds."
+
+[[errors]]
+code = 37
+name = "CalcPnlError"
+message = "P&L calculation error."
+
+[[errors]]
+code = 38
+name = "InvalidSplTokenProgram"
+message = "Invalid SPL token program."
+
+[[errors]]
+code = 39
+name = "TakePnlError"
+message = "Take P&L error."
+
+[[errors]]
+code = 40
+name = "InsufficientFunds"
+message = "Insufficient funds."
+
+[[errors]]
+code = 41
+name = "ConversionFailure"
+message = "Conversion to u64 failed with overflow or underflow."
+
+[[errors]]
+code = 42
+name = "InvalidUserToken"
+message = "User token input does not match AMM."
+
+[[errors]]
+code = 43
+name = "InvalidSrmMint"
+message = "Invalid SRM mint."
+
+[[errors]]
+code = 44
+name = "InvalidSrmToken"
+message = "Invalid SRM token."
+
+[[errors]]
+code = 45
+name = "TooManyOpenOrders"
+message = "Too many open orders."
+
+[[errors]]
+code = 46
+name = "OrderAtSlotIsPlaced"
+message = "Order at slot is already placed."
+
+[[errors]]
+code = 47
+name = "InvalidSysProgramAddress"
+message = "Invalid system program address."
+
+[[errors]]
+code = 48
+name = "InvalidFee"
+message = "Invalid fee."
+
+[[errors]]
+code = 49
+name = "RepeatCreateAmm"
+message = "Repeat AMM creation for the market."
+
+[[errors]]
+code = 50
+name = "NotAllowZeroLP"
+message = "Zero LP not allowed."
+
+[[errors]]
+code = 51
+name = "InvalidCloseAuthority"
+message = "Token account has a close authority."
+
+[[errors]]
+code = 52
+name = "InvalidFreezeAuthority"
+message = "Pool token mint has a freeze authority."
+
+[[errors]]
+code = 53
+name = "InvalidReferPCMint"
+message = "Invalid referrer PC mint."
+
+[[errors]]
+code = 54
+name = "InvalidConfigAccount"
+message = "Invalid configuration account."
+
+[[errors]]
+code = 55
+name = "RepeatCreateConfigAccount"
+message = "Repeat configuration account creation."
+
+[[errors]]
+code = 56
+name = "MarketLotSizeIsTooLarge"
+message = "Market lot size is too large."
+
+[[errors]]
+code = 57
+name = "InitLpAmountTooLess"
+message = "Initial LP amount is too low."
+
+[[errors]]
+code = 58
+name = "UnknownAmmError"
+message = "Unknown AMM error."
+
+[[errors]]
+code = 59
+name = "NotAllowed"
+message = "Not allowed due to same mint."
+
+[[errors]]
+code = 60
+name = "LamportsCalculateError"
+message = "Lamports calculate error."

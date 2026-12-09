@@ -1,0 +1,8 @@
+program = "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+name = "Associated Token Account"
+source = "https://github.com/solana-program/associated-token-account/blob/main/interface/src/error.rs"
+
+[[errors]]
+code = 0
+name = "InvalidOwner"
+message = "Associated token account owner does not match address derivation"

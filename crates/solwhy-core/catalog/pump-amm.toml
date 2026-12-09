@@ -1,0 +1,248 @@
+program = "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA"
+name = "PumpSwap AMM"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 5fLnXNNoZcZt9Qku6HARM3un3Ttm2cGsR7gN9Zp1R7h3"
+
+[[errors]]
+code = 6000
+name = "FeeBasisPointsExceedsMaximum"
+
+[[errors]]
+code = 6001
+name = "ZeroBaseAmount"
+
+[[errors]]
+code = 6002
+name = "ZeroQuoteAmount"
+
+[[errors]]
+code = 6003
+name = "TooLittlePoolTokenLiquidity"
+
+[[errors]]
+code = 6004
+name = "ExceededSlippage"
+
+[[errors]]
+code = 6005
+name = "InvalidAdmin"
+
+[[errors]]
+code = 6006
+name = "UnsupportedBaseMint"
+
+[[errors]]
+code = 6007
+name = "UnsupportedQuoteMint"
+
+[[errors]]
+code = 6008
+name = "InvalidBaseMint"
+
+[[errors]]
+code = 6009
+name = "InvalidQuoteMint"
+
+[[errors]]
+code = 6010
+name = "InvalidLpMint"
+
+[[errors]]
+code = 6011
+name = "AllProtocolFeeRecipientsShouldBeNonZero"
+
+[[errors]]
+code = 6012
+name = "UnsortedNotUniqueProtocolFeeRecipients"
+
+[[errors]]
+code = 6013
+name = "InvalidProtocolFeeRecipient"
+
+[[errors]]
+code = 6014
+name = "InvalidPoolBaseTokenAccount"
+
+[[errors]]
+code = 6015
+name = "InvalidPoolQuoteTokenAccount"
+
+[[errors]]
+code = 6016
+name = "BuyMoreBaseAmountThanPoolReserves"
+
+[[errors]]
+code = 6017
+name = "DisabledCreatePool"
+
+[[errors]]
+code = 6018
+name = "DisabledDeposit"
+
+[[errors]]
+code = 6019
+name = "DisabledWithdraw"
+
+[[errors]]
+code = 6020
+name = "DisabledBuy"
+
+[[errors]]
+code = 6021
+name = "DisabledSell"
+
+[[errors]]
+code = 6022
+name = "SameMint"
+
+[[errors]]
+code = 6023
+name = "Overflow"
+
+[[errors]]
+code = 6024
+name = "Truncation"
+
+[[errors]]
+code = 6025
+name = "DivisionByZero"
+
+[[errors]]
+code = 6026
+name = "NewSizeLessThanCurrentSize"
+
+[[errors]]
+code = 6027
+name = "AccountTypeNotSupported"
+
+[[errors]]
+code = 6028
+name = "OnlyCanonicalPumpPoolsCanHaveCoinCreator"
+
+[[errors]]
+code = 6029
+name = "InvalidAdminSetCoinCreatorAuthority"
+
+[[errors]]
+code = 6030
+name = "StartTimeInThePast"
+
+[[errors]]
+code = 6031
+name = "EndTimeInThePast"
+
+[[errors]]
+code = 6032
+name = "EndTimeBeforeStartTime"
+
+[[errors]]
+code = 6033
+name = "TimeRangeTooLarge"
+
+[[errors]]
+code = 6034
+name = "EndTimeBeforeCurrentDay"
+
+[[errors]]
+code = 6035
+name = "SupplyUpdateForFinishedRange"
+
+[[errors]]
+code = 6036
+name = "DayIndexAfterEndIndex"
+
+[[errors]]
+code = 6037
+name = "DayInActiveRange"
+
+[[errors]]
+code = 6038
+name = "InvalidIncentiveMint"
+
+[[errors]]
+code = 6039
+name = "BuyNotEnoughQuoteTokensToCoverFees"
+message = "buy: Not enough quote tokens to cover for fees."
+
+[[errors]]
+code = 6040
+name = "BuySlippageBelowMinBaseAmountOut"
+message = "buy: slippage - would buy less tokens than expected min_base_amount_out"
+
+[[errors]]
+code = 6041
+name = "MayhemModeDisabled"
+
+[[errors]]
+code = 6042
+name = "OnlyPumpPoolsMayhemMode"
+
+[[errors]]
+code = 6043
+name = "MayhemModeInDesiredState"
+
+[[errors]]
+code = 6044
+name = "NotEnoughRemainingAccounts"
+
+[[errors]]
+code = 6045
+name = "InvalidSharingConfigBaseMint"
+
+[[errors]]
+code = 6046
+name = "InvalidSharingConfigCoinCreator"
+
+[[errors]]
+code = 6047
+name = "CoinCreatorMigratedToSharingConfig"
+message = "coin creator has been migrated to sharing config, use pump_fees::reset_fee_sharing_config instead"
+
+[[errors]]
+code = 6048
+name = "CreatorVaultMigratedToSharingConfig"
+message = "creator_vault has been migrated to sharing config, use pump:distribute_creator_fees instead"
+
+[[errors]]
+code = 6049
+name = "CashbackNotEnabled"
+message = "Cashback is disabled"
+
+[[errors]]
+code = 6050
+name = "OnlyPumpPoolsCashback"
+
+[[errors]]
+code = 6051
+name = "CashbackNotInDesiredState"
+
+[[errors]]
+code = 6052
+name = "TokensInVaultLessThanCashbackEarned"
+
+[[errors]]
+code = 6053
+name = "BuybackFeeRecipientNotAuthorized"
+message = "Buyback fee recipient not authorized"
+
+[[errors]]
+code = 6054
+name = "AllBuybackFeeRecipientsShouldBeNonZero"
+
+[[errors]]
+code = 6055
+name = "NotUniqueBuybackFeeRecipients"
+
+[[errors]]
+code = 6056
+name = "BuybackBasisPointsOutOfRange"
+message = "buyback_basis_points must be <= 10_000"
+
+[[errors]]
+code = 6057
+name = "WrongBuybackFeeRecipientsCount"
+message = "buyback fee recipients require exactly 8 remaining accounts (or none)"
+
+[[errors]]
+code = 6058
+name = "BuybackFeeRecipientMissing"

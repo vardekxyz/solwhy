@@ -1,0 +1,354 @@
+program = "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc"
+name = "Orca Whirlpool"
+anchor = true
+source = "on-chain IDL (program-metadata) at 9fQgUeE2BpGXLHopvZhDKTskXV2druezgX6hpmscbya5"
+
+[[errors]]
+code = 6000
+name = "InvalidEnum"
+message = "Enum value could not be converted"
+
+[[errors]]
+code = 6001
+name = "InvalidStartTick"
+message = "Invalid start tick index provided."
+
+[[errors]]
+code = 6002
+name = "TickArrayExistInPool"
+message = "Tick-array already exists in this whirlpool"
+
+[[errors]]
+code = 6003
+name = "TickArrayIndexOutofBounds"
+message = "Attempt to search for a tick-array failed"
+
+[[errors]]
+code = 6004
+name = "InvalidTickSpacing"
+message = "Tick-spacing is not supported"
+
+[[errors]]
+code = 6005
+name = "ClosePositionNotEmpty"
+message = "Position is not empty It cannot be closed"
+
+[[errors]]
+code = 6006
+name = "DivideByZero"
+message = "Unable to divide by zero"
+
+[[errors]]
+code = 6007
+name = "NumberCastError"
+message = "Unable to cast number into BigInt"
+
+[[errors]]
+code = 6008
+name = "NumberDownCastError"
+message = "Unable to down cast number"
+
+[[errors]]
+code = 6009
+name = "TickNotFound"
+message = "Tick not found within tick array"
+
+[[errors]]
+code = 6010
+name = "InvalidTickIndex"
+message = "Provided tick index is either out of bounds or uninitializable"
+
+[[errors]]
+code = 6011
+name = "SqrtPriceOutOfBounds"
+message = "Provided sqrt price out of bounds"
+
+[[errors]]
+code = 6012
+name = "LiquidityZero"
+message = "Liquidity amount must be greater than zero"
+
+[[errors]]
+code = 6013
+name = "LiquidityTooHigh"
+message = "Liquidity amount must be less than i64::MAX"
+
+[[errors]]
+code = 6014
+name = "LiquidityOverflow"
+message = "Liquidity overflow"
+
+[[errors]]
+code = 6015
+name = "LiquidityUnderflow"
+message = "Liquidity underflow"
+
+[[errors]]
+code = 6016
+name = "LiquidityNetError"
+message = "Tick liquidity net underflowed or overflowed"
+
+[[errors]]
+code = 6017
+name = "TokenMaxExceeded"
+message = "Exceeded token max"
+
+[[errors]]
+code = 6018
+name = "TokenMinSubceeded"
+message = "Did not meet token min"
+
+[[errors]]
+code = 6019
+name = "MissingOrInvalidDelegate"
+message = "Position token account has a missing or invalid delegate"
+
+[[errors]]
+code = 6020
+name = "InvalidPositionTokenAmount"
+message = "Position token amount must be 1"
+
+[[errors]]
+code = 6021
+name = "InvalidTimestampConversion"
+message = "Timestamp should be convertible from i64 to u64"
+
+[[errors]]
+code = 6022
+name = "InvalidTimestamp"
+message = "Timestamp should be greater than the last updated timestamp"
+
+[[errors]]
+code = 6023
+name = "InvalidTickArraySequence"
+message = "Invalid tick array sequence provided for instruction."
+
+[[errors]]
+code = 6024
+name = "InvalidTokenMintOrder"
+message = "Token Mint in wrong order"
+
+[[errors]]
+code = 6025
+name = "RewardNotInitialized"
+message = "Reward not initialized"
+
+[[errors]]
+code = 6026
+name = "InvalidRewardIndex"
+message = "Invalid reward index"
+
+[[errors]]
+code = 6027
+name = "RewardVaultAmountInsufficient"
+message = "Reward vault requires amount to support emissions for at least one day"
+
+[[errors]]
+code = 6028
+name = "FeeRateMaxExceeded"
+message = "Exceeded max fee rate"
+
+[[errors]]
+code = 6029
+name = "ProtocolFeeRateMaxExceeded"
+message = "Exceeded max protocol fee rate"
+
+[[errors]]
+code = 6030
+name = "MultiplicationShiftRightOverflow"
+message = "Multiplication with shift right overflow"
+
+[[errors]]
+code = 6031
+name = "MulDivOverflow"
+message = "Muldiv overflow"
+
+[[errors]]
+code = 6032
+name = "MulDivInvalidInput"
+message = "Invalid div_u256 input"
+
+[[errors]]
+code = 6033
+name = "MultiplicationOverflow"
+message = "Multiplication overflow"
+
+[[errors]]
+code = 6034
+name = "InvalidSqrtPriceLimitDirection"
+message = "Provided SqrtPriceLimit not in the same direction as the swap."
+
+[[errors]]
+code = 6035
+name = "ZeroTradableAmount"
+message = "There are no tradable amount to swap."
+
+[[errors]]
+code = 6036
+name = "AmountOutBelowMinimum"
+message = "Amount out below minimum threshold"
+
+[[errors]]
+code = 6037
+name = "AmountInAboveMaximum"
+message = "Amount in above maximum threshold"
+
+[[errors]]
+code = 6038
+name = "TickArraySequenceInvalidIndex"
+message = "Invalid index for tick array sequence"
+
+[[errors]]
+code = 6039
+name = "AmountCalcOverflow"
+message = "Amount calculated overflows"
+
+[[errors]]
+code = 6040
+name = "AmountRemainingOverflow"
+message = "Amount remaining overflows"
+
+[[errors]]
+code = 6041
+name = "InvalidIntermediaryMint"
+message = "Invalid intermediary mint"
+
+[[errors]]
+code = 6042
+name = "DuplicateTwoHopPool"
+message = "Duplicate two hop pool"
+
+[[errors]]
+code = 6043
+name = "InvalidBundleIndex"
+message = "Bundle index is out of bounds"
+
+[[errors]]
+code = 6044
+name = "BundledPositionAlreadyOpened"
+message = "Position has already been opened"
+
+[[errors]]
+code = 6045
+name = "BundledPositionAlreadyClosed"
+message = "Position has already been closed"
+
+[[errors]]
+code = 6046
+name = "PositionBundleNotDeletable"
+message = "Unable to delete PositionBundle with open positions"
+
+[[errors]]
+code = 6047
+name = "UnsupportedTokenMint"
+message = "Token mint has unsupported attributes"
+
+[[errors]]
+code = 6048
+name = "RemainingAccountsInvalidSlice"
+message = "Invalid remaining accounts"
+
+[[errors]]
+code = 6049
+name = "RemainingAccountsInsufficient"
+message = "Insufficient remaining accounts"
+
+[[errors]]
+code = 6050
+name = "NoExtraAccountsForTransferHook"
+message = "Unable to call transfer hook without extra accounts"
+
+[[errors]]
+code = 6051
+name = "IntermediateTokenAmountMismatch"
+message = "Output and input amount mismatch"
+
+[[errors]]
+code = 6052
+name = "TransferFeeCalculationError"
+message = "Transfer fee calculation failed"
+
+[[errors]]
+code = 6053
+name = "RemainingAccountsDuplicatedAccountsType"
+message = "Same accounts type is provided more than once"
+
+[[errors]]
+code = 6054
+name = "FullRangeOnlyPool"
+message = "This whirlpool only supports full-range positions"
+
+[[errors]]
+code = 6055
+name = "TooManySupplementalTickArrays"
+message = "Too many supplemental tick arrays provided"
+
+[[errors]]
+code = 6056
+name = "DifferentWhirlpoolTickArrayAccount"
+message = "TickArray account for different whirlpool provided"
+
+[[errors]]
+code = 6057
+name = "PartialFillError"
+message = "Trade resulted in partial fill"
+
+[[errors]]
+code = 6058
+name = "PositionNotLockable"
+message = "Position is not lockable"
+
+[[errors]]
+code = 6059
+name = "OperationNotAllowedOnLockedPosition"
+message = "Operation not allowed on locked position"
+
+[[errors]]
+code = 6060
+name = "SameTickRangeNotAllowed"
+message = "Cannot reset position range with same tick range"
+
+[[errors]]
+code = 6061
+name = "InvalidAdaptiveFeeConstants"
+message = "Invalid adaptive fee constants"
+
+[[errors]]
+code = 6062
+name = "InvalidFeeTierIndex"
+message = "Invalid fee tier index"
+
+[[errors]]
+code = 6063
+name = "InvalidTradeEnableTimestamp"
+message = "Invalid trade enable timestamp"
+
+[[errors]]
+code = 6064
+name = "TradeIsNotEnabled"
+message = "Trade is not enabled yet"
+
+[[errors]]
+code = 6065
+name = "RentCalculationError"
+message = "Rent calculation error"
+
+[[errors]]
+code = 6066
+name = "FeatureIsNotEnabled"
+message = "Feature is not enabled"
+
+[[errors]]
+code = 6067
+name = "PositionWithTokenExtensionsRequired"
+message = "This whirlpool only supports open_position_with_token_extensions instruction"
+
+[[errors]]
+code = 6068
+name = "AdaptiveFeeConstantsUnchanged"
+message = "Provided adaptive fee constants are unchanged"
+
+[[errors]]
+code = 6069
+name = "PriceSlippageOutOfBounds"
+message = "Price outside slippage bounds"

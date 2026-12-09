@@ -1,0 +1,413 @@
+program = "anchor-framework"
+name = "Anchor framework"
+source = "https://github.com/solana-foundation/anchor/blob/master/lang/error/src/lib.rs"
+
+[[errors]]
+code = 100
+name = "InstructionMissing"
+message = "Instruction discriminator not provided"
+class = "malformed_transaction"
+[[errors]]
+code = 101
+name = "InstructionFallbackNotFound"
+message = "The instruction discriminator did not match any instruction, and no fallback function is defined"
+class = "malformed_transaction"
+[[errors]]
+code = 102
+name = "InstructionDidNotDeserialize"
+message = "The program could not deserialize the given instruction"
+class = "malformed_transaction"
+[[errors]]
+code = 103
+name = "InstructionDidNotSerialize"
+message = "The program could not serialize the given instruction"
+class = "malformed_transaction"
+[[errors]]
+code = 1000
+name = "IdlInstructionStub"
+message = "The program was compiled without idl instructions"
+
+[[errors]]
+code = 1001
+name = "IdlInstructionInvalidProgram"
+message = "Invalid program given to the IDL instruction"
+
+[[errors]]
+code = 1002
+name = "IdlAccountNotEmpty"
+message = "IDL account must be empty in order to resize, try closing first"
+
+[[errors]]
+code = 1500
+name = "EventInstructionStub"
+message = "The program was compiled without `event-cpi` feature"
+
+[[errors]]
+code = 2000
+name = "ConstraintMut"
+message = "A mut constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2001
+name = "ConstraintHasOne"
+message = "A has one constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2002
+name = "ConstraintSigner"
+message = "A signer constraint was violated"
+class = "missing_signature"
+[[errors]]
+code = 2003
+name = "ConstraintRaw"
+message = "A raw constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2004
+name = "ConstraintOwner"
+message = "An owner constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2005
+name = "ConstraintRentExempt"
+message = "A rent exemption constraint was violated"
+class = "rent_exemption"
+[[errors]]
+code = 2006
+name = "ConstraintSeeds"
+message = "A seeds constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2007
+name = "ConstraintExecutable"
+message = "An executable constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2008
+name = "ConstraintState"
+message = "Deprecated Error, feel free to replace with something else"
+class = "constraint_mismatch"
+[[errors]]
+code = 2009
+name = "ConstraintAssociated"
+message = "An associated constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2010
+name = "ConstraintAssociatedInit"
+message = "An associated init constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2011
+name = "ConstraintClose"
+message = "A close constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2012
+name = "ConstraintAddress"
+message = "An address constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2013
+name = "ConstraintZero"
+message = "Expected zero account discriminant"
+class = "constraint_mismatch"
+[[errors]]
+code = 2014
+name = "ConstraintTokenMint"
+message = "A token mint constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2015
+name = "ConstraintTokenOwner"
+message = "A token owner constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2016
+name = "ConstraintMintMintAuthority"
+message = "A mint mint authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2017
+name = "ConstraintMintFreezeAuthority"
+message = "A mint freeze authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2018
+name = "ConstraintMintDecimals"
+message = "A mint decimals constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2019
+name = "ConstraintSpace"
+message = "A space constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2020
+name = "ConstraintAccountIsNone"
+message = "A required account for the constraint is None"
+class = "constraint_mismatch"
+[[errors]]
+code = 2021
+name = "ConstraintTokenTokenProgram"
+message = "A token account token program constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2022
+name = "ConstraintMintTokenProgram"
+message = "A mint token program constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2023
+name = "ConstraintAssociatedTokenTokenProgram"
+message = "An associated token account token program constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2024
+name = "ConstraintMintGroupPointerExtension"
+message = "A group pointer extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2025
+name = "ConstraintMintGroupPointerExtensionAuthority"
+message = "A group pointer extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2026
+name = "ConstraintMintGroupPointerExtensionGroupAddress"
+message = "A group pointer extension group address constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2027
+name = "ConstraintMintGroupMemberPointerExtension"
+message = "A group member pointer extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2028
+name = "ConstraintMintGroupMemberPointerExtensionAuthority"
+message = "A group member pointer extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2029
+name = "ConstraintMintGroupMemberPointerExtensionMemberAddress"
+message = "A group member pointer extension member address constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2030
+name = "ConstraintMintMetadataPointerExtension"
+message = "A metadata pointer extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2031
+name = "ConstraintMintMetadataPointerExtensionAuthority"
+message = "A metadata pointer extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2032
+name = "ConstraintMintMetadataPointerExtensionMetadataAddress"
+message = "A metadata pointer extension metadata address constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2033
+name = "ConstraintMintCloseAuthorityExtension"
+message = "A close authority extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2034
+name = "ConstraintMintCloseAuthorityExtensionAuthority"
+message = "A close authority extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2035
+name = "ConstraintMintPermanentDelegateExtension"
+message = "A permanent delegate extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2036
+name = "ConstraintMintPermanentDelegateExtensionDelegate"
+message = "A permanent delegate extension delegate constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2037
+name = "ConstraintMintTransferHookExtension"
+message = "A transfer hook extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2038
+name = "ConstraintMintTransferHookExtensionAuthority"
+message = "A transfer hook extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2039
+name = "ConstraintMintTransferHookExtensionProgramId"
+message = "A transfer hook extension transfer hook program id constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2040
+name = "ConstraintDuplicateMutableAccount"
+message = "A duplicate mutable account constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2041
+name = "AccountAlreadyMigrated"
+message = "Account is already migrated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2042
+name = "AccountNotMigrated"
+message = "Account must be migrated before exiting"
+class = "constraint_mismatch"
+[[errors]]
+code = 2043
+name = "ConstraintMintPausableExtension"
+message = "A pausable extension constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2044
+name = "ConstraintMintPausableAuthority"
+message = "A pausable extension authority constraint was violated"
+class = "constraint_mismatch"
+[[errors]]
+code = 2500
+name = "RequireViolated"
+message = "A require expression was violated"
+
+[[errors]]
+code = 2501
+name = "RequireEqViolated"
+message = "A require_eq expression was violated"
+
+[[errors]]
+code = 2502
+name = "RequireKeysEqViolated"
+message = "A require_keys_eq expression was violated"
+
+[[errors]]
+code = 2503
+name = "RequireNeqViolated"
+message = "A require_neq expression was violated"
+
+[[errors]]
+code = 2504
+name = "RequireKeysNeqViolated"
+message = "A require_keys_neq expression was violated"
+
+[[errors]]
+code = 2505
+name = "RequireGtViolated"
+message = "A require_gt expression was violated"
+
+[[errors]]
+code = 2506
+name = "RequireGteViolated"
+message = "A require_gte expression was violated"
+
+[[errors]]
+code = 3000
+name = "AccountDiscriminatorAlreadySet"
+message = "The account discriminator was already set on this account"
+class = "already_initialized"
+[[errors]]
+code = 3001
+name = "AccountDiscriminatorNotFound"
+message = "The account data is too small to contain a discriminator"
+class = "constraint_mismatch"
+[[errors]]
+code = 3002
+name = "AccountDiscriminatorMismatch"
+message = "Account discriminator did not match what was expected"
+class = "constraint_mismatch"
+[[errors]]
+code = 3003
+name = "AccountDidNotDeserialize"
+message = "Failed to deserialize the account because the account data may be too small for the expected type"
+class = "constraint_mismatch"
+[[errors]]
+code = 3004
+name = "AccountDidNotSerialize"
+message = "Failed to serialize the account because the account may be too small to hold the data"
+
+[[errors]]
+code = 3005
+name = "AccountNotEnoughKeys"
+message = "Not enough account keys given to the instruction"
+class = "malformed_transaction"
+[[errors]]
+code = 3006
+name = "AccountNotMutable"
+message = "The given account is not mutable"
+class = "constraint_mismatch"
+[[errors]]
+code = 3007
+name = "AccountOwnedByWrongProgram"
+message = "The given account is owned by a different program than expected"
+class = "constraint_mismatch"
+[[errors]]
+code = 3008
+name = "InvalidProgramId"
+message = "Program ID was not as expected"
+class = "constraint_mismatch"
+[[errors]]
+code = 3009
+name = "InvalidProgramExecutable"
+message = "Program account is not executable"
+class = "constraint_mismatch"
+[[errors]]
+code = 3010
+name = "AccountNotSigner"
+message = "The given account did not sign"
+class = "missing_signature"
+[[errors]]
+code = 3011
+name = "AccountNotSystemOwned"
+message = "The given account is not owned by the system program"
+class = "constraint_mismatch"
+[[errors]]
+code = 3012
+name = "AccountNotInitialized"
+message = "The program expected this account to be already initialized"
+class = "account_not_initialized"
+[[errors]]
+code = 3013
+name = "AccountNotProgramData"
+message = "The given account is not a program data account"
+class = "constraint_mismatch"
+[[errors]]
+code = 3014
+name = "AccountNotAssociatedTokenAccount"
+message = "The given account is not the associated token account"
+class = "constraint_mismatch"
+[[errors]]
+code = 3015
+name = "AccountSysvarMismatch"
+message = "The given public key does not match the required sysvar"
+class = "constraint_mismatch"
+[[errors]]
+code = 3016
+name = "AccountReallocExceedsLimit"
+message = "The account reallocation exceeds the MAX_PERMITTED_DATA_INCREASE limit"
+
+[[errors]]
+code = 3017
+name = "AccountDuplicateReallocs"
+message = "The account was duplicated for more than one reallocation"
+
+[[errors]]
+code = 4100
+name = "DeclaredProgramIdMismatch"
+message = "The declared program id does not match the actual program id"
+
+[[errors]]
+code = 4101
+name = "TryingToInitPayerAsProgramAccount"
+message = "You cannot/should not initialize the payer account as a program account"
+
+[[errors]]
+code = 4102
+name = "InvalidNumericConversion"
+message = "Error during numeric conversion"
+
+[[errors]]
+code = 5000
+name = "Deprecated"
+message = "The API being used is deprecated and should no longer be used"

@@ -1,0 +1,1279 @@
+program = "MFv2hWf31Z9kbCa1snEPYctwafyhdvnV7FZnsebVacA"
+name = "marginfi v2"
+anchor = true
+source = "on-chain IDL (program-metadata) at B66dYmjB9pJ3unjp3QMiEpySb8i44Zhev3qaYj5SfLPG"
+
+[[errors]]
+code = 6000
+name = "InternalLogicError"
+message = "Internal Marginfi logic error"
+
+[[errors]]
+code = 6001
+name = "BankNotFound"
+message = "Invalid bank index"
+
+[[errors]]
+code = 6002
+name = "LendingAccountBalanceNotFound"
+message = "Lending account balance not found"
+
+[[errors]]
+code = 6003
+name = "BankAssetCapacityExceeded"
+message = "Bank deposit capacity exceeded"
+
+[[errors]]
+code = 6004
+name = "InvalidTransfer"
+message = "Invalid transfer"
+
+[[errors]]
+code = 6005
+name = "MissingPythOrBankAccount"
+message = "Missing Oracle, Bank, LST mint, or Sol Pool"
+
+[[errors]]
+code = 6006
+name = "MissingPythAccount"
+message = "Missing Pyth account"
+
+[[errors]]
+code = 6007
+name = "MissingBankAccount"
+message = "Missing Bank account"
+
+[[errors]]
+code = 6008
+name = "InvalidBankAccount"
+message = "Invalid Bank account"
+
+[[errors]]
+code = 6009
+name = "RiskEngineInitRejected"
+message = "RiskEngine rejected due to either bad health or stale oracles"
+
+[[errors]]
+code = 6010
+name = "LendingAccountBalanceSlotsFull"
+message = "Lending account balance slots are full"
+
+[[errors]]
+code = 6011
+name = "BankAlreadyExists"
+message = "Bank already exists"
+
+[[errors]]
+code = 6012
+name = "ZeroLiquidationAmount"
+message = "Amount to liquidate must be positive"
+
+[[errors]]
+code = 6013
+name = "AccountNotBankrupt"
+message = "Account is not bankrupt"
+
+[[errors]]
+code = 6014
+name = "BalanceNotBadDebt"
+message = "Account balance is not bad debt"
+
+[[errors]]
+code = 6015
+name = "InvalidConfig"
+message = "Invalid group config"
+
+[[errors]]
+code = 6016
+name = "BankPaused"
+message = "Bank paused"
+
+[[errors]]
+code = 6017
+name = "BankReduceOnly"
+message = "Bank is ReduceOnly mode"
+
+[[errors]]
+code = 6018
+name = "BankAccountNotFound"
+message = "Bank is missing"
+
+[[errors]]
+code = 6019
+name = "OperationDepositOnly"
+message = "Operation is deposit-only"
+
+[[errors]]
+code = 6020
+name = "OperationWithdrawOnly"
+message = "Operation is withdraw-only"
+
+[[errors]]
+code = 6021
+name = "OperationBorrowOnly"
+message = "Operation is borrow-only"
+
+[[errors]]
+code = 6022
+name = "OperationRepayOnly"
+message = "Operation is repay-only"
+
+[[errors]]
+code = 6023
+name = "NoAssetFound"
+message = "No asset found"
+
+[[errors]]
+code = 6024
+name = "NoLiabilityFound"
+message = "No liability found"
+
+[[errors]]
+code = 6025
+name = "InvalidOracleSetup"
+message = "Invalid oracle setup"
+
+[[errors]]
+code = 6026
+name = "IllegalUtilizationRatio"
+message = "Invalid bank utilization ratio"
+
+[[errors]]
+code = 6027
+name = "BankLiabilityCapacityExceeded"
+message = "Bank borrow cap exceeded"
+
+[[errors]]
+code = 6028
+name = "InvalidPrice"
+message = "Invalid Price"
+
+[[errors]]
+code = 6029
+name = "IsolatedAccountIllegalState"
+message = "Account can have only one liability when account is under isolated risk"
+
+[[errors]]
+code = 6030
+name = "EmissionsAlreadySetup"
+message = "Emissions already setup"
+
+[[errors]]
+code = 6031
+name = "OracleNotSetup"
+message = "Oracle is not set"
+
+[[errors]]
+code = 6032
+name = "InvalidSwitchboardDecimalConversion"
+message = "Invalid switchboard decimal conversion"
+
+[[errors]]
+code = 6033
+name = "CannotCloseOutstandingEmissions"
+message = "Cannot close balance because of outstanding emissions"
+
+[[errors]]
+code = 6034
+name = "EmissionsUpdateError"
+message = "Update emissions error"
+
+[[errors]]
+code = 6035
+name = "AccountDisabled"
+message = "Account disabled"
+
+[[errors]]
+code = 6036
+name = "AccountTempActiveBalanceLimitExceeded"
+message = "Account can't temporarily open 3 balances, please close a balance first"
+
+[[errors]]
+code = 6037
+name = "AccountInFlashloan"
+message = "Illegal action during flashloan"
+
+[[errors]]
+code = 6038
+name = "IllegalFlashloan"
+message = "Illegal flashloan"
+
+[[errors]]
+code = 6039
+name = "IllegalFlag"
+message = "Illegal flag"
+
+[[errors]]
+code = 6040
+name = "IllegalBalanceState"
+message = "Illegal balance state"
+
+[[errors]]
+code = 6041
+name = "IllegalAccountAuthorityTransfer"
+message = "Illegal account authority transfer"
+
+[[errors]]
+code = 6042
+name = "Unauthorized"
+message = "Unauthorized"
+
+[[errors]]
+code = 6043
+name = "IllegalAction"
+message = "Invalid account authority"
+
+[[errors]]
+code = 6044
+name = "T22MintRequired"
+message = "Token22 Banks require mint account as first remaining account"
+
+[[errors]]
+code = 6045
+name = "InvalidFeeAta"
+message = "Invalid ATA for global fee account"
+
+[[errors]]
+code = 6046
+name = "AddedStakedPoolManually"
+message = "Use add pool permissionless instead"
+
+[[errors]]
+code = 6047
+name = "AssetTagMismatch"
+message = "Staked SOL accounts can only deposit staked assets and borrow SOL"
+
+[[errors]]
+code = 6048
+name = "StakePoolValidationFailed"
+message = "Stake pool validation failed: check the stake pool, mint, or sol pool"
+
+[[errors]]
+code = 6049
+name = "SwitchboardStalePrice"
+message = "Switchboard oracle: stale price"
+
+[[errors]]
+code = 6050
+name = "PythPushStalePrice"
+message = "Pyth Push oracle: stale price"
+
+[[errors]]
+code = 6051
+name = "WrongNumberOfOracleAccounts"
+message = "Oracle error: wrong number of accounts"
+
+[[errors]]
+code = 6052
+name = "WrongOracleAccountKeys"
+message = "Oracle error: wrong account keys"
+
+[[errors]]
+code = 6053
+name = "StakeOraclesDisabled"
+message = "Stake oracles are temporarily disabled"
+
+[[errors]]
+code = 6054
+name = "AccountAlreadyTagged"
+message = "Account is already tagged for liquidation"
+
+[[errors]]
+code = 6055
+name = "OracleMaxConfidenceExceeded"
+message = "Oracle max confidence exceeded: try again later"
+
+[[errors]]
+code = 6056
+name = "PythPushInsufficientVerificationLevel"
+message = "Pyth Push oracle: insufficient verification level"
+
+[[errors]]
+code = 6057
+name = "ZeroAssetPrice"
+message = "Zero asset price"
+
+[[errors]]
+code = 6058
+name = "ZeroLiabilityPrice"
+message = "Zero liability price"
+
+[[errors]]
+code = 6059
+name = "SwitchboardWrongAccountOwner"
+message = "Switchboard oracle: wrong account owner"
+
+[[errors]]
+code = 6060
+name = "PythPushInvalidAccount"
+message = "Pyth Push oracle: invalid account"
+
+[[errors]]
+code = 6061
+name = "SwitchboardInvalidAccount"
+message = "Switchboard oracle: invalid account"
+
+[[errors]]
+code = 6062
+name = "MathError"
+message = "Math error"
+
+[[errors]]
+code = 6063
+name = "InvalidEmissionsDestinationAccount"
+message = "Invalid emissions destination account"
+
+[[errors]]
+code = 6064
+name = "SameAssetAndLiabilityBanks"
+message = "Asset and liability bank cannot be the same"
+
+[[errors]]
+code = 6065
+name = "OverliquidationAttempt"
+message = "Trying to withdraw more assets than available"
+
+[[errors]]
+code = 6066
+name = "NoLiabilitiesInLiabilityBank"
+message = "Liability bank has no liabilities"
+
+[[errors]]
+code = 6067
+name = "AssetsInLiabilityBank"
+message = "Liability bank has assets"
+
+[[errors]]
+code = 6068
+name = "HealthyAccount"
+message = "Account is healthy and cannot be liquidated"
+
+[[errors]]
+code = 6069
+name = "ExhaustedLiability"
+message = "Liability payoff too severe, exhausted liability"
+
+[[errors]]
+code = 6070
+name = "TooSeverePayoff"
+message = "Liability payoff too severe, liability balance has assets"
+
+[[errors]]
+code = 6071
+name = "TooSevereLiquidation"
+message = "Liquidation too severe, account above maintenance requirement"
+
+[[errors]]
+code = 6072
+name = "WorseHealthPostLiquidation"
+message = "Liquidation would worsen account health"
+
+[[errors]]
+code = 6073
+name = "CostlyPositionLimitExceeded"
+message = "Exceeded the maximum allowed integration or staked positions"
+
+[[errors]]
+code = 6074
+name = "MaxInitLeverageExceeded"
+message = "Maximum initial leverage exceeded"
+
+[[errors]]
+code = 6075
+name = "BadEmodeConfig"
+message = "The Emode config was invalid"
+
+[[errors]]
+code = 6076
+name = "PythPushInvalidWindowSize"
+message = "TWAP window size does not match expected duration"
+
+[[errors]]
+code = 6077
+name = "InvalidFeesDestinationAccount"
+message = "Invalid fees destination account"
+
+[[errors]]
+code = 6078
+name = "BankCannotClose"
+message = "Banks cannot close when they have open positions or emissions outstanding"
+
+[[errors]]
+code = 6079
+name = "AccountAlreadyMigrated"
+message = "Account already migrated"
+
+[[errors]]
+code = 6080
+name = "ProtocolPaused"
+message = "Protocol is paused"
+
+[[errors]]
+code = 6081
+name = "MetadataTooLong"
+message = "Metadata is too long"
+
+[[errors]]
+code = 6082
+name = "PauseLimitExceeded"
+message = "Pause limit exceeded"
+
+[[errors]]
+code = 6083
+name = "ProtocolNotPaused"
+message = "Protocol is not paused"
+
+[[errors]]
+code = 6084
+name = "BankKilledByBankruptcy"
+message = "Bank killed by bankruptcy: bank shutdown and value of all holdings is zero"
+
+[[errors]]
+code = 6085
+name = "UnexpectedLiquidationState"
+message = "Liquidation state issue. Check start before end, end last, and both unique"
+
+[[errors]]
+code = 6086
+name = "StartNotFirst"
+message = "Liquidation start must be first instruction (other than compute program ixes)"
+
+[[errors]]
+code = 6087
+name = "StartRepeats"
+message = "Only one liquidation event allowed per tx"
+
+[[errors]]
+code = 6088
+name = "EndNotLast"
+message = "The end instruction must be the last ix in the tx"
+
+[[errors]]
+code = 6089
+name = "ForbiddenIx"
+message = "Tried to call an instruction that is forbidden during liquidation"
+
+[[errors]]
+code = 6090
+name = "LiquidationPremiumTooHigh"
+message = "Seized too much of the asset relative to liability repaid"
+
+[[errors]]
+code = 6091
+name = "NotAllowedInCPI"
+message = "Start and end liquidation and flashloan must be top-level instructions"
+
+[[errors]]
+code = 6092
+name = "ZeroSupplyInStakePool"
+message = "Stake pool supply is zero: cannot compute price"
+
+[[errors]]
+code = 6093
+name = "InvalidGroup"
+message = "Invalid group: account constraint violated"
+
+[[errors]]
+code = 6094
+name = "InvalidLiquidityVault"
+message = "Invalid liquidity vault: account constraint violated"
+
+[[errors]]
+code = 6095
+name = "InvalidLiquidationRecord"
+message = "Invalid liquidation record: account constraint violated"
+
+[[errors]]
+code = 6096
+name = "InvalidLiquidationReceiver"
+message = "Invalid liquidation receiver: account constraint violated"
+
+[[errors]]
+code = 6097
+name = "InvalidEmissionsMint"
+message = "Invalid emissions mint: account constraint violated"
+
+[[errors]]
+code = 6098
+name = "InvalidMint"
+message = "Invalid mint: account constraint violated"
+
+[[errors]]
+code = 6099
+name = "InvalidFeeWallet"
+message = "Invalid fee wallet: account constraint violated"
+
+[[errors]]
+code = 6100
+name = "FixedOraclePriceNegative"
+message = "Fixed oracle price must be zero or greater"
+
+[[errors]]
+code = 6101
+name = "DailyWithdrawalLimitExceeded"
+message = "Daily withdrawal limit exceeded: try again later"
+
+[[errors]]
+code = 6102
+name = "ZeroWithdrawalLimit"
+message = "Cannot set daily withdrawal limit to zero"
+
+[[errors]]
+code = 6103
+name = "AccountFrozen"
+message = "Account is frozen by the group admin"
+
+[[errors]]
+code = 6104
+name = "DuplicateBalance"
+message = "Cannot reference duplicate balances"
+
+[[errors]]
+code = 6105
+name = "InvalidBalanceCount"
+message = "Invalid amount of balances referenced"
+
+[[errors]]
+code = 6106
+name = "LiquidatorOrderCloseNotAllowed"
+message = "Liquidator not allowed to close order"
+
+[[errors]]
+code = 6107
+name = "OrderTriggerNotMet"
+message = "Order trigger is yet to be met"
+
+[[errors]]
+code = 6108
+name = "UnexpectedOrderExecutionState"
+message = "Order execution state issue. Check not in flashloan, disabled, etc"
+
+[[errors]]
+code = 6109
+name = "OrderLiabilityNotClosed"
+message = "Order liability not closed"
+
+[[errors]]
+code = 6110
+name = "InvalidAssetOrLiabilitiesCount"
+message = "Invalid asset or liabilities count"
+
+[[errors]]
+code = 6111
+name = "WorseHealthPostExecution"
+message = "Account health can only worsen if account is healthy"
+
+[[errors]]
+code = 6112
+name = "InvalidOrderTakeProfitOrStopLoss"
+message = "TP must be > 0, SL must be > 0 and TP > SL if both are set"
+
+[[errors]]
+code = 6113
+name = "InvalidSlippage"
+message = "Max slippage must be less than 100%"
+
+[[errors]]
+code = 6114
+name = "OrderExecutionOverWithdrawal"
+message = "Executor withdrew too much: slippage or max fee constraint violated"
+
+[[errors]]
+code = 6115
+name = "BankHourlyRateLimitExceeded"
+message = "Bank hourly rate limit exceeded: try again later"
+
+[[errors]]
+code = 6116
+name = "BankDailyRateLimitExceeded"
+message = "Bank daily rate limit exceeded: try again later"
+
+[[errors]]
+code = 6117
+name = "GroupHourlyRateLimitExceeded"
+message = "Group hourly rate limit exceeded: try again later"
+
+[[errors]]
+code = 6118
+name = "GroupDailyRateLimitExceeded"
+message = "Group daily rate limit exceeded: try again later"
+
+[[errors]]
+code = 6119
+name = "InvalidRateLimitPrice"
+message = "Invalid rate limit price: pass oracle or pre-crank cache"
+
+[[errors]]
+code = 6120
+name = "GroupRateLimiterUpdateEmpty"
+message = "Group rate limiter admin update must include inflow and/or outflow"
+
+[[errors]]
+code = 6121
+name = "GroupRateLimiterUpdateInvalidSlotRange"
+message = "Group rate limiter admin update slot range is invalid"
+
+[[errors]]
+code = 6122
+name = "GroupRateLimiterUpdateFutureSlot"
+message = "Group rate limiter admin update cannot reference future slots"
+
+[[errors]]
+code = 6123
+name = "GroupRateLimiterUpdateStale"
+message = "Group rate limiter admin update is too stale"
+
+[[errors]]
+code = 6124
+name = "GroupRateLimiterUpdateOutOfOrderSlot"
+message = "Group rate limiter admin update slot progression is out of order"
+
+[[errors]]
+code = 6125
+name = "GroupRateLimiterUpdateOutOfOrderSeq"
+message = "Group rate limiter admin update sequence is out of order"
+
+[[errors]]
+code = 6126
+name = "DeleverageWithdrawalUpdateEmpty"
+message = "Deleverage withdrawal admin update must include outflow"
+
+[[errors]]
+code = 6127
+name = "DeleverageWithdrawalUpdateInvalidSlotRange"
+message = "Deleverage withdrawal admin update slot range is invalid"
+
+[[errors]]
+code = 6128
+name = "DeleverageWithdrawalUpdateFutureSlot"
+message = "Deleverage withdrawal admin update cannot reference future slots"
+
+[[errors]]
+code = 6129
+name = "DeleverageWithdrawalUpdateStale"
+message = "Deleverage withdrawal admin update is too stale"
+
+[[errors]]
+code = 6130
+name = "DeleverageWithdrawalUpdateOutOfOrderSlot"
+message = "Deleverage withdrawal admin update slot progression is out of order"
+
+[[errors]]
+code = 6131
+name = "DeleverageWithdrawalUpdateOutOfOrderSeq"
+message = "Deleverage withdrawal admin update sequence is out of order"
+
+[[errors]]
+code = 6132
+name = "UseSetOraclePrice"
+message = "Use set_oracle_price instead"
+
+[[errors]]
+code = 6133
+name = "InvalidGlobalFeeWallet"
+message = "Provided global fee wallet does not match group fee state cache"
+
+[[errors]]
+code = 6134
+name = "BankUninitialized"
+message = "Bank has not completed one-time initialization"
+
+[[errors]]
+code = 6135
+name = "SlippageTooHigh"
+message = "Max slippage exceeds the allowed cap"
+
+[[errors]]
+code = 6136
+name = "MarinadeStateValidationFailed"
+message = "Marinade state validation failed"
+
+[[errors]]
+code = 6137
+name = "ExponentVaultValidationFailed"
+message = "Exponent vault validation failed"
+
+[[errors]]
+code = 6138
+name = "InvalidPtStartPrice"
+message = "PT start price must be in (0, 1]"
+
+[[errors]]
+code = 6139
+name = "StakePoolStale"
+message = "Stake pool balance has not been updated recently enough"
+
+[[errors]]
+code = 6140
+name = "MixedBankConfigAuthority"
+message = "Deprecated: bank configuration now uses explicit fast and governance instructions"
+
+[[errors]]
+code = 6141
+name = "InvalidGovernanceAdmin"
+message = "Governance admin cannot be set to the default pubkey (all zeros); this would disable slow-authority operations"
+
+[[errors]]
+code = 6142
+name = "MixedGroupConfigAuthority"
+message = "Deprecated: group configuration now uses explicit fast and governance instructions"
+
+[[errors]]
+code = 6143
+name = "InvalidFastBankOperationalState"
+message = "Fast bank configuration may only make a risk-reducing operational-state transition"
+
+[[errors]]
+code = 6144
+name = "InvalidGovernanceBankOperationalState"
+message = "Governance bank configuration may only transition a bank to Operational"
+
+[[errors]]
+code = 6200
+name = "WrongAssetTagForStandardInstructions"
+message = "Wrong asset tag for standard instructions, expected DEFAULT, SOL, or STAKED asset tag"
+
+[[errors]]
+code = 6201
+name = "WrongAssetTagForKaminoInstructions"
+message = "Wrong asset tag for Kamino instructions, expected KAMINO asset tag"
+
+[[errors]]
+code = 6202
+name = "CantAddPool"
+message = "Cannot create a kamino bank with this instruction, use add_bank_kamino"
+
+[[errors]]
+code = 6203
+name = "KaminoReserveMintAddressMismatch"
+message = "Kamino reserve mint address doesn't match the bank mint address"
+
+[[errors]]
+code = 6204
+name = "KaminoDepositFailed"
+message = "Deposit failed: obligation deposit amount increase did not match the expected increase, left - actual, right - expected"
+
+[[errors]]
+code = 6205
+name = "KaminoWithdrawFailed"
+message = "Withdraw failed: token vault increase did not match the expected increase, left - actual, right - expected"
+
+[[errors]]
+code = 6206
+name = "ReserveStale"
+message = "Kamino Reserve data is stale - run refresh_reserve on kamino program first"
+
+[[errors]]
+code = 6207
+name = "InvalidObligationDepositCount"
+message = "Kamino obligation must have exactly one active deposit, at index 0"
+
+[[errors]]
+code = 6208
+name = "ObligationDepositReserveMismatch"
+message = "Kamino obligation deposit doesn't match the expected reserve"
+
+[[errors]]
+code = 6209
+name = "ObligationInitDepositInsufficient"
+message = "Failed to meet minimum deposit amount requirement for init obligation"
+
+[[errors]]
+code = 6210
+name = "KaminoReserveValidationFailed"
+message = "Kamino reserve validation failed"
+
+[[errors]]
+code = 6211
+name = "KaminoInvalidOracleSetup"
+message = "Invalid oracle setup: only KaminoPythPush and KaminoSwitchboardPull are supported"
+
+[[errors]]
+code = 6212
+name = "MaxMaintLeverageExceeded"
+message = "Maximum Maintenance leverage exceeded"
+
+[[errors]]
+code = 6213
+name = "InvalidKaminoReserve"
+message = "Invalid Kamino reserve: account constraint violated"
+
+[[errors]]
+code = 6214
+name = "InvalidKaminoObligation"
+message = "Invalid Kamino obligation: account constraint violated"
+
+[[errors]]
+code = 6300
+name = "DriftInvalidOracleSetup"
+message = "Invalid oracle setup: only DriftPythPull and DriftSwitchboardPull are supported"
+
+[[errors]]
+code = 6301
+name = "DriftSpotMarketMintMismatch"
+message = "Drift spot market mint does not match bank mint"
+
+[[errors]]
+code = 6302
+name = "WrongBankAssetTagForDriftOperation"
+message = "Wrong bank asset tag for Drift operation"
+
+[[errors]]
+code = 6303
+name = "CantUseStandardOperationsOnDriftAssets"
+message = "Cannot use standard operations on Drift assets"
+
+[[errors]]
+code = 6304
+name = "DriftSpotMarketValidationFailed"
+message = "Drift spot market validation failed"
+
+[[errors]]
+code = 6305
+name = "DriftInvalidSpotPositions"
+message = "Drift user has invalid spot positions (only first position can have balance)"
+
+[[errors]]
+code = 6306
+name = "DriftSpotPositionMarketMismatch"
+message = "Drift spot position market does not match bank's configured market"
+
+[[errors]]
+code = 6307
+name = "DriftInvalidPositionType"
+message = "Drift position has invalid balance type (must be deposit)"
+
+[[errors]]
+code = 6308
+name = "DriftScaledBalanceMismatch"
+message = "Drift scaled balance change does not match expected amount"
+
+[[errors]]
+code = 6309
+name = "DriftWithdrawFailed"
+message = "Drift withdrawal failed - token amount mismatch"
+
+[[errors]]
+code = 6310
+name = "DriftUserInitDepositInsufficient"
+message = "Drift user initial deposit insufficient (minimum 10 units required)"
+
+[[errors]]
+code = 6311
+name = "InvalidDriftAccount"
+message = "Invalid drift account"
+
+[[errors]]
+code = 6312
+name = "DriftAuthorityMismatch"
+message = "Drift authority mismatch"
+
+[[errors]]
+code = 6313
+name = "DriftInvalidHarvestPositionIndex"
+message = "Invalid harvest position index - must be between 2 and 7"
+
+[[errors]]
+code = 6314
+name = "DriftPositionEmpty"
+message = "Drift position is empty"
+
+[[errors]]
+code = 6315
+name = "DriftInvalidBalanceType"
+message = "Drift position has invalid balance type"
+
+[[errors]]
+code = 6316
+name = "DriftNoAdminDeposit"
+message = "No admin deposits found in Drift positions 2-7 for this market"
+
+[[errors]]
+code = 6317
+name = "DriftHarvestSameMarket"
+message = "Cannot harvest from the same market as the bank's main drift spot market"
+
+[[errors]]
+code = 6318
+name = "DriftBrickedAccount"
+message = "Drift account bricked: too many active deposits from admin operations"
+
+[[errors]]
+code = 6319
+name = "DriftMissingRewardOracle"
+message = "Drift reward oracle required when 2+ active deposits exist"
+
+[[errors]]
+code = 6320
+name = "DriftMissingRewardSpotMarket"
+message = "Drift reward spot market required when 2+ active deposits exist"
+
+[[errors]]
+code = 6321
+name = "DriftMissingRewardAccounts"
+message = "Drift account has admin deposits that require reward accounts to be provided"
+
+[[errors]]
+code = 6322
+name = "DriftSpotMarketStale"
+message = "Drift spot market is stale, interest needs to be updated"
+
+[[errors]]
+code = 6323
+name = "InvalidDriftSpotMarket"
+message = "Invalid Drift spot market: account constraint violated"
+
+[[errors]]
+code = 6324
+name = "InvalidDriftUser"
+message = "Invalid Drift user: account constraint violated"
+
+[[errors]]
+code = 6325
+name = "InvalidDriftUserStats"
+message = "Invalid Drift user stats: account constraint violated"
+
+[[errors]]
+code = 6326
+name = "DriftUnsupportedTokenDecimals"
+message = "Drift cannot support tokens with more than 19 decimals"
+
+[[errors]]
+code = 6400
+name = "SolendInvalidOracleSetup"
+message = "Invalid oracle setup: only SolendPythPull and SolendSwitchboardPull are supported"
+
+[[errors]]
+code = 6401
+name = "SolendReserveValidationFailed"
+message = "Solend reserve validation failed"
+
+[[errors]]
+code = 6402
+name = "SolendObligationOwnerMismatch"
+message = "Solend obligation owner mismatch"
+
+[[errors]]
+code = 6403
+name = "WrongBankAssetTagForSolendOperation"
+message = "Wrong bank asset tag for Solend operation"
+
+[[errors]]
+code = 6404
+name = "CantUseStandardOperationsOnSolendAssets"
+message = "Cannot use standard operations on Solend assets"
+
+[[errors]]
+code = 6405
+name = "SolendReserveMismatch"
+message = "Solend reserve mismatch"
+
+[[errors]]
+code = 6406
+name = "SolendReserveMintMismatch"
+message = "Solend reserve mint mismatch"
+
+[[errors]]
+code = 6407
+name = "SolendInvalidDepositPositions"
+message = "Solend obligation has invalid deposits (only first position can have balance)"
+
+[[errors]]
+code = 6408
+name = "SolendDepositPositionReserveMismatch"
+message = "Solend deposit position reserve does not match bank's configured reserve"
+
+[[errors]]
+code = 6409
+name = "SolendCTokenBalanceMismatch"
+message = "Solend cToken balance change does not match expected amount"
+
+[[errors]]
+code = 6410
+name = "SolendWithdrawFailed"
+message = "Solend withdrawal failed - token amount mismatch"
+
+[[errors]]
+code = 6411
+name = "SolendReserveStale"
+message = "Solend reserve is stale"
+
+[[errors]]
+code = 6412
+name = "SolendDepositFailed"
+message = "Solend deposit failed - collateral amount mismatch"
+
+[[errors]]
+code = 6413
+name = "InvalidSolendAccount"
+message = "Invalid Solend account owner"
+
+[[errors]]
+code = 6414
+name = "InvalidSolendAccountVersion"
+message = "Invalid Solend account version"
+
+[[errors]]
+code = 6415
+name = "InvalidSolendReserve"
+message = "Invalid Solend reserve: account constraint violated"
+
+[[errors]]
+code = 6416
+name = "InvalidSolendObligation"
+message = "Invalid Solend obligation: account constraint violated"
+
+[[errors]]
+code = 6500
+name = "JuplendInvalidOracleSetup"
+message = "Invalid oracle setup: only JuplendPythPull and JuplendSwitchboardPull are supported"
+
+[[errors]]
+code = 6501
+name = "JuplendLendingValidationFailed"
+message = "Juplend lending state validation failed"
+
+[[errors]]
+code = 6502
+name = "WrongBankAssetTagForJuplendOperation"
+message = "Wrong bank asset tag for Juplend operation"
+
+[[errors]]
+code = 6503
+name = "CantUseStandardOperationsOnJuplendAssets"
+message = "Cannot use standard operations on Juplend assets"
+
+[[errors]]
+code = 6504
+name = "JuplendLendingStale"
+message = "Juplend lending state is stale"
+
+[[errors]]
+code = 6505
+name = "InvalidJuplendLending"
+message = "Invalid Juplend lending: account constraint violated"
+
+[[errors]]
+code = 6506
+name = "JuplendLendingMintMismatch"
+message = "Juplend lending mint mismatch"
+
+[[errors]]
+code = 6507
+name = "JuplendBankAlreadyActivated"
+message = "Juplend bank is already activated"
+
+[[errors]]
+code = 6508
+name = "InvalidJuplendFTokenVault"
+message = "Invalid Juplend fToken vault"
+
+[[errors]]
+code = 6509
+name = "JuplendDepositFailed"
+message = "Juplend deposit failed"
+
+[[errors]]
+code = 6510
+name = "JuplendWithdrawFailed"
+message = "Juplend withdraw failed"
+
+[[errors]]
+code = 6511
+name = "JuplendInitPositionDepositInsufficient"
+message = "Juplend init position deposit insufficient"
+
+[[errors]]
+code = 6512
+name = "InvalidJuplendWithdrawIntermediaryAta"
+message = "Invalid Juplend withdraw intermediary ATA"
+
+[[errors]]
+code = 6513
+name = "InvalidResize"
+message = "Account is already at (or above) the target size"
+
+[[errors]]
+code = 6600
+name = "BankCircuitBreakerHalted"
+message = "Bank is halted by oracle circuit breaker"
+
+[[errors]]
+code = 6601
+name = "CircuitBreakerAdminOnly"
+message = "Action requires risk admin while bank is circuit-breaker halted"
+
+[[errors]]
+code = 6602
+name = "CircuitBreakerInvalidConfig"
+message = "Invalid circuit breaker config"
+
+[[errors]]
+code = 6603
+name = "CircuitBreakerRequiresWarmCache"
+message = "Circuit breaker cannot be enabled until the oracle price cache is warm (call pulse first)"
+
+[[errors]]
+code = 6604
+name = "CircuitBreakerPriceJump"
+message = "Oracle price deviates too far from the circuit breaker reference; action rejected"
+
+[[errors]]
+code = 6605
+name = "DurableNonceNotAllowed"
+message = "Durable nonce cannot be used for this instruction"
+
+[[errors]]
+code = 6610
+name = "PremiumEntryInvalid"
+message = "Premium entry has a zero collateral or liability tag"
+
+[[errors]]
+code = 6611
+name = "PremiumMatrixFull"
+message = "Too many premium entries for the group's capacity"
+
+[[errors]]
+code = 6612
+name = "InvalidPremiumAta"
+message = "Premium ATA does not match the canonical ATA of the premium wallet"
+
+[[errors]]
+code = 6613
+name = "PremiumWalletNotSet"
+message = "Premium wallet is not configured on the fee state"
+
+[[errors]]
+code = 6614
+name = "PremiumEntryNotFound"
+message = "Premium (collateral, liability) pair is not in the matrix"
+
+[[errors]]
+code = 6615
+name = "PremiumSnapshotUnavailable"
+message = "Premium rate cannot be computed (a collateral oracle failed); retry with valid oracles"
+
+[[errors]]
+code = 6700
+name = "RebalanceVenueUnsupported"
+message = "Rebalance venue not supported for on-chain rate verification"
+
+[[errors]]
+code = 6701
+name = "RebalanceCooldown"
+message = "Rebalance cooldown has not elapsed"
+
+[[errors]]
+code = 6702
+name = "RebalanceIncompleteMove"
+message = "Rebalance moved no value"
+
+[[errors]]
+code = 6703
+name = "RebalanceNotImproving"
+message = "Rebalance destination rate not better than source by the required margin"
+
+[[errors]]
+code = 6704
+name = "RebalanceOvershoot"
+message = "Rebalance improvement did not survive the move's own market impact"
+
+[[errors]]
+code = 6705
+name = "RebalanceValueLeak"
+message = "Rebalance leaked value beyond the allowed dust tolerance"
+
+[[errors]]
+code = 6706
+name = "RebalanceMintMismatch"
+message = "Rebalance bank mint does not match the order mint"
+
+[[errors]]
+code = 6707
+name = "RebalanceBankNotAllowed"
+message = "Rebalance bank not in the order's allowed venue set"
+
+[[errors]]
+code = 6708
+name = "RebalanceInvalidMinImprovement"
+message = "Rebalance min improvement must be non-negative"
+
+[[errors]]
+code = 6709
+name = "RebalanceExceedsAmount"
+message = "Rebalance moved more than the order's amount"
+
+[[errors]]
+code = 6710
+name = "RebalanceMalformedSandwich"
+message = "Rebalance sandwich must contain exactly one start and one end instruction"
+
+[[errors]]
+code = 6711
+name = "RebalanceSettleTooEarly"
+message = "Rebalance tip cannot be settled until the settlement delay has elapsed"
+
+[[errors]]
+code = 6712
+name = "RebalanceForeignAccountLeg"
+message = "Rebalance deposit/withdraw legs must all act on the rebalanced marginfi account"
+
+[[errors]]
+code = 6713
+name = "RebalanceNoAllowlistPosition"
+message = "Rebalance order requires a deposit in at least one allowed bank"
+
+[[errors]]
+code = 6714
+name = "RebalanceUntrackedBalance"
+message = "Rebalance opened a balance outside the referenced bank set"
+
+[[errors]]
+code = 6715
+name = "RebalanceNotBestVenue"
+message = "Rebalance passed over a higher-rate bank that still has deposit capacity"
+
+[[errors]]
+code = 6716
+name = "RebalanceStaleExecutionSeq"
+message = "Rebalance execution sequence does not match the account's next value"
+
+[[errors]]
+code = 6717
+name = "RebalanceAllowlistLiability"
+message = "Rebalance allowlist contains a bank the account owes into"
+
+[[errors]]
+code = 6718
+name = "RebalanceBankSourceAndDestination"
+message = "Rebalance moves use a bank as both a source and a destination"
+
+[[errors]]
+code = 6719
+name = "RebalanceForeignBankLeg"
+message = "Rebalance deposit/withdraw legs must all act on a bank the order allows"
+
+[[errors]]
+code = 6720
+name = "RebalanceTaggedBalanceSplit"
+message = "Rebalance must move an order-tagged balance whole, alone, into an empty bank"
+
+[[errors]]
+code = 6800
+name = "ScopeInvalidAccount"
+message = "Scope oracle account is not owned by the Scope program or is malformed"
+
+[[errors]]
+code = 6801
+name = "ScopeInvalidEntry"
+message = "Scope entry is out of range, never refreshed, or dated in the future"
+
+[[errors]]
+code = 6802
+name = "ScopeStalePrice"
+message = "Scope price is stale"
+
+[[errors]]
+code = 6803
+name = "UseConfigureBankOracleScope"
+message = "Use lending_pool_configure_bank_oracle_scope; Scope requires an entry index"

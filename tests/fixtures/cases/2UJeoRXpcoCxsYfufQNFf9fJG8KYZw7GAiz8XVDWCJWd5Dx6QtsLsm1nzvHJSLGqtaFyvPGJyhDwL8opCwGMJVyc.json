@@ -1,0 +1,122 @@
+{
+ "source": "system",
+ "signature": "2UJeoRXpcoCxsYfufQNFf9fJG8KYZw7GAiz8XVDWCJWd5Dx6QtsLsm1nzvHJSLGqtaFyvPGJyhDwL8opCwGMJVyc",
+ "getTransaction": {
+  "blockTime": 1796844433,
+  "meta": {
+   "computeUnitsConsumed": 2400,
+   "costUnits": 4240,
+   "err": {
+    "InstructionError": [
+     3,
+     "ProgramFailedToComplete"
+    ]
+   },
+   "fee": 9321,
+   "innerInstructions": [],
+   "loadedAddresses": {
+    "readonly": [],
+    "writable": []
+   },
+   "logMessages": [
+    "Program 11111111111111111111111111111111 invoke [1]",
+    "Program 11111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
+    "Program ComputeBudget111111111111111111111111111111 success",
+    "Program 3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU invoke [1]",
+    "Program log: Instruction: UpdatePoolPriceWithFee",
+    "Program 3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU consumed 1950 of 1950 compute units",
+    "Program 3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU failed: exceeded CUs meter at BPF instruction"
+   ],
+   "postBalances": [
+    4764765995,
+    7129120,
+    1056640,
+    1,
+    1,
+    42706560,
+    1141440
+   ],
+   "postTokenBalances": [],
+   "preBalances": [
+    4764775316,
+    7129120,
+    1056640,
+    1,
+    1,
+    42706560,
+    1141440
+   ],
+   "preTokenBalances": [],
+   "rewards": [],
+   "status": {
+    "Err": {
+     "InstructionError": [
+      3,
+      "ProgramFailedToComplete"
+     ]
+    }
+   }
+  },
+  "slot": 479513947,
+  "transaction": {
+   "message": {
+    "accountKeys": [
+     "5rpBDHXZfyfgCn1XCi6bTt4iREXfdwngmFSqfbQ3odCi",
+     "7yD7gfXv49SFxhx9uTc11dEd7Nj98rGWeYMdZJgheZbG",
+     "FFj8L1DjUC77KYChgpHfUMh9nQUktPyLiwY8AxYRVvC5",
+     "11111111111111111111111111111111",
+     "ComputeBudget111111111111111111111111111111",
+     "SysvarRecentB1ockHashes11111111111111111111",
+     "3TK9D8aoBFYjYZtKCjciPrVrRStsnvo7KmpcJqDavpaU"
+    ],
+    "header": {
+     "numReadonlySignedAccounts": 0,
+     "numReadonlyUnsignedAccounts": 4,
+     "numRequiredSignatures": 1
+    },
+    "instructions": [
+     {
+      "accounts": [
+       2,
+       5,
+       0
+      ],
+      "data": "6vx8P",
+      "programIdIndex": 3,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [],
+      "data": "3RuyAM5FiKmy",
+      "programIdIndex": 4,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [],
+      "data": "GYSVg3",
+      "programIdIndex": 4,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [
+       0,
+       1
+      ],
+      "data": "quBwTyuZQ3yAVZ1Dds52VgnkQw7g3cBbGtSGsA87CsZ",
+      "programIdIndex": 6,
+      "stackHeight": 1
+     }
+    ],
+    "recentBlockhash": "8iVYTr1PsNiZYfxEcZ7YFr5AXEohemzRsT7j1HbQNFZQ"
+   },
+   "signatures": [
+    "2UJeoRXpcoCxsYfufQNFf9fJG8KYZw7GAiz8XVDWCJWd5Dx6QtsLsm1nzvHJSLGqtaFyvPGJyhDwL8opCwGMJVyc"
+   ]
+  },
+  "transactionIndex": 411,
+  "version": "legacy"
+ }
+}

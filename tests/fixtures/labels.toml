@@ -1,0 +1,472 @@
+# Ground-truth labels for tests/fixtures/cases-digest.txt (114 failed mainnet txs).
+# Labeled from the digest and error catalogs only; crates/*/src was not read.
+
+[cases.21UHAA9nSHDFwPHnLrzToRMJ4zZFgSzhghofaXCTfqnbBHhDmMMPPg7Vtwr9m2yz5PPSgKqmio8YPHzqqwSutxNu]
+class = "unknown"
+why = "origin FLASHX8D custom code 100: no catalog entry for origin program and no decoding log line"
+
+[cases.22LYaQwLs85CxZ3eHsdpVg2DptBDREn8Ck3MbSdThATkcnQYjshSRHf4C8fwpfiZ7Nz9XVJtBw9L5PCdYxyrDpFL]
+class = "unknown"
+why = "origin 9bed2Bw7 custom code 13: no catalog entry for origin program and no decoding log line"
+
+[cases.23SerhYwfKyPhrA1Y35czFPc1jHajKtbcXCdxsCtUuCiNeaNGb5mwjQBvNtUhb7SEKVHULNFrqQ55EYHo4yBGy7G]
+class = "unknown"
+why = "origin 8VtTLgG9 custom code 1000001: no catalog entry for origin program and no decoding log line"
+
+[cases.23mfxXFBHJMnLeiARajw1jayAuJUhTDJj4CuaVPgBQLowGykgnHgYLzfZsxzcdBWRkLnqe2aattVxiTga4Y4qzfH]
+class = "slippage"
+why = "Jupiter v6 6001 SlippageToleranceExceeded (jupiter-v6.toml), origin JUP6 frame"
+
+[cases.23o6NZZPoyiQjXDw65cbspPGuj8uzRqdd7oqU95ShtYBew1u2BsxpLyCLwXgFjSQEQfFQaYUYa1T4kXJMceMSffF]
+class = "unknown"
+why = "origin GdvhFdVA custom code 6: no catalog entry for origin program and no decoding log line"
+
+[cases.23xJjYkrzd2GcTbNs6LH4AD4RxYFKesVATBCYoFzdaqmJM6qM6sm5wiX6dTRGtMnKc3j43UHDVz3iCA3kZLhfrdq]
+class = "slippage"
+why = "pump 6042 BuySlippageBelowMinTokensOut (pump-fun.toml); log 'Slippage: Would buy less tokens than expected min_tokens_out'"
+
+[cases.24gd6jY3SFoCn6gZxDubGveGNztVsLCzJ1VWFys6LY2v2y5tQrQZv2vqjryyAEpkmFVJBVxVP8F6LMWQBjofBpdL]
+class = "unknown"
+why = "origin DR1FTomM custom code 1510146049: no catalog entry for origin program and no decoding log line"
+
+[cases.25q85NSNLTn5SND5tfUD348Nw6pDPSWbVzesik4Z2PhnGw6T9HMWsZKt3uURoCvkDKAQywBtyMdChc1SM6TUxPEy]
+class = "unknown"
+why = "origin Cvf5Gb7w custom code 40967: no catalog entry for origin program and no decoding log line"
+
+[cases.26P4BY1x7wyZbYaZ6NjwyL2bVKvkwU9Dgc7SKvs9eJxFyryPsBSLqqKDF9EfzR8r7qEX2SP6ygumeU8bLn9zfPav]
+class = "unknown"
+why = "origin 8M7hxXcx custom code 3: no catalog entry for origin program and no decoding log line"
+
+[cases.27KBmGSHPR3S8cfrY5iYHG6zFrMkxNNDz6sPWAjXCTRMr5vuUU4eKCYC9htwx9BiD55dqXBzRRPndke2c8EtCe7j]
+class = "unknown"
+why = "origin Fcz43HT1 custom code 2: no catalog entry for origin program and no decoding log line"
+
+[cases.28qEivDUzWuzbJXyJH5azmWZygScs8pq3g2ykg4HL7qybZyqmmjfSV95v9eZ8hv2QQJ16z8cYvo3ATUeVhwK7L7p]
+class = "slippage"
+why = "pump-amm 6040 BuySlippageBelowMinBaseAmountOut (pump-amm.toml); log 'buy: slippage'"
+
+[cases.2Bmoq6HH8VTm4ku5nRnLJ97T1nYmnjJEahnw5fe1HmvTxLM5kkVP1sE1cTofLXekeM9ejfvH3QL1CGre3V87eTkS]
+class = "program_error"
+why = "marginfi 6071 TooSevereLiquidation (marginfi-v2.toml); decodable, fits no class"
+
+[cases.2EWuXPD7bMM38FefRbxdbKpGeSSg6wA7bzTsryUNaAxgakgVwGgJsfyri9TeSV9Vq7CcqxDkL9WYJ4dcWG2ssegh]
+class = "unknown"
+why = "origin 2yfcp1WH custom code 56272: no catalog entry for origin program and no decoding log line"
+
+[cases.2GLJQmv9TE3USWzcj5ZhVCcj2SPFB3H1NxDGpBJCyJ2Cd43wqEqThaqci6e66pLptY4dyg4gRDBwrrmWHyh64uNt]
+class = "unknown"
+why = "origin Fo31nF1C custom code 1129185281: no catalog entry for origin program and no decoding log line"
+
+[cases.2HGPzcUsPh5wwDetXX1RykzR6U9CvrzitWBcRK5Q7G1f2M1J5PXSdbaYAMEJRvVogaxFqwfXVvA7BZPeGc8rAJoa]
+class = "unknown"
+why = "origin SiVKATvf custom code 1004: no catalog entry for origin program and no decoding log line"
+
+[cases.2HP3em2EBtnA16xt9oGJNbRqRtV1oCyYsBiEDVHHLZE7gfcBb19zGxduDKMddYWJiB2WF6CNk64m1YMPMfvxyzF3]
+class = "slippage"
+why = "pump-stables-router log 'Error Code: SlippageExceeded' (6025), 'solved token input exceeds max_token'"
+
+[cases.2HmBvHnjYLqJGijWPS2oHQCYYoKJBAsWq4N8AGTXSNHkBHPLGSanAc7aMhTYnBErXcZGdHJaC1K8pjjfUupVpXpm]
+class = "unknown"
+why = "origin 2P9gbQKN custom code 314: no catalog entry for origin program and no decoding log line"
+
+[cases.2Jb4LzrK18aQBu1so3afzc2bWPwYFCQe15fW6ZiHQG78jNmqbbgQMURPULsC6P6wLwgoNXwXpkVoFC1kpQ2aso98]
+class = "slippage"
+why = "pump-stables-router log 'OutputBelowMinAmountOut' (6024), 'final output is below min_amount_out'"
+
+[cases.2JdEbvVmYcHpSW85xYqYJ8wKb6FErHFQfsKWvpAKbPWtGgKNu68C4bM8onBvKrTnwgYdUDb1EtvVVGT5ZQZbFPSs]
+class = "insufficient_funds"
+why = "SPL Token custom 0x1 InsufficientFunds (spl-token.toml); log 'Error: insufficient funds'"
+
+[cases.2M2GwsAdSiEczsh8V2ns9iSLf2tmHedpWbmNETt9sA3FywsNL2HbK982pUr6PcnPyrf7wCSDdADCZpLSLRQ1RuYB]
+class = "unknown"
+why = "origin 676EW8wY custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.2Mm6a9GLY5S92R7ZFyPurxKkackMGEA3Be4t6VjLHex5zmckyAHEpqCABWGRdfQYtynzzZtJj7HxU8AqrtPwEwgm]
+class = "unknown"
+why = "origin 4Juxd2wT custom code 3: no catalog entry for origin program and no decoding log line"
+
+[cases.2PjSe5MfZ9w1DFtrUG7R7yHzh4XwXG4KJvCZQxJLSHhEQCrAQeUNHaZWcvWdCA1zU9gsDmi5RpDebesfRWBAh1SN]
+class = "program_error"
+why = "log 'AnchorError ... QuoteReserveThresholdReached. Error Number: 6017' (pump_buy_guard); fits no class"
+
+[cases.2Q6YSNM41J2BxAQcDnryCEU95yjkqb67C3xp4ThHWL5BY78AGgUVQHtxNcwFtfRRPFX7iNQ2V24dfHhvwrjJ35WB]
+class = "malformed_transaction"
+why = "Raydium CLMM 6023 NotEnoughTickArrayAccount (raydium-clmm.toml): missing account keys"
+
+[cases.2REfsQoTym8q1Mg4JQNa3E77xQapkcZEgG4F1LMF4kDacTSHGeaqRHK1WvSb1s3veiR3crxmpA2fpq3YvyuLbuQ8]
+class = "unknown"
+why = "origin B3fChpDd custom code 9: no catalog entry for origin program and no decoding log line"
+
+[cases.2UJeoRXpcoCxsYfufQNFf9fJG8KYZw7GAiz8XVDWCJWd5Dx6QtsLsm1nzvHJSLGqtaFyvPGJyhDwL8opCwGMJVyc]
+class = "compute_exhausted"
+why = "log 'failed: exceeded CUs meter at BPF instruction' (3TK9D8)"
+
+[cases.2VeJ732H34JacfMZXMxrtw7g8D1o1hUprZDzDr7AaMdNz4NGDZLtosMQSThthPoPM2vQyoFirrJgkyBjaza3BfjT]
+class = "unknown"
+why = "origin hydHwdP5 custom code 21: no catalog entry for origin program and no decoding log line"
+
+[cases.2bLCWfoCkhCjTJyKVACCW58RR1MKUPTM4vFbcW3sM3aBzBoSxnFScNt217QYevmahtrjJAA67zLhoxj81J1Mwo3o]
+class = "slippage"
+why = "Raydium CLMM 6011 SqrtPriceLimitOverflow (raydium-clmm.toml); price-limit violation"
+
+[cases.2cfaTZu8hgE5Kteq1ZP1MnioeYRBXWBckgmwcyh86eX2t5yB4pah2eiPRVCc79jjyJo8UkoyBHXQ88r2e7NGJi7r]
+class = "slippage"
+why = "pump-amm 6004 ExceededSlippage on SellV2 (pump-amm.toml), log 'ExceededSlippage'"
+
+[cases.2fD8mgZ9B23XA5gABSAVnbCZ7eacwbVUZWx17tAbWFExk3SSjKB14f2XWqpoUPyraUr3ATFg9ECfW63mPX6X78Go]
+class = "unknown"
+why = "origin E7JfLPY9 custom code 6004: no catalog entry for origin program and no decoding log line"
+
+[cases.2fYjxi7rkA179HWzqTHKgr4KRhEkRxd7hy87Crh21LvntPovyfmmbQR6dHYunfQ8yBL1fPfT4du8DVqMVDdha5wN]
+class = "unknown"
+why = "origin 9BepTJrg custom code 2: no catalog entry for origin program and no decoding log line"
+
+[cases.2fgravLCeRJFbqoBPK4uiFywmrb6J5ks3gWSiTFdKwcFy5hRbvNYv9n69D7PMsgUYrupG7rBYABSpYa14SZk34XH]
+class = "unknown"
+why = "origin DiabLokx custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.2fxn7wNNnM4CvtqDP3JW9r36PoySjiRosqoDggHAU7QYp8agSCjt7cogLsmQFga7R5c6SQFALNnSZ2SbeyR95UGw]
+class = "math_overflow"
+why = "pump log 'AnchorError ... Error Code: Overflow. Error Number: 6024' (pump lib.rs:2710); origin 6EF8 frame"
+
+[cases.2h3AkSpnvCo49buZ59TekmXyqHAyv7m15GbJnHvBxnbGMZmaCGFAMGGgTqLH9S2o4L6vUQ4ytUyo22KK1A3YjHu2]
+class = "unknown"
+why = "origin 7NY6TEUK custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.2iMNdnMRNMvWjxzhhJKnd3DWBqReKh182X4GCeRMNid6tG2FWTfBcMU1SjUqbTc9sYUgQnYKNeHFCpvBFxFzxDH9]
+class = "unknown"
+why = "origin 8J2njBaR custom code 7113: no catalog entry for origin program and no decoding log line"
+
+[cases.2kgzxC5Hv8RtaoBGf7ELAaChKaVgx8mb33S9uV1ukFiZ9hVA8rXhFeD7bx7Rg9uwP7kmsfgxLKXaD9QCJPpinFqy]
+class = "unknown"
+why = "origin DWudS28o custom code 102: no catalog entry for origin program and no decoding log line"
+
+[cases.2nc8VzZpUpJSDYnitCFZk671JcBEZym5HX93pHUdTPqFG1LdJmaRTKhoNZuXVbWp984h9EVpCYB4EurSwPhgq5v7]
+class = "unknown"
+why = "origin GnZr2LD3 custom code 6000: no catalog entry for origin program and no decoding log line"
+
+[cases.2pCQDELAcb4WKmPpuUceTNJd2nY1sML392cwdBEt9zFr7nvWaSGdXW8wVuBswS8ZfM2hVbgkiZEZtRhHbWa78D9h]
+class = "unknown"
+why = "origin GKybPT5Z custom code 431136: no catalog entry for origin program and no decoding log line"
+
+[cases.2qsutJwTt9YgcZHMwxx1gXn1f2x7KfsigUGsi83tyeQJb99XsFvsa3JVtdEmxp8NrgvUoXFj57nQA179ZscHsJu]
+class = "program_error"
+why = "runtime builtin 'InvalidArgument' (invalid program argument)"
+
+[cases.2sYsTsdk8LoQv54Zw3Z9QyHo4z6YAR7DeSwTCkEyYhRoR2Z1cDWpcuusbKAr34kBnj9gP7J7zdyzuZYRxMAVaYox]
+class = "unknown"
+why = "origin 9mnwcoqe custom code 1: no catalog entry for origin program and no decoding log line"
+
+[cases.2tLm1oHwybK84zdmKyjtmnVdWUBtapvzx4FK7h4ihoZpCzpFUVitNiz1HG8c8AsCuyuYbs2S5EXCYaZRqoAepMLZ]
+class = "slippage"
+why = "pump log 'TooLittleSolReceived' (6003), 'Too little SOL received' in sell_v2; origin pump frame 0x1773"
+
+[cases.2wDLJgK15qw2rzJAjoyD1XhKaUUu2mn6qWDHDgdZT2StEx6ecStKRdedsEpK1un7dT4iB9tmJhxXg7uPFpznsYxw]
+class = "slippage"
+why = "Raydium CPMM 6005 ExceededSlippage (raydium-cpmm.toml); log 'Exceeds desired slippage limit'"
+
+[cases.2wZe8zgLTuViXTTX89iA1uxQdxxTw9P2vUtwbwqAbVrV9sCT9eruxCQcxzdXd6uKLrbKEqGxhg7CbZP3sARqGSue]
+class = "unknown"
+why = "origin 8KDGPdXX custom code 33: no catalog entry for origin program and no decoding log line"
+
+[cases.2yBxEx66M1dz4yeLeCj8nkuhp5CSYccv3LRJ4PLENBWf5UT8gwDHAwrkkfhHA79aB1pweQ52hWiepZkTmQYosAue]
+class = "unknown"
+why = "origin King7ki4 custom code 1: no catalog entry for origin program and no decoding log line"
+
+[cases.2ybQ2p9n7DPZLKRENHT6iyUe4vbirwziV1zGb9BmQMggi9UsvqhzNov91tXZTpdm9ZxsyP4YMmETQJ4mj1JCDCFV]
+class = "unknown"
+why = "origin 4rNUovFo custom code 7312: no catalog entry for origin program and no decoding log line"
+
+[cases.32XHyCrevKh1752ZiRKxDVeGYC2dicvLWpP24ai3bm9FVn8dMPZt7X2kLtiJRw3epnxR61omiyJXFfoqGwrovQm9]
+class = "unknown"
+why = "origin BrbjhtC6 custom code 6012: no catalog entry for origin program and no decoding log line"
+
+[cases.348xXp4P27GkdfDcPUiRGoum5SKCo42ggANbyQ4X8zBBb4vg4jENcFfXZk6ignp9h2KNipKgj4X1ZyFmHGX1eCKY]
+class = "unknown"
+why = "origin 382Lj3Rj custom code 265: no catalog entry for origin program and no decoding log line"
+
+[cases.34cMcC3XFJaw5UEXV5A1CcXmSKSLwbZ5aks1B2bTn9f5eYQaRAKZBfAGb4ehURTSwcxa5gNihSNdVvVDdTSrBfud]
+class = "constraint_mismatch"
+why = "Orca whirlpool 6038 TickArraySequenceInvalidIndex (orca-whirlpool.toml): wrong tick array passed"
+
+[cases.37eKWCrRLF68heeySroVyQGPERduYKo1BJhyPLM35hFg8BFnsdVNoHJ6hyr8jm11Heh3MYgEnLAWEJbfSpccLN4T]
+class = "unknown"
+why = "origin 3s1rAymU custom code 0: no catalog entry for origin program and no decoding log line"
+
+[cases.391na95sCysSx91aLWtX3y5JapAW7cfERN64r1ZoFLUW9CFfEA3bdaMUGP3SmVWyhc3c6HKrvX2NrAJu189y7Asz]
+class = "unknown"
+why = "origin JET9RNDG custom code 71: no catalog entry for origin program and no decoding log line"
+
+[cases.39WEHWFcGr76iqLsihLpJ2oWxgNVBpFqkKxiw1HtWejKDFZ5n6dtttjdh2uAqNeaWHVRYXog3PiaDne5E6rq2R1R]
+class = "slippage"
+why = "Orca whirlpool 6036 AmountOutBelowMinimum (orca-whirlpool.toml); log 'Amount out below minimum threshold'"
+
+[cases.39coaPqhK2qyPNfqp9phYPqqdHGCCoEoHFe4G3sxg56STwFsg46ijPkViAZSaHRVACVnKXSeaDj9nk1F4JtFGZMh]
+class = "slippage"
+why = "Orca whirlpool 6034 InvalidSqrtPriceLimitDirection (orca-whirlpool.toml); price-limit"
+
+[cases.3AdbgRiRMqSsPtHUCwKCRYiF1v6GjSCQdjRbYon5fuFU25aH6Ex5N29hp24xSHptoMKs4hnyoTuZwMgoYT1KdWmz]
+class = "unknown"
+why = "origin Ar8uP1zu custom code 3489660928: no catalog entry for origin program and no decoding log line"
+
+[cases.3BLr6CpsfrBvKJJerttQAfvkoatARpka2k7an8P2QABPDPJ432gDcMPj5zY4NduZGCRk4d7bLqtQ2w9mj6WKbC41]
+class = "unknown"
+why = "origin 4Juxd2wT custom code 12: no catalog entry for origin program and no decoding log line"
+
+[cases.3DVjGDBDwo872xc7KrSU9fcPnZBMvtGSj3HWVmM1r2aVS3GBYUdW2j4hzqKfmszbvNoUUzqTXigebSBkPWdS3yGc]
+class = "unknown"
+why = "origin 7dYj31q9 custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.3F4eTNzFHAAMMit7ZBJwx1mtcw162yivD9EAzPYkQdpRkzttvpQiN2ruqDdGNrwwLS8CdsaXgnywY3Wyid4nYqFU]
+class = "slippage"
+why = "log 'AnchorError ... SlippageLimitExceeded. Error Number: 15001' from DF1ow, origin frame"
+
+[cases.3FFDSK7gF9ar5ignymcS4A2BCCc8zH8mh8GeNHh9GREFcdmwjWtZTsCR2uH1XrMgFFYVvwPKhCasx3YERBHFjoxe]
+class = "program_error"
+why = "marginfi 6038 IllegalFlashloan (log 'Illegal flashloan'); fits no class"
+
+[cases.3MJo4bDvUWsSzFQggewaE8zjUGxeRpJcit68AMRVmUSoGKS2SVvnjegQkVoS4HzVR7rGAQD2D6kehy7u5cREpB49]
+class = "unknown"
+why = "origin 6go9jQ5F custom code 100: no catalog entry for origin program and no decoding log line"
+
+[cases.3PSzPLpbKb2pLps17CdRRxZHo8mVVEPbmFWyPBTFtb8oTDrsDkq6fcD94ebm9ZMHpQwVLmjLYT8yyFKYwqdn4FB1]
+class = "program_error"
+why = "Kamino log code 358 'Token balance counter destruction' (kamino_change_position); plain log text, fits no class"
+
+[cases.3RSKqDni28Dcocscvu8gdkn8Vpz1f8V9uprwm4d1kYrV1xUmt68dJmWrtGiC6FRvMmkk9zH5dz1fqgSzpyqiVme8]
+class = "unknown"
+why = "origin Au4HEtTk custom code 13: no catalog entry for origin program and no decoding log line"
+
+[cases.3RYfYc4YhnRZrn7wc2wYSDDBHF9R6dBSz7ibGVcJKPYEoGBHhK5tZn8GFAhK3kkg8Wq9H86oEFcJH44dPXbj4JyN]
+class = "constraint_mismatch"
+why = "log 'AnchorError caused by account: obligation. AccountOwnedByWrongProgram. Error Number: 3007'"
+
+[cases.3RfmcuChWX2QEFAcJdHFsxDZbHLPS6CNHSnLWiHifeNLGFGYXv2vRWYizWe8AN9GQRymJaUPB4LRmeNVFTnVcJNC]
+class = "unknown"
+why = "origin LiveiNLx custom code 6006: no catalog entry for origin program and no decoding log line"
+
+[cases.3Svxz8iKyJh2M7nCSECStDPUcHdDVBivQwVaebctz2Ntgi6W31bLrfd9cmoi9oYTbMX6UPLLE9ckDMmGkYXpFQRv]
+class = "unknown"
+why = "origin PopStBcA custom code 6006: no catalog entry for origin program and no decoding log line"
+
+[cases.3T2sA1sFP64xKfXEHpTXn4gKgAuiAMQpceZ1hJ7758vtCjsVX583DFNZc3D82SAiBSzqqgVMPGg5snM9YKX1ap3L]
+class = "unknown"
+why = "origin L2TExMFK custom code 6400: no catalog entry for origin program and no decoding log line"
+
+[cases.3TLeXVPjqxJu251zGs9cmgS2qckrQoQAb776E8oVTfgEHfeuxau3RUJtdK36cCVHdjVUKBLGK3CSgtx9QXtz7dtF]
+class = "unknown"
+why = "origin 723463b4 custom code 9020: no catalog entry for origin program and no decoding log line"
+
+[cases.3YDEBJSn5B9a3rE7yAKRxnZRCPYXZoDR4QXmfDPSWo1nohbfXVgn8Fn8UFxCPr8ipcP6ErEMZZC5u7TcDpfqgFsf]
+class = "unknown"
+why = "origin BevFQ2LK custom code 3: no catalog entry for origin program and no decoding log line"
+
+[cases.3a6GQPawReVJkSH2rYizDn4dkH8q3TcXVS7Bd8weRVin4s7np3R8hE2XTPVZSEF8aFMfKFSgodU3Q2Fmx8qC49a9]
+class = "slippage"
+why = "Raydium CLMM 6017 PriceSlippageCheck (raydium-clmm.toml); log 'Price slippage check'"
+
+[cases.3dXpTGShbE6WMg8DoF8MP56MVS7G8Zwywu2faJ799oVL8rJxBY98fBGMwiPgkvn9m4qwwTYSoKyDWgqLPctKVWX9]
+class = "unknown"
+why = "origin DR1FTomM custom code 1510211585: no catalog entry for origin program and no decoding log line"
+
+[cases.3gEeoAmSXHhV2G3pX2jTGf5VDXyQ5cQeoSYYtYuaRJvfsMRJwV146hpYDrphwmgU1FhAjWEwUkinadxZM1VxGRe]
+class = "unknown"
+why = "origin 4Juxd2wT custom code 6: no catalog entry for origin program and no decoding log line"
+
+[cases.3kK5myKJwHNjmAmCLsnjLtvwgy28KtJBqw4D3zNYxPKAVAEVjxyfBBC2Vz3pmv7nHJUCxvGpJ6mfyxhWAbuCqT8Q]
+class = "unknown"
+why = "origin ojh19oja custom code 5457: no catalog entry for origin program and no decoding log line"
+
+[cases.3nCXPA2vxDhTJcPh7NVpVJGv6twPTiH6dAetb3ctppxcmbDKfih8PXbA3gTwLBuR8yaxQ3ciAnmotRytEiDwRsWB]
+class = "unknown"
+why = "origin King7ki4 custom code 0: no catalog entry for origin program and no decoding log line"
+
+[cases.3o6WHXAFPFrsGmA5zzrPQvtb1eS9qnovHkydQZb6dpfEtCqh9nNgZMXGmTwQRTcYnuzU2FmXc8Wy1kokFpfBtb61]
+class = "unknown"
+why = "origin CRcf5AKH custom code 1: no catalog entry for origin program and no decoding log line"
+
+[cases.3pFio8rLuH2YZnMERySEZvPXUVBa5P6smx2WrexeRVjxSbmhV8eh4anfsT8KnVTU8dEy5e7vYdBBrcVkmo4NXNHF]
+class = "unknown"
+why = "origin ZERor4xh custom code 13: no catalog entry for origin program and no decoding log line"
+
+[cases.3shDkrsEnWEpkWvMtd3vZf4zYxwqUaepiGUZpe7kRmBA5QjnwEQxtzjZK91xvv6FaD75pXcTP5dbbnw8zZSitya8]
+class = "unknown"
+why = "origin ASgjZNr2 custom code 2525863873: no catalog entry for origin program and no decoding log line"
+
+[cases.3toCr3KSnuCNxtqf96cGzjZYtd1YLCUEkjGmkgViRSkqWtcoVk8Piwzh1uhmUgDkqFrUz5wLK56BDE94L4q73bFj]
+class = "unknown"
+why = "origin L2TExMFK custom code 6001: no catalog entry for origin program and no decoding log line"
+
+[cases.3ux48tbVuUQEproVFiPoFBgLTGPdQHyRaPksPHFjSd7cZ956d9VsQYiUpTzty48Zobi3mZiTNuJLvCxEnY5Wwt99]
+class = "unknown"
+why = "origin 6go9jQ5F custom code 101: no catalog entry for origin program and no decoding log line"
+
+[cases.3wpd7MtUcYhPwxBtdcikwMFfz4oGqvfFgp7WFg9Vxzs176reVXPpMFeziuRc14mscAeFFPw2LMbcBZLQiNXGwrrk]
+class = "unknown"
+why = "origin DSkiugWe custom code 15: no catalog entry for origin program and no decoding log line"
+
+[cases.3yKJNvPVyeJaSZHmeH8sapKjzrwPiWsS1zegvDkyBP8meRZ96LqRU1o4ohL7qnoKAASo4gySNdnAcuCnbfJYQV7F]
+class = "unknown"
+why = "origin 35BCHkjb custom code 95: no catalog entry for origin program and no decoding log line"
+
+[cases.3zu7RwxpQ5eGtNbYK76Q5WuNfk7GEWhiJgMZwVyUJNgCUGZ5Cz26VCRkbjkwTcbGhujWbqVEWxx2FGdbhcVW9CPi]
+class = "unknown"
+why = "origin 8J2njBaR custom code 7112: no catalog entry for origin program and no decoding log line"
+
+[cases.45vCtx94CvzJuEpZwD1bu6xNKXmF6yznvdUyd9U78qc3yDtUVxgztpNopNj7Pd5bvfkGon4h2cVZt9Ua4feYb7Sm]
+class = "program_error"
+why = "log 'No profitable buy/sell pair was found.' (Prism 0x1388); plain log text, not a catalog name"
+
+[cases.4AuJjrF5G6GRKiCmdigmT4hMHPq9ntmgxE3uKqMatG1U3T7u8zNE5Tupyg1mrPdnzLAeDA3fy1sMQWEdrkJFcj9V]
+class = "slippage"
+why = "Raydium AMM v4 0x1e ExceededSlippage (raydium-amm-v4.toml); log 'AMM error: Exceeded desired slippage limit'"
+
+[cases.4CNbe2rHG9FoskKRLypBd5rZZXkuXo7TfKrXvptLQ7AmWZTWEVEvBntmBxYWv5cB6zgpEq9avJazsPNj2FWokHTf]
+class = "unknown"
+why = "origin 261eMUSH custom code 11: no catalog entry for origin program and no decoding log line"
+
+[cases.4FmoddhwtKB5KYRSzeFLCX7BsDfDyAcV8YWZCphX7KuAMG1yt3hZWufW3HMJJWLNUo2c55Sknx4EpGQvqTXaidre]
+class = "already_initialized"
+why = "log 'AnchorError ... NonceAlreadyExists. Error Number: 6000. Nonce already exists.'"
+
+[cases.4KV1BdYXAoqgnW1yogtmHBddptu8twQGsF6YE27JYKCd1DTpR3kFyuGQniW5gpjJ4KUeUNuXm535EFX3HWXGdPiU]
+class = "insufficient_funds"
+why = "Jupiter v6 6024 InsufficientFunds (jupiter-v6.toml); origin JUP6 frame"
+
+[cases.4QifxWkUD4BYJuYYR2ex9Pyq6iL3o9eWv596TiQgnySAM25iXthEYjm7HbYZi1oCSTNAkYoZEvwjDTMz6o6UQtGA]
+class = "slippage"
+why = "Meteora DAMM v2 6002 ExceededSlippage (meteora-damm-v2.toml); log 'Exceeded slippage tolerance'"
+
+[cases.4XuetRhUaotCxdvVNLZM99bBanQg5D9zsuAqn8FSQ8ptRvY53bSWDKDVyLtre5mfQ4XgPg1w6LHPkjh6ynzZB1MK]
+class = "constraint_mismatch"
+why = "runtime 'InvalidAccountData' (log 'invalid account data for instruction')"
+
+[cases.4YHkxLfzBqFAMib9bE7UF5pMKpcd4qLb8dLEs3gVyXHpsHugmVfj9qFXb9WqEJWjLAYXcVVYNL6qYXfhfiR5ubjY]
+class = "program_error"
+why = "log 'AnchorError ... NotConsumingFullAmountIn. Error Number: 6020' (dlmm-pro); fits no class"
+
+[cases.4aHZ8Bcugb6rmJnbEDxzczTBFnKPzd37No7VUkHyvnjfaa71jNUppKroZUxkSq8RjGMvZ37asB2cmygi4Q2AnqX3]
+class = "malformed_transaction"
+why = "log 'AnchorError ... InstructionFallbackNotFound. Error Number: 101' (bad instruction discriminator)"
+
+[cases.4c2431P9yZV33bhDdmA2Q3Ah5L9ufFoH2diTLqCpCfoZ7386nM12AQyzKgML6qt9SXRnnAdN2QVe8fuLvG24Ekg8]
+class = "program_error"
+why = "marginfi 6068 HealthyAccount (log 'Account is healthy and cannot be liquidated')"
+
+[cases.4cHxLqDu67JJrGomgrvwVPiimEuvV9EmbWobyzSNJZLB85XxDJhCaNV7qpSuTK2M4Yw84QmBkt8H4sUZY6rnxfkj]
+class = "slippage"
+why = "Raydium CLMM 6018 TooLittleOutputReceived (raydium-clmm.toml); log 'Too little output received'"
+
+[cases.4fqiBN273R42YLygtMsVAmGEkibVkrUk2HJd836tY5YVS7FT6Hn1nu2ht4X6yHP1in3MGVENBFMkbmV69xu2fNSf]
+class = "unknown"
+why = "origin King7ki4 custom code 8: no catalog entry for origin program and no decoding log line"
+
+[cases.4kw8cpQNPAtXUEYp9urzsWj1RyZZr7Jp18d6eLmaGdkLcvsMERu2K5EzC7poG2V38qrsSi6nrKCj6uD97qGNW1NK]
+class = "program_error"
+why = "pump 6005 BondingCurveComplete (pump-fun.toml, log 'bonding curve has completed')"
+
+[cases.4oNERF64RtE4x3yqvFUYpvEZsNqekhXJubfRFNvHa68y3rZEgm8GByncvb9GjaDRv2yuVpovCknzQ8NEZyeegeFW]
+class = "unknown"
+why = "origin AAAAAV2e custom code 1801: no catalog entry for origin program and no decoding log line"
+
+[cases.4rnqNTHSKVAPuoFLsYHsHUpArJopkjV3PENa7GR5tTJfu8MBCtNkxqBVtnfTAqdNFDUaGR84YwLaJKwMsxRz8yHU]
+class = "insufficient_funds"
+why = "pump 6023 NotEnoughTokensToSell (pump-fun.toml); log 'Not enough tokens to sell'"
+
+[cases.4uttytSnd6wnVQbyk4DsHAzfajh9JSuASzc9AyTzSXWzJQbkcU1BUXMeiANGHVtJwba9JvV9tsKHDcGK5foZTbbw]
+class = "unknown"
+why = "origin FdzxJLc8 custom code 9020: no catalog entry for origin program and no decoding log line"
+
+[cases.4xKCHzZdgMLAwWwtZazgKCEfKv6hTmGaCsqwWuMSwyMQsPQGZAu7QEki89wcJp7ZkmUHmkVx4oQZtvZxkgRyYcoH]
+class = "compute_exhausted"
+why = "log 'failed: exceeded CUs meter'; consumed 610700 of 610700 (sattCH)"
+
+[cases.4z48nTL4vKRYcH8E4pT9airg9qRyMQBJh8FhU7UGsDiqboq9Jv7rWRfrJQ5NVQs694YRaexQHXerLhpDaNbHF24B]
+class = "unknown"
+why = "origin Au4HEtTk custom code 11: no catalog entry for origin program and no decoding log line"
+
+[cases.4zevcKQer2MRNed6HbgDoN9Kt6o5gAXtqhNRjh1RBbXvYPd15XXHH8GfqbvZ1uqhi8AMcHryxuQz56TEou9hoPKt]
+class = "slippage"
+why = "log 'MinReturnNotReached' (6010) 'final_out ... min_return'; origin proVF4 frame"
+
+[cases.55Fow658qkmVh4VzYSa5xn6fVv6VJysnjG53r5PVFZ3D4qccTqwjskGmaE5TeksFboUhjfgLdW9jJ2dHQotaniB7]
+class = "rent_exemption"
+why = "runtime 'InsufficientFundsForRent' account_index 1"
+
+[cases.5BmhxdBhvV7uQAwHE2GEySt5EHEDrz8aXywnrM4jVV4PqS1WsS5Kk9irSSb4EH2ygReWHLoobjtZqpjJnd2tY9HX]
+class = "already_processed"
+why = "log 'seq 371230 <= stored 371231' (A5Rc5 replay/sequence check)"
+
+[cases.5DCJvXiGXqkWu9SyVzPfkqZMmjv8xd3VRsW1YpmjaZpkiprKgJFpbpcdqiKPsAtX5o8SaQQ8gRMnWoiYWJYLVss2]
+class = "slippage"
+why = "Raydium CLMM 6019 TooMuchInputPaid (max-in) (raydium-clmm.toml); log 'Too much input paid'"
+
+[cases.5Dat8G4JEo6iZHVDs2j9QY2pBhqurEbkGgzcy7z5ZsP2Ee518mJr49ppkP6jmsTwPxhHZPiG9pn3Bvn3jpNVc5ZW]
+class = "constraint_mismatch"
+why = "Raydium CLMM log 'InvalidFirstTickArrayAccount' (6024): wrong tick array account passed"
+
+[cases.5K5uCnjXKmM9ydYhCzMMQtgPY8rWjY4fC3iviUNWnFwFx2G2onbnqeJrZbp2htsSmA3kSkePZuKZ31DAA9aHWHr2]
+class = "program_error"
+why = "log 'eagle: requote abort leg=99'; plain log text, not a catalog name; may be slippage-like"
+
+[cases.5Nae22RhJzGcXsYA8uKNpuMBqgKc6ZB7twDdazUr69iTTcESkpQPdPYHifQdm2JLRBZox17fKDypV6MV4cTteoAF]
+class = "unknown"
+why = "origin CzKXxRuh custom code 1: no catalog entry for origin program and no decoding log line"
+
+[cases.5S3BGeUdHR7ikpfdttM9x7k7jfPE4b7nzAWQESgJicPZEfpadwoXab6nAiXRuCk75oWKaVYRLDS1RQNrHmsUxm6m]
+class = "unknown"
+why = "origin AH75xsab custom code 265: no catalog entry for origin program and no decoding log line"
+
+[cases.5XidAuxzM8gyoCyX9X1HAPLmQuhf5reoZohXcjNwChRV39vRk5b9nmVT59LgY5RgzA12KPCaqFZFrLbGMF1EoN3R]
+class = "insufficient_funds"
+why = "runtime 'insufficient funds for instruction' (InsufficientFunds)"
+
+[cases.5en9G8PcRTPVXBTy2xFiu38cBGdXxxVup8JVocEAofDwUuD24UX4AEZQK9XuBUkJrNeb2f5KXumC1uRgEvgbSkHo]
+class = "compute_exhausted"
+why = "log 'failed: exceeded CUs meter at BPF instruction' (DDsnwb7d), 278114 of 278170"
+
+[cases.5hWGiHiSqE9aJbhTeqWnZy9ETXUZ1dmQjAyyAFRJ99x9YgHPkc8TX7gvfQiVmpwp8RUWhenTSxYo5ddS7sv8Ek4q]
+class = "unknown"
+why = "origin 25v3Wudb custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.5ikqm2jU4ewbR1txQGZZJ5UKJmPytUrrcsG1XzVzYQz852f9QuDt9tpkzcwcYYMiccuTGXVXKd9dSf1VMfiFv8DB]
+class = "compute_exhausted"
+why = "log 'failed: exceeded CUs meter at BPF instruction' (REALQ inner frame, sattCH outer)"
+
+[cases.621sFaUHeMpP5cX425vbDuZDFSqct8Mera6T7gGKKHdT8TCsZTMxMADpuqP6j5L7JJ5Vd46o9PZoL6kCEvGtgLcB]
+class = "unknown"
+why = "origin 4Gb7ZsQv custom code 7: no catalog entry for origin program and no decoding log line"
+
+[cases.63uYLfFiUAoGVBoQi7tLx6q2sV9La3UoSXSmEp9YKpdwzwgUXD5tH2WrYdHjwBTa7GcJ19YdzcKmsCYgVsGsgnew]
+class = "account_not_initialized"
+why = "log 'AnchorError caused by account: limit_order. Error Code: AccountNotInitialized. Error Number: 3012'"
+
+[cases.66KZTs2kDeg7j1JmVN1fitTvaVvBTPvA35Yt3QGh7qTekXtHkak5cJAnYaBZJ7k4oNCxosP2dBXQoJepvrhA9b49]
+class = "unknown"
+why = "origin 676EW8wY custom code 11: no catalog entry for origin program and no decoding log line"
+
+[cases.VvAMBD65NEjd4Jbj7cxrLzHbbWJvQbUAWRHA4RDPHphjP8vNrVxRfJCrBhCWAAnEcYM25rjHDsUFZYX4m18ajgu]
+class = "unknown"
+why = "origin FMshA9tP custom code 1: no catalog entry for origin program and no decoding log line"
+
+[cases.uQLko4Y42wUXUFVjhGiexmvpfMjCkg67BtpavjPJrin6dwsUeso5rhoysYCfRZVw3VLSTWDuTSNVXJ7qjaq4XAm]
+class = "unknown"
+why = "origin Ar8uP1zu custom code 3506438145: no catalog entry for origin program and no decoding log line"
+
+[cases.wHEcY1iv9hdhQaRuZZwot8kMD8s6iXocqCFzv6MLuHQ7dXWuBZbeWT1RUmvLr8kDEnCny7JmUyfbSo8tYpvVkHD]
+class = "unknown"
+why = "origin 7NY6TEUK custom code 2: no catalog entry for origin program and no decoding log line"
+
+# Class counts (total 114):
+#   compute_exhausted: 4
+#   slippage: 18
+#   insufficient_funds: 4
+#   account_not_initialized: 1
+#   already_initialized: 1
+#   constraint_mismatch: 4
+#   rent_exemption: 1
+#   already_processed: 1
+#   malformed_transaction: 2
+#   math_overflow: 1
+#   program_error: 10
+#   unknown: 67

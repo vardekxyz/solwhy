@@ -1,0 +1,21 @@
+[package]
+name = "solwhy"
+description = "Why did my Solana transaction fail? A CLI that names the failing program, the decoded error, and the fix."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "solwhy"
+path = "src/main.rs"
+
+[dependencies]
+solwhy-core = { path = "../solwhy-core", version = "0.1.0" }
+serde_json.workspace = true
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+owo-colors = { version = "4", features = ["supports-colors"] }
+bs58 = "0.5"
+toml = "1"

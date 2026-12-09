@@ -1,0 +1,139 @@
+# solwhy
+
+Why did my Solana transaction fail?
+
+`solwhy` takes a transaction signature, or an unsigned transaction you are about to send, and tells you:
+- which instruction failed, and in which program (including deep inside a CPI)
+- the decoded error name and message, not `custom program error: 0x1771`
+- what kind of failure it is: slippage, out of compute, missing account, stale blockhash, and so on
+- what to change
+
+It is a single Rust binary. It needs nothing but an RPC endpoint, and it has a stable JSON output for bots and agents.
+
+A real failed swap from mainnet:
+
+```
+$ solwhy <signature>
+✗ SLIPPAGE LIMIT HIT  41BZ…BpFr · slot 479516387 · v1
+
+  Instruction #0 (Jupiter Aggregator v6) failed: SlippageToleranceExceeded: Slippage tolerance exceeded (custom error 6001 / 0x1771)
+  class: slippage · decoded by catalog:jupiter-v6.toml
+
+  Fix
+  The price moved past your minimum output between quote and execution. Re-quote and
+  resend, widen slippage, or add a priority fee so the transaction lands sooner after the
+  quote.
+
+  Call trace
+  #0  Jupiter Aggregator v6                              115,605 CU  failed  ← origin
+    └─  9H6t…q6Rp                                         58,538 CU  ok
+      └─  Token-2022                                       3,290 CU  ok
+    └─  Orca Whirlpool                                    43,918 CU  ok
+      └─  SPL Token                                          105 CU  ok
+
+  compute 115,605 / 140,144 CU · fee 0.000010 SOL
+```
+
+Ran out of compute? `--resim` re-runs the transaction against current state with the maximum limit and measures what it needs:
+
+```
+$ solwhy sim tx.b64 --resim
+✗ RAN OUT OF COMPUTE UNITS  simulation · legacy
+
+  Instruction #1 (Memo) failed: ProgramFailedToComplete: out of compute units (exceeded CUs meter at BPF instruction)
+  ...
+  Re-simulation (current state, fresh blockhash)
+  as-is: fails: Instruction #1 (Memo) failed: ...
+  with 1,400,000 CU: succeeds, used 37,055 CU
+  set SetComputeUnitLimit to 43,000
+```
+
+## Install
+
+```
+cargo install --git https://github.com/0xNyk/solwhy solwhy
+```
+
+## Usage
+
+```
+solwhy <signature>                 explain a landed transaction
+solwhy <signature> --resim         ...and re-simulate it against current state
+solwhy sim <tx|file|->             simulate a base64/base58 transaction and explain the result
+solwhy sim <tx> --resim            ...and measure the compute it really needs
+solwhy file <getTransaction.json>  explain a saved RPC response, offline
+solwhy err <program> <code>        look up an error code (decimal or 0x hex)
+solwhy catalog gen <program>       build a catalog from a program's on-chain IDL
+solwhy catalog lint [dir]          validate catalog files
+solwhy catalog list                list programs with built-in catalogs
+```
+
+Output flags: `--json` (schema `solwhy.report.v1`), `--md` (for pasting into issues), `--full-trace`, `--no-color`.
+
+RPC: `--rpc <url|mainnet|devnet|localhost>`, else `$SOLANA_RPC_URL`, else the Solana CLI config, else public mainnet-beta. Only the scheme and host of the URL are ever printed, so API keys in the URL stay out of output.
+
+Exit codes: `0` the transaction succeeded, `10` it failed and was explained, `11` it failed and the cause is unknown, `2` usage or RPC error. A bot can branch on these without parsing output. `solwhy err` exits `11` when the code is not found, and `solwhy catalog lint` exits `1` when a catalog is invalid.
+
+## How decoding works
+
+Failures bubble up: when a DEX called through Jupiter fails, every frame above it prints `failed` too. solwhy parses the runtime log into a call tree and starts from the first failing frame, where the error actually happened. Then it tries, in order:
+
+1. **Runtime errors.** Names like `BlockhashNotFound`, `InsufficientFundsForFee` and `ComputationalBudgetExceeded`, with plain-language meanings.
+2. **Anchor error logs.** Anchor programs print `AnchorError … Error Code: X. Error Message: Y`, which needs no IDL.
+3. **Built-in catalogs.** One TOML file per program in [`catalog/`](catalog/), each generated from upstream source or the on-chain IDL and listing that source.
+4. **The program's on-chain IDL.** Fetched live from Program Metadata (`ProgM6JC…`) or the legacy Anchor IDL account.
+5. **Anchor framework codes (100-5999).** Applied only when the program is known to use Anchor. Otherwise they appear as a hedged note.
+6. **The program's own log text.** Used when it reads as a sentence; hex dumps and `key=value` lines don't count.
+
+If none of these work, the class is `unknown` and confidence is low. solwhy doesn't guess.
+
+Built-in catalogs:
+- System
+- SPL Token, Token-2022, Associated Token Account
+- Anchor framework
+- Jupiter v6
+- Raydium AMM v4, CLMM, CPMM
+- Orca Whirlpool
+- Meteora DLMM, DAMM v2
+- Pump.fun, PumpSwap
+- Kamino Lend
+- marginfi v2
+
+## Accuracy
+
+`tests/fixtures/cases/` holds 114 real failed mainnet transactions, one per distinct failure pattern, recorded from the RPC. They were labeled by hand without looking at the classifier (`tests/fixtures/labels.toml`). CI explains all of them offline and fails if accuracy drops below 90%, or if any labeled-known failure comes back `unknown`.
+
+Current result: **113/114 (99.1%)**.
+
+A caveat on what that number means:
+- Of all 331 failed transactions collected while building the corpus, 41% decode offline.
+- Almost all the rest come from private MEV and arbitrage bot programs. These have custom error codes, no IDL, and logs that are hex dumps, so no tool can decode them. solwhy reports them as `unknown`.
+- For failures in public programs (DEXs, aggregators, lending, token programs), decoding is close to complete.
+
+## Limits
+
+- **Version 1 transactions:** `solwhy sim` and `--resim` run them, but the wire format isn't decoded yet. Analysis then comes from logs only, and the CU limit can't be rewritten for re-simulation. Landed v1 transactions are fully supported, because the RPC decodes them.
+- **Raising the CU limit for re-simulation:** needs an existing `SetComputeUnitLimit` instruction to rewrite.
+- **Truncated logs:** when the node truncates logs, decoding falls back to the error code alone.
+- **Programs whose IDL changed after an upgrade:** older transactions are decoded against the current IDL.
+
+## Library
+
+`solwhy-core` is the same engine without the CLI:
+
+```rust
+use solwhy_core::{Catalogs, Explainer, TxInput, rpc::Rpc};
+
+let rpc = Rpc::new("https://api.mainnet-beta.solana.com");
+let tx = TxInput::from_get_transaction(sig, &rpc.get_transaction(sig)?)?;
+let catalogs = Catalogs::embedded();
+let report = Explainer::new(&catalogs).explain(&tx);
+```
+
+## Contributing
+
+The most useful contribution is a catalog for a program that isn't covered yet. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+MIT or Apache-2.0, at your option.

@@ -1,0 +1,144 @@
+program = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"
+name = "Jupiter Aggregator v6"
+anchor = true
+source = "on-chain IDL (anchor-idl) at C88XWfp26heEmDkmfSzeXP7Fd7GQJ2j9dDTUsyiZbUTa"
+
+[[errors]]
+code = 6000
+name = "EmptyRoute"
+message = "Empty route"
+
+[[errors]]
+code = 6001
+name = "SlippageToleranceExceeded"
+message = "Slippage tolerance exceeded"
+
+[[errors]]
+code = 6002
+name = "InvalidCalculation"
+message = "Invalid calculation"
+
+[[errors]]
+code = 6003
+name = "MissingPlatformFeeAccount"
+message = "Missing platform fee account"
+
+[[errors]]
+code = 6004
+name = "InvalidSlippage"
+message = "Invalid slippage"
+
+[[errors]]
+code = 6005
+name = "NotEnoughPercent"
+message = "Not enough percent to 100"
+
+[[errors]]
+code = 6006
+name = "InvalidInputIndex"
+message = "Token input index is invalid"
+
+[[errors]]
+code = 6007
+name = "InvalidOutputIndex"
+message = "Token output index is invalid"
+
+[[errors]]
+code = 6008
+name = "NotEnoughAccountKeys"
+message = "Not Enough Account keys"
+
+[[errors]]
+code = 6009
+name = "NonZeroMinimumOutAmountNotSupported"
+message = "Non zero minimum out amount not supported"
+
+[[errors]]
+code = 6010
+name = "InvalidRoutePlan"
+message = "Invalid route plan"
+
+[[errors]]
+code = 6011
+name = "InvalidReferralAuthority"
+message = "Invalid referral authority"
+
+[[errors]]
+code = 6012
+name = "LedgerTokenAccountDoesNotMatch"
+message = "Token account doesn't match the ledger"
+
+[[errors]]
+code = 6013
+name = "InvalidTokenLedger"
+message = "Invalid token ledger"
+
+[[errors]]
+code = 6014
+name = "IncorrectTokenProgramID"
+message = "Token program ID is invalid"
+
+[[errors]]
+code = 6015
+name = "TokenProgramNotProvided"
+message = "Token program not provided"
+
+[[errors]]
+code = 6016
+name = "SwapNotSupported"
+message = "Swap not supported"
+
+[[errors]]
+code = 6017
+name = "ExactOutAmountNotMatched"
+message = "Exact out amount doesn't match"
+
+[[errors]]
+code = 6018
+name = "SourceAndDestinationMintCannotBeTheSame"
+message = "Source mint and destination mint cannot the same"
+
+[[errors]]
+code = 6019
+name = "InvalidMint"
+message = "Invalid mint"
+
+[[errors]]
+code = 6020
+name = "InvalidProgramAuthority"
+message = "Invalid program authority"
+
+[[errors]]
+code = 6021
+name = "InvalidOutputTokenAccount"
+message = "Invalid output token account"
+
+[[errors]]
+code = 6022
+name = "InvalidFeeWallet"
+message = "Invalid fee wallet"
+
+[[errors]]
+code = 6023
+name = "InvalidAuthority"
+message = "Invalid authority"
+
+[[errors]]
+code = 6024
+name = "InsufficientFunds"
+message = "Insufficient funds"
+
+[[errors]]
+code = 6025
+name = "InvalidTokenAccount"
+message = "Invalid token account"
+
+[[errors]]
+code = 6026
+name = "BondingCurveAlreadyCompleted"
+message = "Bonding curve already completed"
+
+[[errors]]
+code = 6027
+name = "IncorrectSwapProgramId"
+message = "Swap program ID is invalid"

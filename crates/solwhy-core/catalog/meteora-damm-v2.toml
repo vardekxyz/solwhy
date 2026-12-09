@@ -1,0 +1,344 @@
+program = "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG"
+name = "Meteora DAMM v2"
+anchor = true
+source = "on-chain IDL (anchor-idl) at F1hSvutXSc9iAvB9bQPmjNDwiN2tCXzazTEEvDgNCBMa"
+
+[[errors]]
+code = 6000
+name = "MathOverflow"
+message = "Math operation overflow"
+
+[[errors]]
+code = 6001
+name = "InvalidFee"
+message = "Invalid fee setup"
+
+[[errors]]
+code = 6002
+name = "ExceededSlippage"
+message = "Exceeded slippage tolerance"
+
+[[errors]]
+code = 6003
+name = "PoolDisabled"
+message = "Pool disabled"
+
+[[errors]]
+code = 6004
+name = "ExceedMaxFeeBps"
+message = "Exceeded max fee bps"
+
+[[errors]]
+code = 6005
+name = "InvalidAdmin"
+message = "Invalid admin"
+
+[[errors]]
+code = 6006
+name = "AmountIsZero"
+message = "Amount is zero"
+
+[[errors]]
+code = 6007
+name = "TypeCastFailed"
+message = "Type cast error"
+
+[[errors]]
+code = 6008
+name = "UnableToModifyActivationPoint"
+message = "Unable to modify activation point"
+
+[[errors]]
+code = 6009
+name = "InvalidAuthorityToCreateThePool"
+message = "Invalid authority to create the pool"
+
+[[errors]]
+code = 6010
+name = "InvalidActivationType"
+message = "Invalid activation type"
+
+[[errors]]
+code = 6011
+name = "InvalidActivationPoint"
+message = "Invalid activation point"
+
+[[errors]]
+code = 6012
+name = "InvalidQuoteMint"
+message = "Quote token must be SOL,USDC"
+
+[[errors]]
+code = 6013
+name = "InvalidFeeCurve"
+message = "Invalid fee curve"
+
+[[errors]]
+code = 6014
+name = "InvalidPriceRange"
+message = "Invalid Price Range"
+
+[[errors]]
+code = 6015
+name = "PriceRangeViolation"
+message = "Trade is over price range"
+
+[[errors]]
+code = 6016
+name = "InvalidParameters"
+message = "Invalid parameters"
+
+[[errors]]
+code = 6017
+name = "InvalidCollectFeeMode"
+message = "Invalid collect fee mode"
+
+[[errors]]
+code = 6018
+name = "InvalidInput"
+message = "Invalid input"
+
+[[errors]]
+code = 6019
+name = "CannotCreateTokenBadgeOnSupportedMint"
+message = "Cannot create token badge on supported mint"
+
+[[errors]]
+code = 6020
+name = "InvalidTokenBadge"
+message = "Invalid token badge"
+
+[[errors]]
+code = 6021
+name = "InvalidMinimumLiquidity"
+message = "Invalid minimum liquidity"
+
+[[errors]]
+code = 6022
+name = "InvalidVestingInfo"
+message = "Invalid vesting information"
+
+[[errors]]
+code = 6023
+name = "InsufficientLiquidity"
+message = "Insufficient liquidity"
+
+[[errors]]
+code = 6024
+name = "InvalidVestingAccount"
+message = "Invalid vesting account"
+
+[[errors]]
+code = 6025
+name = "InvalidPoolStatus"
+message = "Invalid pool status"
+
+[[errors]]
+code = 6026
+name = "UnsupportNativeMintToken2022"
+message = "Unsupported native mint token2022"
+
+[[errors]]
+code = 6027
+name = "InvalidRewardIndex"
+message = "Invalid reward index"
+
+[[errors]]
+code = 6028
+name = "InvalidRewardDuration"
+message = "Invalid reward duration"
+
+[[errors]]
+code = 6029
+name = "RewardInitialized"
+message = "Reward already initialized"
+
+[[errors]]
+code = 6030
+name = "RewardUninitialized"
+message = "Reward not initialized"
+
+[[errors]]
+code = 6031
+name = "InvalidRewardVault"
+message = "Invalid reward vault"
+
+[[errors]]
+code = 6032
+name = "MustWithdrawnIneligibleReward"
+message = "Must withdraw ineligible reward"
+
+[[errors]]
+code = 6033
+name = "IdenticalRewardDuration"
+message = "Reward duration is the same"
+
+[[errors]]
+code = 6034
+name = "RewardCampaignInProgress"
+message = "Reward campaign in progress"
+
+[[errors]]
+code = 6035
+name = "IdenticalFunder"
+message = "Identical funder"
+
+[[errors]]
+code = 6036
+name = "InvalidFunder"
+message = "Invalid funder"
+
+[[errors]]
+code = 6037
+name = "RewardNotEnded"
+message = "Reward not ended"
+
+[[errors]]
+code = 6038
+name = "FeeInverseIsIncorrect"
+message = "Fee inverse is incorrect"
+
+[[errors]]
+code = 6039
+name = "PositionIsNotEmpty"
+message = "Position is not empty"
+
+[[errors]]
+code = 6040
+name = "InvalidPoolCreatorAuthority"
+message = "Invalid pool creator authority"
+
+[[errors]]
+code = 6041
+name = "InvalidConfigType"
+message = "Invalid config type"
+
+[[errors]]
+code = 6042
+name = "InvalidPoolCreator"
+message = "Invalid pool creator"
+
+[[errors]]
+code = 6043
+name = "RewardVaultFrozenSkipRequired"
+message = "Reward vault is frozen, must skip reward to proceed"
+
+[[errors]]
+code = 6044
+name = "InvalidSplitPositionParameters"
+message = "Invalid parameters for split position"
+
+[[errors]]
+code = 6045
+name = "UnsupportPositionHasVestingLock"
+message = "Unsupported split position has vesting lock"
+
+[[errors]]
+code = 6046
+name = "SamePosition"
+message = "Same position"
+
+[[errors]]
+code = 6047
+name = "InvalidBaseFeeMode"
+message = "Invalid base fee mode"
+
+[[errors]]
+code = 6048
+name = "InvalidFeeRateLimiter"
+message = "Invalid fee rate limiter"
+
+[[errors]]
+code = 6049
+name = "FailToValidateSingleSwapInstruction"
+message = "Fail to validate single swap instruction in rate limiter"
+
+[[errors]]
+code = 6050
+name = "InvalidFeeTimeScheduler"
+message = "Invalid fee scheduler"
+
+[[errors]]
+code = 6051
+name = "UndeterminedError"
+message = "Undetermined error"
+
+[[errors]]
+code = 6052
+name = "InvalidPoolVersion"
+message = "Invalid pool version"
+
+[[errors]]
+code = 6053
+name = "InvalidAuthority"
+message = "Invalid authority to do that action"
+
+[[errors]]
+code = 6054
+name = "InvalidPermission"
+message = "Invalid permission"
+
+[[errors]]
+code = 6055
+name = "InvalidFeeMarketCapScheduler"
+message = "Invalid fee market cap scheduler"
+
+[[errors]]
+code = 6056
+name = "CannotUpdateBaseFee"
+message = "Cannot update base fee"
+
+[[errors]]
+code = 6057
+name = "InvalidDynamicFeeParameters"
+message = "Invalid dynamic fee parameters"
+
+[[errors]]
+code = 6058
+name = "InvalidUpdatePoolFeesParameters"
+message = "Invalid update pool fees parameters"
+
+[[errors]]
+code = 6059
+name = "MissingOperatorAccount"
+message = "Missing operator account"
+
+[[errors]]
+code = 6060
+name = "IncorrectATA"
+message = "Incorrect ATA"
+
+[[errors]]
+code = 6061
+name = "InvalidZapOutParameters"
+message = "Invalid zap out parameters"
+
+[[errors]]
+code = 6062
+name = "InvalidWithdrawProtocolFeeZapAccounts"
+message = "Invalid withdraw protocol fee zap accounts"
+
+[[errors]]
+code = 6063
+name = "MintRestrictedFromZap"
+message = "SOL,USDC protocol fee cannot be withdrawn via zap"
+
+[[errors]]
+code = 6064
+name = "CpiDisabled"
+message = "CPI disabled"
+
+[[errors]]
+code = 6065
+name = "MissingZapOutInstruction"
+message = "Missing zap out instruction"
+
+[[errors]]
+code = 6066
+name = "InvalidZapAccounts"
+message = "Invalid zap accounts"
+
+[[errors]]
+code = 6067
+name = "InvalidCompoundingFeeBps"
+message = "Invalid compounding fee bps"

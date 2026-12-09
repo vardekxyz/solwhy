@@ -1,0 +1,269 @@
+program = "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK"
+name = "Raydium CLMM"
+anchor = true
+source = "on-chain IDL (program-metadata) at 4wQuz7ZDMMxihw8qwm6zt7fNzRNdEvHMAT1eyPHNhWri"
+
+[[errors]]
+code = 6000
+name = "NotApproved"
+message = "Not approved"
+
+[[errors]]
+code = 6001
+name = "InvalidUpdateConfigFlag"
+message = "invalid update amm config flag"
+
+[[errors]]
+code = 6002
+name = "AccountLack"
+message = "Account lack"
+
+[[errors]]
+code = 6003
+name = "ClosePositionErr"
+message = "Remove liquidity, collect fees owed and reward then you can close position account"
+
+[[errors]]
+code = 6004
+name = "InvalidTickIndex"
+message = "Tick out of range"
+
+[[errors]]
+code = 6005
+name = "TickInvalidOrder"
+message = "The lower tick must be below the upper tick"
+
+[[errors]]
+code = 6006
+name = "TickLowerOverflow"
+message = "The tick must be greater, or equal to the minimum tick(-443636)"
+
+[[errors]]
+code = 6007
+name = "TickUpperOverflow"
+message = "The tick must be lesser than, or equal to the maximum tick(443636)"
+
+[[errors]]
+code = 6008
+name = "TickAndSpacingNotMatch"
+message = "tick % tick_spacing must be zero"
+
+[[errors]]
+code = 6009
+name = "InvalidTickArray"
+message = "Invalid tick array account"
+
+[[errors]]
+code = 6010
+name = "InvalidTickArrayBoundary"
+message = "Invalid tick array boundary"
+
+[[errors]]
+code = 6011
+name = "SqrtPriceLimitOverflow"
+message = "Square root price limit overflow"
+
+[[errors]]
+code = 6012
+name = "SqrtPriceX64"
+message = "sqrt_price_x64 out of range"
+
+[[errors]]
+code = 6013
+name = "LiquiditySubValueErr"
+message = "Liquidity sub delta L must be smaller than before"
+
+[[errors]]
+code = 6014
+name = "LiquidityAddValueErr"
+message = "Liquidity add delta L must be greater, or equal to before"
+
+[[errors]]
+code = 6015
+name = "ForbidBothZeroForSupplyLiquidity"
+message = "Both token amount must not be zero while supply liquidity"
+
+[[errors]]
+code = 6016
+name = "LiquidityInsufficient"
+message = "Liquidity insufficient"
+
+[[errors]]
+code = 6017
+name = "PriceSlippageCheck"
+message = "Price slippage check"
+
+[[errors]]
+code = 6018
+name = "TooLittleOutputReceived"
+message = "Too little output received"
+
+[[errors]]
+code = 6019
+name = "TooMuchInputPaid"
+message = "Too much input paid"
+
+[[errors]]
+code = 6020
+name = "ZeroAmountSpecified"
+message = "Swap special amount can not be zero"
+
+[[errors]]
+code = 6021
+name = "InvalidInputPoolVault"
+message = "Input pool vault is invalid"
+
+[[errors]]
+code = 6022
+name = "TooSmallInputOrOutputAmount"
+message = "Swap input or output amount is too small"
+
+[[errors]]
+code = 6023
+name = "NotEnoughTickArrayAccount"
+message = "Not enough tick array account"
+
+[[errors]]
+code = 6024
+name = "InvalidFirstTickArrayAccount"
+message = "Invalid first tick array account"
+
+[[errors]]
+code = 6025
+name = "InvalidRewardIndex"
+message = "Invalid reward index"
+
+[[errors]]
+code = 6026
+name = "FullRewardInfo"
+message = "The init reward token reach to the max"
+
+[[errors]]
+code = 6027
+name = "RewardTokenAlreadyInUse"
+message = "The init reward token already in use"
+
+[[errors]]
+code = 6028
+name = "ExceptRewardMint"
+message = "The reward tokens must contain one of pool vault mint except the last reward"
+
+[[errors]]
+code = 6029
+name = "InvalidRewardInitParam"
+message = "Invalid reward init param"
+
+[[errors]]
+code = 6030
+name = "InvalidRewardInputAccountNumber"
+message = "Invalid collect reward input account number"
+
+[[errors]]
+code = 6031
+name = "InvalidRewardPeriod"
+message = "Invalid reward period"
+
+[[errors]]
+code = 6032
+name = "NotApproveUpdateRewardEmissions"
+message = "Modification of emissions is allowed within 72 hours from the end of the previous cycle"
+
+[[errors]]
+code = 6033
+name = "UnInitializedRewardInfo"
+message = "uninitialized reward info"
+
+[[errors]]
+code = 6034
+name = "NotSupportMint"
+message = "Not support token_2022 mint extension"
+
+[[errors]]
+code = 6035
+name = "MissingTickArrayBitmapExtensionAccount"
+message = "Missing tickarray bitmap extension account"
+
+[[errors]]
+code = 6036
+name = "InsufficientLiquidityForDirection"
+message = "Insufficient liquidity for this direction"
+
+[[errors]]
+code = 6037
+name = "MaxTokenOverflow"
+message = "Max token overflow"
+
+[[errors]]
+code = 6038
+name = "CalculateOverflow"
+message = "Calculate overflow"
+
+[[errors]]
+code = 6039
+name = "TransferFeeCalculateNotMatch"
+message = "TransferFee calculate not match"
+
+[[errors]]
+code = 6040
+name = "OrderAlreadyFilled"
+message = "Order already fully filled, cannot modify"
+
+[[errors]]
+code = 6041
+name = "InvalidOrderPhase"
+message = "Invalid order phase"
+
+[[errors]]
+code = 6042
+name = "InvalidLimitOrderAmount"
+message = "Invalid limit order amount"
+
+[[errors]]
+code = 6043
+name = "OrderPhaseSaturated"
+message = "Tick order phase saturated"
+
+[[errors]]
+code = 6044
+name = "InvalidDynamicFeeConfigParams"
+message = "Invalid dynamic fee config params"
+
+[[errors]]
+code = 6045
+name = "InvalidFeeOn"
+message = "Invalid fee on which token (must be 0, 1, or 2)"
+
+[[errors]]
+code = 6046
+name = "ZeroSqrtPrice"
+message = "sqrt_price_x64 must be greater than 0"
+
+[[errors]]
+code = 6047
+name = "ZeroLiquidity"
+message = "liquidity must be greater than 0"
+
+[[errors]]
+code = 6048
+name = "MissingBaseFlag"
+message = "base_flag is required when liquidity is zero"
+
+[[errors]]
+code = 6049
+name = "MissingMintAccount"
+message = "Mint account is required but not provided"
+
+[[errors]]
+code = 6050
+name = "MissingTokenProgram2022"
+message = "Token-2022 program is required but not provided"
+
+[[errors]]
+code = 6051
+name = "InvalidTickArrayBitmapExtensionAccount"
+message = "TickArrayBitmapExtension account does not belong to this pool"
+
+[[errors]]
+code = 6052
+name = "LamportsCalculateError"
+message = "Lamports calculate error"

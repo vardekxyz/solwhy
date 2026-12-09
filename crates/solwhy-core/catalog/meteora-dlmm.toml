@@ -1,0 +1,559 @@
+program = "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo"
+name = "Meteora DLMM"
+anchor = true
+source = "on-chain IDL (anchor-idl) at 7UZRobkzaKVm1RbCH5WdFaYCGzCRjnu3prziHAsYiSyr"
+
+[[errors]]
+code = 6000
+name = "InvalidStartBinIndex"
+message = "Invalid start bin index"
+
+[[errors]]
+code = 6001
+name = "InvalidBinId"
+message = "Invalid bin id"
+
+[[errors]]
+code = 6002
+name = "InvalidInput"
+message = "Invalid input data"
+
+[[errors]]
+code = 6003
+name = "ExceededAmountSlippageTolerance"
+message = "Exceeded amount slippage tolerance"
+
+[[errors]]
+code = 6004
+name = "ExceededBinSlippageTolerance"
+message = "Exceeded bin slippage tolerance"
+
+[[errors]]
+code = 6005
+name = "CompositionFactorFlawed"
+message = "Composition factor flawed"
+
+[[errors]]
+code = 6006
+name = "NonPresetBinStep"
+message = "Non preset bin step"
+
+[[errors]]
+code = 6007
+name = "ZeroLiquidity"
+message = "Zero liquidity"
+
+[[errors]]
+code = 6008
+name = "InvalidPosition"
+message = "Invalid position"
+
+[[errors]]
+code = 6009
+name = "BinArrayNotFound"
+message = "Bin array not found"
+
+[[errors]]
+code = 6010
+name = "InvalidTokenMint"
+message = "Invalid token mint"
+
+[[errors]]
+code = 6011
+name = "InvalidAccountForSingleDeposit"
+message = "Invalid account for single deposit"
+
+[[errors]]
+code = 6012
+name = "PairInsufficientLiquidity"
+message = "Pair insufficient liquidity"
+
+[[errors]]
+code = 6013
+name = "InvalidFeeOwner"
+message = "Invalid fee owner"
+
+[[errors]]
+code = 6014
+name = "InvalidFeeWithdrawAmount"
+message = "Invalid fee withdraw amount"
+
+[[errors]]
+code = 6015
+name = "InvalidAdmin"
+message = "Invalid admin"
+
+[[errors]]
+code = 6016
+name = "IdenticalFeeOwner"
+message = "Identical fee owner"
+
+[[errors]]
+code = 6017
+name = "InvalidBps"
+message = "Invalid basis point"
+
+[[errors]]
+code = 6018
+name = "MathOverflow"
+message = "Math operation overflow"
+
+[[errors]]
+code = 6019
+name = "TypeCastFailed"
+message = "Type cast error"
+
+[[errors]]
+code = 6020
+name = "InvalidRewardIndex"
+message = "Invalid reward index"
+
+[[errors]]
+code = 6021
+name = "InvalidRewardDuration"
+message = "Invalid reward duration"
+
+[[errors]]
+code = 6022
+name = "RewardInitialized"
+message = "Reward already initialized"
+
+[[errors]]
+code = 6023
+name = "RewardUninitialized"
+message = "Reward not initialized"
+
+[[errors]]
+code = 6024
+name = "IdenticalFunder"
+message = "Identical funder"
+
+[[errors]]
+code = 6025
+name = "RewardCampaignInProgress"
+message = "Reward campaign in progress"
+
+[[errors]]
+code = 6026
+name = "IdenticalRewardDuration"
+message = "Reward duration is the same"
+
+[[errors]]
+code = 6027
+name = "InvalidBinArray"
+message = "Invalid bin array"
+
+[[errors]]
+code = 6028
+name = "NonContinuousBinArrays"
+message = "Bin arrays must be continuous"
+
+[[errors]]
+code = 6029
+name = "InvalidRewardVault"
+message = "Invalid reward vault"
+
+[[errors]]
+code = 6030
+name = "NonEmptyPosition"
+message = "Position is not empty"
+
+[[errors]]
+code = 6031
+name = "UnauthorizedAccess"
+message = "Unauthorized access"
+
+[[errors]]
+code = 6032
+name = "InvalidFeeParameter"
+message = "Invalid fee parameter"
+
+[[errors]]
+code = 6033
+name = "MissingOracle"
+message = "Missing oracle account"
+
+[[errors]]
+code = 6034
+name = "InsufficientSample"
+message = "Insufficient observation sample"
+
+[[errors]]
+code = 6035
+name = "InvalidLookupTimestamp"
+message = "Invalid lookup timestamp"
+
+[[errors]]
+code = 6036
+name = "BitmapExtensionAccountIsNotProvided"
+message = "Bitmap extension account is not provided"
+
+[[errors]]
+code = 6037
+name = "CannotFindNonZeroLiquidityBinArrayId"
+message = "Cannot find non-zero liquidity binArrayId"
+
+[[errors]]
+code = 6038
+name = "BinIdOutOfBound"
+message = "Bin id out of bound"
+
+[[errors]]
+code = 6039
+name = "InsufficientOutAmount"
+message = "Insufficient amount in for minimum out"
+
+[[errors]]
+code = 6040
+name = "InvalidPositionWidth"
+message = "Invalid position width"
+
+[[errors]]
+code = 6041
+name = "ExcessiveFeeUpdate"
+message = "Excessive fee update"
+
+[[errors]]
+code = 6042
+name = "PoolDisabled"
+message = "Pool disabled"
+
+[[errors]]
+code = 6043
+name = "InvalidPoolType"
+message = "Invalid pool type"
+
+[[errors]]
+code = 6044
+name = "ExceedMaxWhitelist"
+message = "Whitelist for wallet is full"
+
+[[errors]]
+code = 6045
+name = "InvalidIndex"
+message = "Invalid index"
+
+[[errors]]
+code = 6046
+name = "RewardNotEnded"
+message = "Reward not ended"
+
+[[errors]]
+code = 6047
+name = "MustWithdrawnIneligibleReward"
+message = "Must withdraw ineligible reward"
+
+[[errors]]
+code = 6048
+name = "UnauthorizedAddress"
+message = "Unauthorized address"
+
+[[errors]]
+code = 6049
+name = "OperatorsAreTheSame"
+message = "Cannot update because operators are the same"
+
+[[errors]]
+code = 6050
+name = "WithdrawToWrongTokenAccount"
+message = "Withdraw to wrong token account"
+
+[[errors]]
+code = 6051
+name = "WrongRentReceiver"
+message = "Wrong rent receiver"
+
+[[errors]]
+code = 6052
+name = "AlreadyPassActivationPoint"
+message = "Already activated"
+
+[[errors]]
+code = 6053
+name = "ExceedMaxSwappedAmount"
+message = "Swapped amount is exceeded max swapped amount"
+
+[[errors]]
+code = 6054
+name = "InvalidStrategyParameters"
+message = "Invalid strategy parameters"
+
+[[errors]]
+code = 6055
+name = "LiquidityLocked"
+message = "Liquidity locked"
+
+[[errors]]
+code = 6056
+name = "BinRangeIsNotEmpty"
+message = "Bin range is not empty"
+
+[[errors]]
+code = 6057
+name = "NotExactAmountOut"
+message = "Amount out is not matched with exact amount out"
+
+[[errors]]
+code = 6058
+name = "InvalidActivationType"
+message = "Invalid activation type"
+
+[[errors]]
+code = 6059
+name = "InvalidActivationDuration"
+message = "Invalid activation duration"
+
+[[errors]]
+code = 6060
+name = "MissingTokenAmountAsTokenLaunchProof"
+message = "Missing token amount as token launch owner proof"
+
+[[errors]]
+code = 6061
+name = "InvalidQuoteToken"
+message = "Quote token must be SOL or USDC"
+
+[[errors]]
+code = 6062
+name = "InvalidBinStep"
+message = "Invalid bin step"
+
+[[errors]]
+code = 6063
+name = "InvalidBaseFee"
+message = "Invalid base fee"
+
+[[errors]]
+code = 6064
+name = "InvalidPreActivationDuration"
+message = "Invalid pre-activation duration"
+
+[[errors]]
+code = 6065
+name = "AlreadyPassPreActivationSwapPoint"
+message = "Already pass pre-activation swap point"
+
+[[errors]]
+code = 6066
+name = "InvalidStatus"
+message = "Invalid status"
+
+[[errors]]
+code = 6067
+name = "ExceededMaxOracleLength"
+message = "Exceed max oracle length"
+
+[[errors]]
+code = 6068
+name = "InvalidMinimumLiquidity"
+message = "Invalid minimum liquidity"
+
+[[errors]]
+code = 6069
+name = "NotSupportMint"
+message = "Not support token_2022 mint extension"
+
+[[errors]]
+code = 6070
+name = "UnsupportedMintExtension"
+message = "Unsupported mint extension"
+
+[[errors]]
+code = 6071
+name = "UnsupportNativeMintToken2022"
+message = "Unsupported native mint token2022"
+
+[[errors]]
+code = 6072
+name = "UnmatchTokenMint"
+message = "Unmatch token mint"
+
+[[errors]]
+code = 6073
+name = "UnsupportedTokenMint"
+message = "Unsupported token mint"
+
+[[errors]]
+code = 6074
+name = "InsufficientRemainingAccounts"
+message = "Insufficient remaining accounts"
+
+[[errors]]
+code = 6075
+name = "InvalidRemainingAccountSlice"
+message = "Invalid remaining account slice"
+
+[[errors]]
+code = 6076
+name = "DuplicatedRemainingAccountTypes"
+message = "Duplicated remaining account types"
+
+[[errors]]
+code = 6077
+name = "MissingRemainingAccountForTransferHook"
+message = "Missing remaining account for transfer hook"
+
+[[errors]]
+code = 6078
+name = "NoTransferHookProgram"
+message = "Remaining account was passed for transfer hook but there's no hook program"
+
+[[errors]]
+code = 6079
+name = "ZeroFundedAmount"
+message = "Zero funded amount"
+
+[[errors]]
+code = 6080
+name = "InvalidSide"
+message = "Invalid side"
+
+[[errors]]
+code = 6081
+name = "InvalidResizeLength"
+message = "Invalid resize length"
+
+[[errors]]
+code = 6082
+name = "NotSupportAtTheMoment"
+message = "Not support at the moment"
+
+[[errors]]
+code = 6083
+name = "InvalidRebalanceParameters"
+message = "Invalid rebalance parameters"
+
+[[errors]]
+code = 6084
+name = "InvalidRewardAccounts"
+message = "Invalid reward accounts"
+
+[[errors]]
+code = 6085
+name = "UndeterminedError"
+message = "Undetermined error"
+
+[[errors]]
+code = 6086
+name = "ReallocExceedMaxLengthPerInstruction"
+message = "Realloc exceed max length per instruction"
+
+[[errors]]
+code = 6087
+name = "InvalidBaseFeeMantissa"
+message = "Mantissa cannot more than two significant digits"
+
+[[errors]]
+code = 6088
+name = "InvalidPositionOwner"
+message = "Invalid position owner"
+
+[[errors]]
+code = 6089
+name = "InvalidPoolAddress"
+message = "Invalid pool address"
+
+[[errors]]
+code = 6090
+name = "InvalidTokenBadgeType"
+message = "Invalid token badge type"
+
+[[errors]]
+code = 6091
+name = "InvalidTransferHookAuthority"
+message = "Invalid transfer hook authority"
+
+[[errors]]
+code = 6092
+name = "AmountXIsNegative"
+message = "Amount x is negative"
+
+[[errors]]
+code = 6093
+name = "AmountYIsNegative"
+message = "Amount y is negative"
+
+[[errors]]
+code = 6094
+name = "InvalidPoolCreator"
+message = "Invalid pool creator"
+
+[[errors]]
+code = 6095
+name = "InvalidFunctionType"
+message = "Invalid function type"
+
+[[errors]]
+code = 6096
+name = "InvalidPermission"
+message = "Invalid permission"
+
+[[errors]]
+code = 6097
+name = "IncorrectATA"
+message = "Incorrect ATA"
+
+[[errors]]
+code = 6098
+name = "InvalidWithdrawProtocolFeeZapAccounts"
+message = "Invalid withdraw protocol fee zap accounts"
+
+[[errors]]
+code = 6099
+name = "MintRestrictedFromZap"
+message = "SOL,USDC protocol fee cannot be withdrawn via zap"
+
+[[errors]]
+code = 6100
+name = "CpiDisabled"
+message = "CPI disabled"
+
+[[errors]]
+code = 6101
+name = "MissingZapOutInstruction"
+message = "Missing zap out instruction"
+
+[[errors]]
+code = 6102
+name = "InvalidZapAccounts"
+message = "Invalid zap accounts"
+
+[[errors]]
+code = 6103
+name = "InvalidZapOutParameters"
+message = "Invalid zap out parameters"
+
+[[errors]]
+code = 6104
+name = "InsufficientInAmount"
+message = "Insufficient in amount"
+
+[[errors]]
+code = 6105
+name = "InvalidPlaceLimitOrderParameters"
+message = "Invalid place limit order parameters"
+
+[[errors]]
+code = 6106
+name = "InvalidLimitOrderOwner"
+message = "Invalid limit order owner"
+
+[[errors]]
+code = 6107
+name = "InvalidCancelLimitOrderParameters"
+message = "Invalid cancel limit order parameters"
+
+[[errors]]
+code = 6108
+name = "CannotFindLimitOrderByBinId"
+message = "Cannot find limit order by bin id"
+
+[[errors]]
+code = 6109
+name = "CancelNonEmptyLimitOrder"
+message = "Cannot cancel non-empty limit order"
+
+[[errors]]
+code = 6110
+name = "InvalidCollectFeeMode"
+message = "Invalid collect fee mode"

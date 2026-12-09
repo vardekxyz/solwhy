@@ -1,0 +1,103 @@
+program = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+name = "SPL Token"
+source = "https://github.com/solana-program/token/blob/main/interface/src/error.rs"
+
+[[errors]]
+code = 0
+name = "NotRentExempt"
+message = "Lamport balance below rent-exempt threshold"
+
+[[errors]]
+code = 1
+name = "InsufficientFunds"
+message = "Insufficient funds"
+
+[[errors]]
+code = 2
+name = "InvalidMint"
+message = "Invalid Mint"
+
+[[errors]]
+code = 3
+name = "MintMismatch"
+message = "Account not associated with this Mint"
+
+[[errors]]
+code = 4
+name = "OwnerMismatch"
+message = "Owner does not match"
+
+[[errors]]
+code = 5
+name = "FixedSupply"
+message = "Fixed supply"
+
+[[errors]]
+code = 6
+name = "AlreadyInUse"
+message = "Already in use"
+
+[[errors]]
+code = 7
+name = "InvalidNumberOfProvidedSigners"
+message = "Invalid number of provided signers"
+
+[[errors]]
+code = 8
+name = "InvalidNumberOfRequiredSigners"
+message = "Invalid number of required signers"
+
+[[errors]]
+code = 9
+name = "UninitializedState"
+message = "State is uninitialized"
+
+[[errors]]
+code = 10
+name = "NativeNotSupported"
+message = "Instruction does not support native tokens"
+
+[[errors]]
+code = 11
+name = "NonNativeHasBalance"
+message = "Non-native account can only be closed if its balance is zero"
+
+[[errors]]
+code = 12
+name = "InvalidInstruction"
+message = "Invalid instruction"
+
+[[errors]]
+code = 13
+name = "InvalidState"
+message = "State is invalid for requested operation"
+
+[[errors]]
+code = 14
+name = "Overflow"
+message = "Operation overflowed"
+
+[[errors]]
+code = 15
+name = "AuthorityTypeNotSupported"
+message = "Account does not support specified authority type"
+
+[[errors]]
+code = 16
+name = "MintCannotFreeze"
+message = "This token mint cannot freeze accounts"
+
+[[errors]]
+code = 17
+name = "AccountFrozen"
+message = "Account is frozen"
+
+[[errors]]
+code = 18
+name = "MintDecimalsMismatch"
+message = "The provided decimals value different from the Mint decimals"
+
+[[errors]]
+code = 19
+name = "NonNativeNotSupported"
+message = "Instruction does not support non-native tokens"

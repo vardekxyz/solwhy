@@ -1,0 +1,102 @@
+{
+ "source": "system",
+ "signature": "4XuetRhUaotCxdvVNLZM99bBanQg5D9zsuAqn8FSQ8ptRvY53bSWDKDVyLtre5mfQ4XgPg1w6LHPkjh6ynzZB1MK",
+ "getTransaction": {
+  "blockTime": 1796844433,
+  "meta": {
+   "computeUnitsConsumed": 31,
+   "costUnits": 1858,
+   "err": {
+    "InstructionError": [
+     0,
+     "InvalidAccountData"
+    ]
+   },
+   "fee": 5387,
+   "innerInstructions": [],
+   "loadedAddresses": {
+    "readonly": [],
+    "writable": []
+   },
+   "logMessages": [
+    "Program riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j invoke [1]",
+    "Program riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j consumed 31 of 193 compute units",
+    "Program riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j failed: invalid account data for instruction"
+   ],
+   "postBalances": [
+    24192572675,
+    6551367934,
+    5852160,
+    1,
+    1360441
+   ],
+   "postTokenBalances": [],
+   "preBalances": [
+    24192578062,
+    6551367934,
+    5852160,
+    1,
+    1360441
+   ],
+   "preTokenBalances": [],
+   "rewards": [],
+   "status": {
+    "Err": {
+     "InstructionError": [
+      0,
+      "InvalidAccountData"
+     ]
+    }
+   }
+  },
+  "slot": 479513947,
+  "transaction": {
+   "message": {
+    "accountKeys": [
+     "BP8TxUroBDw97JWmc9bfg9bs8PoE6MA71SSihhBNUJR4",
+     "5VY91ws6B2hMmBFRsXkoAAdsPHBJwRfBht4DXox3xkwn",
+     "BWWcZrmV5djdZXJQNB7bcpDxeQcJTAASvFqDbAiswatp",
+     "11111111111111111111111111111111",
+     "riptK81hDxhe5pW5jSzSM9iRA8azgEgLJ4dXkPtBS7j"
+    ],
+    "header": {
+     "numReadonlySignedAccounts": 0,
+     "numReadonlyUnsignedAccounts": 2,
+     "numRequiredSignatures": 1
+    },
+    "instructions": [
+     {
+      "accounts": [
+       2,
+       0
+      ],
+      "data": "322cWWUBDYp1F96xqAzPLxoDFYEUZx6sWcjx2TgrEzgfnaf6piTTrLksGv8PhVyWQAJ9KE166JKtkjG2n14BaJJaoh9VpWg5nHmXjESGpfnJTNW1Xmzciari9dsB8cpHgSSYoFVn31yiEVCGF9EJ4CGZQqKyQrDBLigqpL2ka8aY2o2eYWsTeC4WB4WtN7AY5ay9WUxDxGWYYDmLaWTiyEWucGYNY5goS3wBWA7dhxy4mrz7Jo6YtFA7Bj11yLPcRGCMpthUfKrQpaGQriAFPoScSjChsiSD29gCYsMmUoCuGEjLy2AdyYAQSJi1uqf5FPe3W4LBzdryUMRxrb3FST1ndvTX1r6mje2qXCuBDsRF8jX29apXMw7SNMfSYa2rHSiMFgx2s9dWH2r7GDf5Nne3y58bYnpMRYcfqWvf5AH4Cyp7vW9wnD9FXAscnkwRCPxEsZMEigvi18PwXkFc98mq9iYY37gB6ZszmuY3i6fCA7tA7JJw5NFnrGLpCeq8r4KJf8JSDaXV4sVn19ebDb69Gry74onBbQXXA4XANF9X5eCCgDnhz2cYZz3sdBh3Hh2sFgyaymH8QdedysgyLUnKKkWg67mhiscBQDHmjACzkDkusiGwQjbm3Lm7UM4DkxRjHuQtfTcMUUjokxrZLe62fBELDqtFyoSDgvwiqWCEnTaozTUiD7sQKrfTSFZRFRP6xseB6gVMzr8srP",
+      "programIdIndex": 4,
+      "stackHeight": 1
+     },
+     {
+      "accounts": [
+       0,
+       1
+      ],
+      "data": "3Bxs4PckVVt51W8w",
+      "programIdIndex": 3,
+      "stackHeight": 1
+     }
+    ],
+    "recentBlockhash": "2wzweosXs6WSzVPv5oigbDnthGpnmrx48tcZDBSbhhVb",
+    "transactionConfig": {
+     "computeUnitLimit": 193,
+     "heapSize": null,
+     "loadedAccountsDataSizeLimit": 300000,
+     "priorityFee": 387
+    }
+   },
+   "signatures": [
+    "4XuetRhUaotCxdvVNLZM99bBanQg5D9zsuAqn8FSQ8ptRvY53bSWDKDVyLtre5mfQ4XgPg1w6LHPkjh6ynzZB1MK"
+   ]
+  },
+  "transactionIndex": 259,
+  "version": 1
+ }
+}
