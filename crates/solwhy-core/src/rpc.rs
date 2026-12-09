@@ -125,6 +125,29 @@ impl Rpc {
         }
     }
 
+    /// `getSignatureStatuses` with history search: the confirmation status the
+    /// node knows for a signature (`processed`, `confirmed`, `finalized`), or
+    /// `None` when the node has never seen it.
+    pub fn signature_status(&self, signature: &str) -> Result<Option<String>, RpcError> {
+        let v = self.call(
+            "getSignatureStatuses",
+            json!([[signature], {"searchTransactionHistory": true}]),
+        )?;
+        let st = v
+            .get("value")
+            .and_then(|a| a.get(0))
+            .ok_or_else(|| RpcError::Shape("getSignatureStatuses without value[0]".into()))?;
+        if st.is_null() {
+            return Ok(None);
+        }
+        Ok(Some(
+            st.get("confirmationStatus")
+                .and_then(Value::as_str)
+                .unwrap_or("processed")
+                .to_string(),
+        ))
+    }
+
     /// Raw wire bytes of a landed transaction (for re-simulation).
     pub fn get_transaction_bytes(&self, signature: &str) -> Result<Vec<u8>, RpcError> {
         let cfg = json!({"encoding": "base64", "maxSupportedTransactionVersion": 1, "commitment": "confirmed"});

@@ -81,7 +81,7 @@ Flags can go before or after the subcommand. Output flags: `--json` (schema `sol
 
 RPC: `--rpc <url|mainnet|devnet|localhost>`, else `$SOLANA_RPC_URL`, else the Solana CLI config, else public mainnet-beta. Only the scheme and host of the URL are ever printed, so API keys in the URL stay out of output.
 
-Exit codes: `0` the transaction succeeded, `10` it failed and was explained, `11` it failed and the cause is unknown, `2` usage or RPC error. A bot can branch on these without parsing output. `solwhy err` exits `11` when the code is not found, and `solwhy catalog lint` exits `1` when a catalog is invalid.
+Exit codes: `0` the transaction succeeded, `10` it failed and was explained, `11` it failed and the cause is unknown, `12` the signature is not on chain at that RPC (it never landed, or has not yet), `2` usage or RPC error. With `--json`, errors print a `solwhy.error.v1` object on stdout instead of a report. A bot can branch on these without parsing output. `solwhy err` exits `11` when the code is not found, and `solwhy catalog lint` exits `1` when a catalog is invalid.
 
 ## How decoding works
 
@@ -123,7 +123,7 @@ Other MCP clients take the same command (`solwhy mcp`, plus any flags). The RPC 
 
 ## Accuracy
 
-`tests/fixtures/cases/` holds 114 real failed mainnet transactions, one per distinct failure pattern, recorded from the RPC. They were labeled by hand without looking at the classifier (`tests/fixtures/labels.toml`). CI explains all of them offline and fails if accuracy drops below 90%, or if any labeled-known failure comes back `unknown`.
+`tests/fixtures/cases/` holds 114 real failed mainnet transactions, one per distinct failure pattern, recorded from the RPC. They were labeled in a separate pass that never saw the classifier code (`tests/fixtures/labels.toml`). CI explains all of them offline and fails if accuracy drops below 90%, or if any labeled-known failure comes back `unknown`.
 
 Current result: **114/114**. The classifier was tuned while looking at these cases, so treat this as a regression test, not a held-out accuracy score. Expect fresh failures to score lower.
 
@@ -131,6 +131,8 @@ A caveat on what that number means:
 - Of all 331 failed transactions collected while building the corpus, 41% decode offline.
 - Almost all the rest come from private MEV and arbitrage bot programs. These have custom error codes, no IDL, and logs that are hex dumps, so no tool can decode them. solwhy reports them as `unknown`.
 - For failures in public programs (DEXs, aggregators, lending, token programs), decoding is close to complete.
+
+A held-out check, run on 2026-12-10 against 80 fresh failures that were not in the corpus: the latest failed transactions touching Jupiter, Pump.fun, PumpSwap, Raydium, Meteora, Orca and the Token program. solwhy explained 39 of them, and all 39 failed inside a public program: slippage on Jupiter, Pump.fun, PumpSwap and Meteora, plus two Pump.fun overflows. The other 41 failed inside 14 private programs with no IDL, catalog entry or decodable log, and solwhy reported every one as `unknown` rather than guessing. To rerun it: `python3 scripts/fresh-sample.py target/release/solwhy` (public RPC, takes a few minutes, results vary with what is failing on chain at the time).
 
 ## Limits
 

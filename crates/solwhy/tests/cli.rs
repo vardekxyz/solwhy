@@ -3,7 +3,8 @@
 //! Each test runs the real binary. Nothing here needs the network: commands that
 //! could fetch an IDL get `--no-idl`, and the input-validation cases fail before
 //! any RPC call. Exit codes: 0 succeeded, 10 failed and explained, 11 failed with
-//! an unknown cause (or lookup not found), 2 usage, input or RPC error.
+//! an unknown cause (or lookup not found), 12 not on chain, 2 usage, input or
+//! RPC error.
 
 use std::fs;
 use std::io::Write;
@@ -336,10 +337,15 @@ fn json_and_md_together_are_a_usage_error() {
     let fx = slippage_fixture();
     let o = solwhy(&["file", fx.to_str().unwrap(), "--json", "--md", "--no-idl"]);
     assert_eq!(code(&o), 2);
+    // --json is on the command line, so the usage error comes back as JSON.
+    let v = json_out(&o);
+    assert_eq!(v["error"]["kind"], "usage");
     assert!(
-        text(&o.stderr).contains("cannot be used with"),
-        "stderr: {}",
-        text(&o.stderr)
+        v["error"]["message"]
+            .as_str()
+            .unwrap()
+            .contains("cannot be used with"),
+        "{v}"
     );
 }
 
@@ -846,4 +852,82 @@ fn replay_sequence_log_is_classified_already_processed() {
     let o = solwhy(&["file", fx.to_str().unwrap(), "--json", "--no-idl"]);
     assert_eq!(code(&o), 10);
     assert_eq!(json_out(&o)["failure"]["class"], "already_processed");
+}
+
+#[test]
+fn unknown_failure_without_logs_says_so() {
+    let path = format!(
+        "{CASES}/21UHAA9nSHDFwPHnLrzToRMJ4zZFgSzhghofaXCTfqnbBHhDmMMPPg7Vtwr9m2yz5PPSgKqmio8YPHzqqwSutxNu.json"
+    );
+    let o = solwhy(&["file", &path, "--json", "--no-idl"]);
+    assert_eq!(code(&o), 11);
+    let v = json_out(&o);
+    assert_eq!(v["failure"]["class"], "unknown");
+    let fix = v["failure"]["fix"].as_str().unwrap();
+    assert!(fix.contains("no program logs were recorded"), "{fix}");
+    assert!(!fix.contains("logs are the best clue"), "{fix}");
+}
+
+fn catalog_dir(files: &[(&str, &str, &str)]) -> PathBuf {
+    let dir = std::env::temp_dir().join(format!(
+        "solwhy-alias-{}-{}",
+        std::process::id(),
+        files.iter().map(|f| f.0).collect::<Vec<_>>().join("_")
+    ));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+    for (stem, program, name) in files {
+        fs::write(
+            dir.join(format!("{stem}.toml")),
+            format!(
+                "program = \"{program}\"\nname = \"{name}\"\nsource = \"test\"\n\n[[errors]]\ncode = 1\nname = \"Custom{stem}\"\nmessage = \"test\"\n"
+            ),
+        )
+        .unwrap();
+    }
+    dir
+}
+
+#[test]
+fn err_alias_prefers_an_exact_user_catalog_match() {
+    let pid = "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS";
+    let dir = catalog_dir(&[("token", pid, "My Token")]);
+    for _ in 0..5 {
+        let v = json_out(&solwhy(&[
+            "err",
+            "token",
+            "1",
+            "--json",
+            "--no-idl",
+            "--catalog",
+            dir.to_str().unwrap(),
+        ]));
+        assert_eq!(v["program"], pid, "{v}");
+    }
+}
+
+#[test]
+fn err_alias_refuses_to_guess_between_two_programs() {
+    let dir = catalog_dir(&[
+        (
+            "dupe-a",
+            "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+            "Same Name",
+        ),
+        (
+            "dupe-b",
+            "BPFLoaderUpgradeab1e11111111111111111111111",
+            "Same Name",
+        ),
+    ]);
+    let v = json_out(&solwhy(&[
+        "err",
+        "same name",
+        "1",
+        "--json",
+        "--no-idl",
+        "--catalog",
+        dir.to_str().unwrap(),
+    ]));
+    assert_eq!(v["found"], false, "{v}");
 }

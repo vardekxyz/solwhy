@@ -11,7 +11,7 @@ use solwhy_core::catalog::{self, Catalogs};
 use solwhy_core::classify::{Class, class_from_text};
 use solwhy_core::report::{Explainer, Report, Status};
 use solwhy_core::resim::{self, Resim};
-use solwhy_core::rpc::Rpc;
+use solwhy_core::rpc::{Rpc, RpcError};
 use solwhy_core::{TxInput, idl, wire};
 
 pub const DEFAULT_RPC: &str = "https://api.mainnet-beta.solana.com";
@@ -110,6 +110,84 @@ pub fn is_signature(s: &str) -> bool {
     bs58::decode(s).into_vec().map(|b| b.len()).unwrap_or(0) == 64
 }
 
+/// What `getSignatureStatuses` said about a signature `getTransaction` did not return.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Probe {
+    /// The node has never seen the signature.
+    Unseen,
+    /// The node knows it at this confirmation level.
+    Seen(String),
+    /// The status call itself failed.
+    Failed,
+}
+
+/// A signature the RPC node has no transaction for. Exit code 12.
+#[derive(Debug)]
+pub struct NotOnChain {
+    pub signature: String,
+    pub host: String,
+    pub probe: Probe,
+}
+
+impl NotOnChain {
+    pub fn kind(&self) -> &'static str {
+        match &self.probe {
+            Probe::Unseen => "not_on_chain",
+            Probe::Seen(s) if s == "processed" => "not_yet_available",
+            Probe::Seen(_) => "not_served",
+            Probe::Failed => "not_found",
+        }
+    }
+
+    /// The confirmation status, when the node reported one.
+    pub fn status(&self) -> Option<&str> {
+        match &self.probe {
+            Probe::Seen(s) => Some(s),
+            _ => None,
+        }
+    }
+
+    pub fn fix(&self) -> &'static str {
+        const NEVER_LANDED: &str = "If you sent it in the last minute or two, wait and retry. \
+             Otherwise it never landed: it was dropped before a leader included it, or its \
+             blockhash expired (about 150 blocks, a minute or two). Rebuild it with a fresh \
+             blockhash and resend, ideally with a priority fee. Also check that this RPC is on \
+             the cluster you sent it to.";
+        match self.kind() {
+            "not_yet_available" => {
+                "The node has seen it at `processed` but cannot return the transaction yet. Retry in a few seconds."
+            }
+            "not_served" => {
+                "It landed, but this RPC does not serve the transaction, usually because the node \
+                 keeps no history that far back. Retry against an RPC with full transaction history."
+            }
+            "not_found" => {
+                "The follow-up status check failed too, so solwhy cannot tell whether it landed. \
+                 Retry, or use another RPC. If it really is missing: it may never have landed \
+                 (dropped, or its blockhash expired). Rebuild with a fresh blockhash and resend."
+            }
+            _ => NEVER_LANDED,
+        }
+    }
+}
+
+impl std::fmt::Display for NotOnChain {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let (sig, host) = (&self.signature, &self.host);
+        match &self.probe {
+            Probe::Unseen => write!(f, "{sig} is not on chain at {host}")?,
+            Probe::Seen(st) => write!(
+                f,
+                "{sig} is {st} at {host}, but the node returns no transaction for it"
+            )?,
+            Probe::Failed => write!(f, "{sig} was not found at {host}")?,
+        }
+        write!(f, "\n{}", self.fix())
+    }
+}
+
+impl std::error::Error for NotOnChain {}
+
 /// Explain a landed transaction by signature.
 pub fn explain_signature(sig: &str, do_resim: bool, o: &Opts) -> Result<(Report, Option<Resim>)> {
     if !is_signature(sig) {
@@ -122,9 +200,25 @@ pub fn explain_signature(sig: &str, do_resim: bool, o: &Opts) -> Result<(Report,
     if !o.no_idl {
         ex = ex.with_idl(&lookup);
     }
-    let v = rpc
-        .get_transaction(sig)
-        .with_context(|| format!("fetching {sig} from {}", rpc.host()))?;
+    let v = match rpc.get_transaction(sig) {
+        Ok(v) => v,
+        Err(RpcError::NotFound(_)) => {
+            // getTransaction says nothing; ask whether the node has seen the
+            // signature at all, which separates "never landed" from "not yet".
+            let probe = match rpc.signature_status(sig) {
+                Ok(None) => Probe::Unseen,
+                Ok(Some(st)) => Probe::Seen(st),
+                Err(_) => Probe::Failed,
+            };
+            return Err(NotOnChain {
+                signature: sig.to_string(),
+                host: rpc.host(),
+                probe,
+            }
+            .into());
+        }
+        Err(e) => return Err(e).with_context(|| format!("fetching {sig} from {}", rpc.host())),
+    };
     let tx = TxInput::from_get_transaction(sig, &v)?;
     let report = ex.explain(&tx);
     let rs = if do_resim {
@@ -224,8 +318,9 @@ pub fn resolve_program_alias(c: &Catalogs, s: &str) -> String {
     if want.is_empty() {
         return s.to_string();
     }
-    c.iter()
-        .find(|e| {
+    let mut hits: Vec<(bool, String)> = c
+        .iter()
+        .filter_map(|e| {
             let stem = e
                 .origin
                 .rsplit('/')
@@ -234,12 +329,25 @@ pub fn resolve_program_alias(c: &Catalogs, s: &str) -> String {
                 .map(norm)
                 .unwrap_or_default();
             let name = norm(&e.file.name);
-            [&stem, &name]
+            let exact = stem == want || name == want;
+            let loose = [&stem, &name]
                 .iter()
-                .any(|k| **k == want || k.strip_prefix("spl") == Some(want.as_str()))
+                .any(|k| k.strip_prefix("spl") == Some(want.as_str()));
+            (exact || loose).then(|| (exact, e.file.program.clone()))
         })
-        .map(|e| e.file.program.clone())
-        .unwrap_or_else(|| s.to_string())
+        .collect();
+    // Prefer exact matches; among the rest, resolve only when every hit names
+    // the same program, so a user catalog can never make the answer depend on
+    // HashMap order.
+    if hits.iter().any(|(exact, _)| *exact) {
+        hits.retain(|(exact, _)| *exact);
+    }
+    hits.sort();
+    hits.dedup_by(|a, b| a.1 == b.1);
+    match hits.as_slice() {
+        [(_, program)] => program.clone(),
+        _ => s.to_string(),
+    }
 }
 
 /// Look up a program's error code: catalogs, then on-chain IDL, then Anchor framework codes.

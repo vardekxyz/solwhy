@@ -688,6 +688,8 @@ fn specific_fix(class: Class, tx: &TxInput, trace: &Trace, origin_logs: &[String
             ),
             None => base.to_string(),
         },
+        // Without logs the base advice ("the logs are the best clue") points at nothing.
+        Class::Unknown if origin_logs.is_empty() => "No catalog, IDL, or log line decodes this error, and no program logs were recorded for the failing instruction. Programs with no published IDL, often private trading bots, fail like this. If it is your program, look the code up in its source; if it is a public program, add its errors to a catalog (see CONTRIBUTING.md).".to_string(),
         _ => base.to_string(),
     }
 }

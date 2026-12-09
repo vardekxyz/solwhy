@@ -19,7 +19,7 @@ use solwhy_core::rpc::Rpc;
 
 use ops::{exit_code, load_catalogs, rpc_url};
 
-/// Exit codes: 0 succeeded, 10 failed and explained, 11 failed with an unknown cause, 2 usage/RPC error.
+/// Exit codes: 0 succeeded, 10 failed and explained, 11 failed with an unknown cause, 12 not on chain, 2 usage/RPC error.
 #[derive(Parser)]
 #[command(name = "solwhy", version, about = "Why did my Solana transaction fail?", long_about = None)]
 #[command(arg_required_else_help = true, subcommand_precedence_over_arg = true)]
@@ -99,12 +99,48 @@ enum CatalogCmd {
 }
 
 fn main() -> ExitCode {
-    let cli = Cli::parse();
+    let cli = match Cli::try_parse() {
+        Ok(c) => c,
+        Err(e) => {
+            use clap::error::ErrorKind::{DisplayHelp, DisplayVersion};
+            // Keep --help and --version (and plain-text usage errors) as clap
+            // prints them; with --json, usage errors become a JSON object too.
+            let json = std::env::args_os().any(|a| a == "--json");
+            if !json || matches!(e.kind(), DisplayHelp | DisplayVersion) {
+                e.exit();
+            }
+            let msg = e.render().to_string();
+            println!(
+                "{}",
+                serde_json::json!({"schema": "solwhy.error.v1", "error": {"kind": "usage", "message": msg.trim()}})
+            );
+            return ExitCode::from(2);
+        }
+    };
+    let json = cli.out.json;
     match run(cli) {
         Ok(code) => ExitCode::from(code),
         Err(e) => {
-            eprintln!("solwhy: {e:#}");
-            ExitCode::from(2)
+            let missing = e.downcast_ref::<ops::NotOnChain>();
+            if json {
+                let err = match missing {
+                    Some(m) => serde_json::json!({
+                        "kind": m.kind(),
+                        "signature": m.signature,
+                        "status": m.status(),
+                        "message": m.to_string().lines().next().unwrap_or_default(),
+                        "fix": m.fix(),
+                    }),
+                    None => serde_json::json!({"kind": "error", "message": format!("{e:#}")}),
+                };
+                println!(
+                    "{}",
+                    serde_json::json!({"schema": "solwhy.error.v1", "error": err})
+                );
+            } else {
+                eprintln!("solwhy: {e:#}");
+            }
+            ExitCode::from(if missing.is_some() { 12 } else { 2 })
         }
     }
 }

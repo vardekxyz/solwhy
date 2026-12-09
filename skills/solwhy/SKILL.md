@@ -47,7 +47,16 @@ Exit code first:
 | 0 | The transaction succeeded (or `err` found the code). |
 | 10 | It failed and solwhy explained it. |
 | 11 | It failed and the cause is unknown (or `err` found nothing). |
-| 2 | Bad input or RPC error; read stderr. |
+| 12 | The signature is not on chain at this RPC: it never landed, or not yet. Don't parse a report; follow the fix. |
+| 2 | Bad input or RPC error. |
+
+With `--json`, codes 12 and 2 print `{"schema": "solwhy.error.v1", "error": {"kind", "message", ...}}` on stdout. `kind` is one of:
+
+- `not_on_chain`: the node never saw it. It was dropped or its blockhash expired; rebuild with a fresh blockhash and resend.
+- `not_yet_available`: seen at `processed` only. Retry in a few seconds.
+- `not_served`: it landed, but this RPC keeps no history that far back. Use an RPC with full history.
+- `not_found`: the status check failed too, so solwhy can't tell. Retry or switch RPC.
+- `usage` or `error`: bad arguments or input, or an RPC failure.
 
 `--json` (schema `solwhy.report.v1`), the fields that matter:
 
