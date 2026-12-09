@@ -6,14 +6,18 @@ edition.workspace = true
 license.workspace = true
 repository.workspace = true
 rust-version.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+exclude = ["tests/"]
 
 [dependencies]
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true
 toml = "1"
-bs58 = "0.5"
 base64 = "0.23"
+bs58 = "0.5"
 sha2 = "0.11"
 flate2 = "1"
 curve25519-dalek = "5"
@@ -21,4 +25,6 @@ ureq = { version = "3", features = ["json"] }
 
 [dev-dependencies]
 toml = "1"
+base64 = "0.23"
+bs58 = "0.5"
 insta = { version = "1", features = ["json"] }

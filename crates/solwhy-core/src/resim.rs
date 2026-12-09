@@ -80,13 +80,13 @@ pub fn resimulate(rpc: &Rpc, explainer: &Explainer, bytes: &[u8]) -> Result<Resi
     let (first, _) = simulate_and_explain(rpc, explainer, bytes, parsed.as_ref(), &lookups)?;
     let as_is = run(
         &first,
-        parsed.as_ref().and_then(|p| p.cu_limit.map(|c| c.1)),
+        parsed.as_ref().and_then(|p| p.cu_limit.map(|c| c.0)),
     );
 
     let mut raised_cu = None;
     let mut suggested = None;
     if as_is.class == Some(Class::ComputeExhausted) {
-        match parsed.as_ref().and_then(|p| wire::with_cu_limit(bytes, p, MAX_CU as u32)) {
+        match parsed.as_ref().and_then(|p| p.with_cu_limit(MAX_CU as u32)) {
             Some(patched) => {
                 let (second, _) = simulate_and_explain(rpc, explainer, &patched, parsed.as_ref(), &lookups)?;
                 let r = run(&second, Some(MAX_CU));
@@ -96,7 +96,7 @@ pub fn resimulate(rpc: &Rpc, explainer: &Explainer, bytes: &[u8]) -> Result<Resi
                 raised_cu = Some(r);
             }
             None => notes.push(
-                "Could not raise the limit for re-simulation: the transaction has no SetComputeUnitLimit instruction to rewrite (or its version is not decoded). Add one and simulate again.".into(),
+                "Could not raise the limit for re-simulation: the transaction could not be decoded or re-encoded.".into(),
             ),
         }
     }

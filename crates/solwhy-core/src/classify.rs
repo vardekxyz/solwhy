@@ -161,6 +161,12 @@ pub fn class_from_text(name: &str, message: &str) -> Option<Class> {
             Class::ConstraintMismatch
         });
     }
+    // Replay / sequence guards ("seq 371230 <= stored 371231"): the same work already ran.
+    if has(&["alreadyprocessed", "already processed", "replay"])
+        || (m.contains("seq") && m.contains("stored") && m.contains('<'))
+    {
+        return Some(Class::AlreadyProcessed);
+    }
     if has(&[
         "notenoughaccount",
         "not enough account",
@@ -283,6 +289,22 @@ fn normalize(name: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn replay_guards_are_already_processed() {
+        assert_eq!(
+            class_from_text("", "seq 371230 <= stored 371231"),
+            Some(Class::AlreadyProcessed)
+        );
+        assert_eq!(
+            class_from_text("ReplayDetected", ""),
+            Some(Class::AlreadyProcessed)
+        );
+        assert_ne!(
+            class_from_text("", "sequence stored ok"),
+            Some(Class::AlreadyProcessed)
+        );
+    }
 
     #[test]
     fn names_map_to_classes() {

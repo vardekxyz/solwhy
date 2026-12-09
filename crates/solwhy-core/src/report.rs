@@ -656,15 +656,23 @@ fn specific_fix(class: Class, tx: &TxInput, trace: &Trace, origin_logs: &[String
             match (used, tx.cu_limit) {
                 (Some(u), Some((l, src))) => {
                     let src = match src {
+                        LimitSource::TransactionConfig if l == 0 => {
+                            "the v1 transaction config sets no limit, which means 0"
+                        }
                         LimitSource::TransactionConfig => "set in the transaction config",
                         LimitSource::Instruction => "set by SetComputeUnitLimit",
                         LimitSource::Default => "the runtime default; no limit was set",
                         LimitSource::Logs => "read from logs",
                     };
+                    let knob = if tx.version.as_deref() == Some("1") {
+                        "the compute-unit limit in the v1 transaction config (v1 ignores SetComputeUnitLimit)"
+                    } else {
+                        "SetComputeUnitLimit"
+                    };
                     // When the limit was tiny, a 1.5x bump is useless; probe at least 200k.
                     let next = (((l as f64 * 1.5) as u64).max(200_000)).div_ceil(10_000) * 10_000;
                     format!(
-                        "Used {u} CU against a limit of {l} ({src}), so the real need is above {l}. Re-simulate with a higher limit (try {}) to measure it, then set SetComputeUnitLimit ~15% above the measured value (max 1,400,000). `solwhy <sig> --resim` or `solwhy sim <tx> --resim` does this for you.",
+                        "Used {u} CU against a limit of {l} ({src}), so the real need is above {l}. Re-simulate with a higher limit (try {}) to measure it, then set {knob} ~15% above the measured value (max 1,400,000). `solwhy <sig> --resim` or `solwhy sim <tx> --resim` does this for you.",
                         next.min(MAX_CU)
                     )
                 }

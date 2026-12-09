@@ -45,30 +45,33 @@ $ solwhy sim tx.b64 --resim
   Re-simulation (current state, fresh blockhash)
   as-is: fails: Instruction #1 (Memo) failed: ...
   with 1,400,000 CU: succeeds, used 37,055 CU
-  set SetComputeUnitLimit to 43,000
+  set the compute-unit limit to 43,000 (SetComputeUnitLimit)
 ```
 
 ## Install
 
 ```
-cargo install --git https://github.com/0xNyk/solwhy solwhy
+cargo install solwhy
 ```
+
+Or download a prebuilt binary for macOS, Linux or Windows from [Releases](https://github.com/0xNyk/solwhy/releases). Each one comes with a SHA-256 checksum and a GitHub build-provenance attestation (`gh attestation verify <file> --repo 0xNyk/solwhy`).
 
 ## Usage
 
 ```
 solwhy <signature>                 explain a landed transaction
 solwhy <signature> --resim         ...and re-simulate it against current state
-solwhy sim <tx|file|->             simulate a base64/base58 transaction and explain the result
+solwhy sim <tx|file|->             simulate a legacy, v0 or v1 transaction (base64/base58) and explain it
 solwhy sim <tx> --resim            ...and measure the compute it really needs
 solwhy file <getTransaction.json>  explain a saved RPC response, offline
+solwhy mcp                         run as an MCP server for coding agents
 solwhy err <program> <code>        look up an error code (decimal or 0x hex)
 solwhy catalog gen <program>       build a catalog from a program's on-chain IDL
 solwhy catalog lint [dir]          validate catalog files
 solwhy catalog list                list programs with built-in catalogs
 ```
 
-Output flags: `--json` (schema `solwhy.report.v1`), `--md` (for pasting into issues), `--full-trace`, `--no-color`.
+Flags can go before or after the subcommand. Output flags: `--json` (schema `solwhy.report.v1`), `--md` (for pasting into issues), `--full-trace`, `--no-color`.
 
 RPC: `--rpc <url|mainnet|devnet|localhost>`, else `$SOLANA_RPC_URL`, else the Solana CLI config, else public mainnet-beta. Only the scheme and host of the URL are ever printed, so API keys in the URL stay out of output.
 
@@ -99,11 +102,23 @@ Built-in catalogs:
 - Kamino Lend
 - marginfi v2
 
+## Use it from an agent
+
+`solwhy mcp` runs a [Model Context Protocol](https://modelcontextprotocol.io) server on stdio with three read-only tools: `explain_transaction`, `simulate_transaction` and `lookup_error`. To add it to Claude Code:
+
+```
+claude mcp add solwhy -- solwhy mcp --rpc mainnet
+```
+
+Other MCP clients take the same command (`solwhy mcp`, plus any flags). The RPC endpoint is fixed when the server starts, so a tool call can't redirect it.
+
+[`skills/solwhy/SKILL.md`](skills/solwhy/SKILL.md) is an agent skill that tells a coding agent when to call solwhy and what to do with each failure class. Copy or link the folder into your agent's skills directory.
+
 ## Accuracy
 
 `tests/fixtures/cases/` holds 114 real failed mainnet transactions, one per distinct failure pattern, recorded from the RPC. They were labeled by hand without looking at the classifier (`tests/fixtures/labels.toml`). CI explains all of them offline and fails if accuracy drops below 90%, or if any labeled-known failure comes back `unknown`.
 
-Current result: **113/114 (99.1%)**.
+Current result: **114/114**. The classifier was tuned while looking at these cases, so treat this as a regression test, not a held-out accuracy score. Expect fresh failures to score lower.
 
 A caveat on what that number means:
 - Of all 331 failed transactions collected while building the corpus, 41% decode offline.
@@ -112,8 +127,7 @@ A caveat on what that number means:
 
 ## Limits
 
-- **Version 1 transactions:** `solwhy sim` and `--resim` run them, but the wire format isn't decoded yet. Analysis then comes from logs only, and the CU limit can't be rewritten for re-simulation. Landed v1 transactions are fully supported, because the RPC decodes them.
-- **Raising the CU limit for re-simulation:** needs an existing `SetComputeUnitLimit` instruction to rewrite.
+- **Re-simulation runs against current state.** If balances, pools or oracles changed since the transaction landed, the re-run can fail or succeed for a different reason than the original. solwhy reports both runs so you can see the difference.
 - **Truncated logs:** when the node truncates logs, decoding falls back to the error code alone.
 - **Programs whose IDL changed after an upgrade:** older transactions are decoded against the current IDL.
 

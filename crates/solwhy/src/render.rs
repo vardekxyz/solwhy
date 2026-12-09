@@ -271,18 +271,30 @@ pub fn human(r: &Report, resim: Option<&Resim>, color: bool, full: bool) -> Stri
         if let Some(r2) = &rs.raised_cu {
             let _ = writeln!(
                 s,
-                "  with 1,400,000 CU: {}{}",
+                "  with 1,400,000 CU: {}{}{}",
                 st(&r2.status),
                 r2.consumed
                     .map(|c| format!(", used {} CU", group(c)))
-                    .unwrap_or_default()
+                    .unwrap_or_default(),
+                match (&r2.status, &r2.summary) {
+                    (Status::Failed, Some(x)) => format!(" (then: {x})"),
+                    _ => String::new(),
+                }
             );
         }
         if let Some(l) = rs.suggested_cu_limit {
             let _ = writeln!(
                 s,
                 "  {}",
-                p.green(&format!("set SetComputeUnitLimit to {}", group(l)))
+                p.green(&format!(
+                    "set the compute-unit limit to {}{}",
+                    group(l),
+                    if r.version.as_deref() == Some("1") {
+                        " (v1 transaction config)"
+                    } else {
+                        " (SetComputeUnitLimit)"
+                    }
+                ))
             );
         }
         for n in &rs.notes {
@@ -334,6 +346,16 @@ pub fn markdown(r: &Report, resim: Option<&Resim>) -> String {
     }
     if let Some(rs) = resim {
         let _ = writeln!(s, "- re-simulation as-is: {:?}", rs.as_is.status);
+        if let Some(r2) = &rs.raised_cu {
+            let _ = writeln!(
+                s,
+                "- with 1,400,000 CU: {:?}{}",
+                r2.status,
+                r2.consumed
+                    .map(|c| format!(", used {} CU", group(c)))
+                    .unwrap_or_default()
+            );
+        }
         if let Some(l) = rs.suggested_cu_limit {
             let _ = writeln!(s, "- suggested compute-unit limit: {}", group(l));
         }

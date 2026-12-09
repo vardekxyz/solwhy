@@ -1,6 +1,5 @@
 ---
 source: crates/solwhy-core/tests/corpus.rs
-assertion_line: 92
 expression: summary
 ---
 21UHAA9n | unknown                  | -              | -
@@ -101,7 +100,7 @@ expression: summary
 4z48nTL4 | unknown                  | -              | -
 4zevcKQe | slippage                 | anchor-log     | MinReturnNotReached
 55Fow658 | rent_exemption           | runtime        | InsufficientFundsForRent
-5BmhxdBh | program_error            | program-log    | -
+5BmhxdBh | already_processed        | program-log    | -
 5DCJvXiG | slippage                 | anchor-log     | TooMuchInputPaid
 5Dat8G4J | constraint_mismatch      | anchor-log     | InvalidFirstTickArrayAccount
 5K5uCnjX | program_error            | program-log    | -

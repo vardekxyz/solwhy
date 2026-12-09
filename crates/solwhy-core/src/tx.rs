@@ -187,9 +187,14 @@ impl TxInput {
             instructions.push(TopIx { program, accounts });
         }
 
-        let cu_limit = msg
-            .pointer("/transactionConfig/computeUnitLimit")
-            .and_then(Value::as_u64)
+        // v1 carries a transaction config; per SIMD-0385 an unset limit there means 0.
+        let v1_config = msg.get("transactionConfig").filter(|c| c.is_object());
+        let cu_limit = v1_config
+            .map(|c| {
+                c.get("computeUnitLimit")
+                    .and_then(Value::as_u64)
+                    .unwrap_or(0)
+            })
             .map(|l| (l, LimitSource::TransactionConfig))
             .or(cu_from_ix.map(|l| (l, LimitSource::Instruction)))
             .or_else(|| {
@@ -249,7 +254,17 @@ impl TxInput {
             })
             .unwrap_or_default();
         let cu_limit = parsed
-            .and_then(|p| p.cu_limit.map(|(_, l)| (l, LimitSource::Instruction)))
+            .and_then(|p| {
+                p.cu_limit.map(|(l, src)| {
+                    (
+                        l,
+                        match src {
+                            crate::wire::CuLimitSource::Instruction => LimitSource::Instruction,
+                            crate::wire::CuLimitSource::Config => LimitSource::TransactionConfig,
+                        },
+                    )
+                })
+            })
             .or_else(|| {
                 parsed.map(|_| {
                     (
