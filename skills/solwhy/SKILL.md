@@ -10,7 +10,7 @@ description: >-
   sending a transaction you built, or to name a program error code. Read-only:
   it never signs or sends.
 metadata:
-  version: "0.1.2"
+  version: "0.2.0"
 ---
 
 # solwhy
@@ -33,6 +33,15 @@ Check: `solwhy --version`.
 | Simulation said "out of compute units" | `solwhy sim <tx> --resim --json` |
 | You only have a program id and an error code (e.g. `0x1771`) | `solwhy err <program-id-or-name> <code> --json` |
 | You have a saved `getTransaction` JSON response | `solwhy file <path> --json` |
+
+For a list of signatures, run `solwhy batch signatures.txt --summary`. For a
+list of saved getTransaction JSON paths, add `--files`. Results are JSON Lines
+on stdout and summary counts go to stderr. Batch exits 2 on input or transaction
+fetch errors and continues processing subsequent entries.
+
+For a private IDL, run `solwhy catalog gen --idl program.json --output catalog/program.toml`
+with an existing output directory. Add `--program <id>` when the address is absent.
+Use `solwhy catalog lint catalog` to validate it and `--catalog catalog` when decoding.
 
 Flags work anywhere on the line. `--rpc <url|mainnet|devnet|localhost>` picks the
 cluster (default: `$SOLANA_RPC_URL`, then the Solana CLI config, then mainnet).

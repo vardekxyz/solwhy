@@ -57,7 +57,7 @@ cargo install solwhy
 Needs Rust 1.85 or newer. Prebuilt binaries for macOS, Linux and Windows are also on [Releases](https://github.com/0xNyk/solwhy/releases). Each comes with a SHA-256 checksum and a GitHub build-provenance attestation:
 
 ```
-gh attestation verify solwhy-v0.1.2-<target>.tar.gz --repo 0xNyk/solwhy
+gh attestation verify solwhy-v0.2.0-<target>.tar.gz --repo 0xNyk/solwhy
 ```
 
 The library is [`solwhy-core`](https://crates.io/crates/solwhy-core) if you want to embed the explainer.
@@ -70,9 +70,11 @@ solwhy <signature> --resim         ...and re-simulate it against current state
 solwhy sim <tx|file|->             simulate a legacy, v0 or v1 transaction (base64/base58) and explain it
 solwhy sim <tx> --resim            ...and measure the compute it really needs
 solwhy file <getTransaction.json>  explain a saved RPC response, offline
+solwhy batch [<list>|-]            explain signatures in order as JSON Lines
 solwhy mcp                         run as an MCP server for coding agents
 solwhy err <program> <code>        look up an error code (decimal or 0x hex)
 solwhy catalog gen <program>       build a catalog from a program's on-chain IDL
+solwhy catalog gen --idl <file>    build a catalog from local IDL JSON, offline
 solwhy catalog lint [dir]          validate catalog files
 solwhy catalog list                list programs with built-in catalogs
 ```
@@ -82,6 +84,21 @@ Flags can go before or after the subcommand. Output flags: `--json` (schema `sol
 RPC: `--rpc <url|mainnet|devnet|localhost>`, else `$SOLANA_RPC_URL`, else the Solana CLI config, else public mainnet-beta. Only the scheme and host of the URL are ever printed, so API keys in the URL stay out of output.
 
 Exit codes: `0` the transaction succeeded, `10` it failed and was explained, `11` it failed and the cause is unknown, `12` the signature is not on chain at that RPC (it never landed, or has not yet), `2` usage or RPC error. With `--json`, errors print a `solwhy.error.v1` object on stdout instead of a report. A bot can branch on these without parsing output. `solwhy err` exits `11` when the code is not found, and `solwhy catalog lint` exits `1` when a catalog is invalid.
+
+## Batch diagnostics
+
+```sh
+solwhy batch signatures.txt --summary > results.jsonl 2> summary.json
+solwhy batch --files --summary < saved-response-paths.txt > results.jsonl 2> summary.json
+```
+
+Supply one signature or saved `getTransaction` JSON path per line. Use `-` or omit the input to read stdin. Blank lines are skipped, duplicates are processed in order, and saved paths resolve relative to the working directory. Signature mode looks up each transaction sequentially. File mode runs offline. Both accept repeatable `--catalog <dir>` flags.
+
+Each stdout line is a `solwhy.batch.item.v1` object with the input, its original line number, an outcome (`success`, `explained`, `unknown`, `unavailable`, or `error`), and either a report or a structured error. Batch continues after per-item errors and exits `2` if any input or RPC call errors while fetching a transaction. An unavailable transaction has its own outcome, even when its status probe fails. A completed batch with only reports and unavailable transactions exits `0`.
+
+`--summary` writes one `solwhy.batch.summary.v1` object to stderr with the total number of inputs and counts by outcome, failure class, and originating program ID. Program counts use the top-level program when no CPI origin is available and omit failures with no identified program.
+
+[Generate and load a private catalog](docs/private-catalogs.md) to decode custom errors from your own programs.
 
 ## How decoding works
 
@@ -142,16 +159,8 @@ A held-out check, run on 2026-12-10 against 80 fresh failures that were not in t
 
 ## Library
 
-`solwhy-core` is the same engine without the CLI:
+`solwhy-core` is the same engine without the CLI. See the [offline embedding guide](docs/embedding.md) to reuse transaction data or simulation results you already have.
 
-```rust
-use solwhy_core::{Catalogs, Explainer, TxInput, rpc::Rpc};
-
-let rpc = Rpc::new("https://api.mainnet-beta.solana.com");
-let tx = TxInput::from_get_transaction(sig, &rpc.get_transaction(sig)?)?;
-let catalogs = Catalogs::embedded();
-let report = Explainer::new(&catalogs).explain(&tx);
-```
 
 ## Contributing
 

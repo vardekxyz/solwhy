@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- `solwhy batch` processes signatures or saved RPC response paths from stdin or a file. It emits one JSON line per input and can summarize outcomes, failure classes, and originating programs.
+- `solwhy catalog gen --idl` generates a private catalog from local IDL JSON. The private-catalog guide also covers converting Rust error enums.
+- The offline embedding guide and runnable example show how to explain an existing transaction response or simulation result with `solwhy-core`.
+
 ## 0.1.2
 
 - A signature the RPC has no transaction for now exits `12`. A `getSignatureStatuses` check separates four cases, each with its own fix: it never landed (dropped, or its blockhash expired), it is only `processed` so far, it landed but this RPC keeps no history that far back, or the status check failed too.

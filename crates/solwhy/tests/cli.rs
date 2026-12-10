@@ -931,3 +931,99 @@ fn err_alias_refuses_to_guess_between_two_programs() {
     ]));
     assert_eq!(v["found"], false, "{v}");
 }
+
+#[test]
+fn catalog_gen_local_idl_writes_a_private_catalog_offline() {
+    let dir = TempDir::new("local-idl");
+    let idl = dir.file(
+        "private.json",
+        r#"{
+            "address":"Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS",
+            "name":"private_bot",
+            "errors":[{"code":6007,"name":"StaleSlot","msg":"old quote slot"}]
+        }"#,
+    );
+    let output = PathBuf::from(&dir.path()).join("private.toml");
+    let o = solwhy(&[
+        "catalog",
+        "gen",
+        "--idl",
+        &idl,
+        "--output",
+        output.to_str().unwrap(),
+    ]);
+    assert_eq!(code(&o), 0, "{}", text(&o.stderr));
+    let catalog = fs::read_to_string(&output).unwrap();
+    assert!(catalog.contains("name = \"StaleSlot\""));
+    assert!(catalog.contains("source = \"local IDL\""));
+    assert!(!catalog.contains(&idl));
+    let lint = solwhy(&["catalog", "lint", &dir.path()]);
+    assert_eq!(code(&lint), 0, "{}", text(&lint.stderr));
+}
+
+#[test]
+fn catalog_gen_local_idl_requires_a_program_when_idl_omits_one() {
+    let dir = TempDir::new("local-idl-no-program");
+    let idl = dir.file(
+        "private.json",
+        r#"{"name":"private_bot","errors":[{"code":7,"name":"Abort"}]}"#,
+    );
+    let o = solwhy(&["catalog", "gen", "--idl", &idl]);
+    assert_eq!(code(&o), 2);
+    assert!(text(&o.stderr).contains("has no program address"));
+}
+
+#[test]
+fn batch_files_stream_results_and_summarize_origin() {
+    let slippage = slippage_fixture();
+    let unknown = unknown_fixture();
+    let mut child = Command::new(env!("CARGO_BIN_EXE_solwhy"))
+        .args([
+            "batch",
+            "--files",
+            "--summary",
+            "--rpc",
+            "http://127.0.0.1:1",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .stderr(Stdio::piped())
+        .spawn()
+        .unwrap();
+    writeln!(
+        child.stdin.take().unwrap(),
+        "{}\n\nmissing.json\n{}\n{}",
+        slippage.display(),
+        unknown.display(),
+        slippage.display(),
+    )
+    .unwrap();
+    let o = child.wait_with_output().unwrap();
+    assert_eq!(code(&o), 2);
+    let items: Vec<Value> = text(&o.stdout)
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(items.len(), 4);
+    assert_eq!(items[0]["schema"], "solwhy.batch.item.v1");
+    assert_eq!(items[0]["line"], 1);
+    assert_eq!(items[0]["outcome"], "explained");
+    assert_eq!(items[0]["report"]["failure"]["class"], "slippage");
+    assert_eq!(items[1]["line"], 3);
+    assert_eq!(items[1]["outcome"], "error");
+    assert_eq!(items[1]["error"]["schema"], "solwhy.error.v1");
+    assert_eq!(items[2]["outcome"], "unknown");
+    assert_eq!(items[3]["report"], items[0]["report"]);
+    let summary: Value = serde_json::from_slice(&o.stderr).unwrap();
+    assert_eq!(summary["schema"], "solwhy.batch.summary.v1");
+    assert_eq!(summary["total"], 4);
+    assert_eq!(
+        summary["outcomes"],
+        json!({"error": 1, "unknown": 1, "explained": 2})
+    );
+    assert_eq!(summary["classes"], json!({"unknown": 1, "slippage": 2}));
+    let origin = items[0]["report"]["failure"]["origin"]["id"]
+        .as_str()
+        .unwrap();
+    assert_eq!(summary["programs"][origin], 2);
+}

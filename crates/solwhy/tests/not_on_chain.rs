@@ -167,3 +167,33 @@ fn usage_errors_are_json_with_json_flag() {
     assert_eq!(o.status.code(), Some(0));
     assert!(String::from_utf8_lossy(&o.stdout).contains("Usage"));
 }
+
+#[test]
+fn batch_signature_counts_unavailable_and_keeps_streaming() {
+    let url = mock_rpc(Some(Value::Null));
+    let mut child = Command::new(env!("CARGO_BIN_EXE_solwhy"))
+        .args(["batch", "-", "--summary", "--no-idl", "--rpc", &url])
+        .stdin(std::process::Stdio::piped())
+        .stdout(std::process::Stdio::piped())
+        .stderr(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    writeln!(child.stdin.take().unwrap(), "{SIG}\n{SIG}").unwrap();
+    let o = child.wait_with_output().unwrap();
+    assert_eq!(o.status.code(), Some(0));
+    let rows = String::from_utf8(o.stdout).unwrap();
+    let items: Vec<Value> = rows
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(items.len(), 2);
+    for (index, item) in items.iter().enumerate() {
+        assert_eq!(item["line"], index + 1);
+        assert_eq!(item["input"], SIG);
+        assert_eq!(item["outcome"], "unavailable");
+        assert_eq!(item["error"]["error"]["kind"], "not_on_chain");
+    }
+    let summary: Value = serde_json::from_slice(&o.stderr).unwrap();
+    assert_eq!(summary["outcomes"], json!({"unavailable": 2}));
+    assert_eq!(summary["classes"], json!({}));
+}

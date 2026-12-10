@@ -1,10 +1,12 @@
 //! solwhy: why did my Solana transaction fail?
 
+mod batch;
 mod mcp;
 mod ops;
+mod private_catalog;
 mod render;
 
-use std::io::Read;
+use std::io::{Read, Write};
 use std::path::PathBuf;
 use std::process::ExitCode;
 
@@ -83,6 +85,8 @@ enum Cmd {
     File { path: PathBuf },
     /// Look up a program's custom error code (decimal or 0x hex).
     Err { program: String, code: String },
+    /// Explain signatures or saved responses in input order as JSON Lines.
+    Batch(batch::Batch),
     /// Catalog tools.
     #[command(subcommand)]
     Catalog(CatalogCmd),
@@ -92,8 +96,21 @@ enum Cmd {
 enum CatalogCmd {
     /// Validate catalog TOML files (defaults to the built-in set).
     Lint { dirs: Vec<PathBuf> },
-    /// Generate a catalog from a program's on-chain IDL and print it as TOML.
-    Gen { program: String },
+    /// Generate a TOML catalog from an on-chain or local IDL.
+    Gen {
+        /// Program address for an on-chain lookup.
+        #[arg(required_unless_present = "idl", conflicts_with = "idl")]
+        program: Option<String>,
+        /// Read this IDL JSON file offline.
+        #[arg(long)]
+        idl: Option<PathBuf>,
+        /// Program address for a local IDL, if missing from the JSON.
+        #[arg(long = "program", requires = "idl")]
+        program_id: Option<String>,
+        /// Write to a new file instead of stdout.
+        #[arg(long)]
+        output: Option<PathBuf>,
+    },
     /// List programs with built-in catalogs.
     List,
 }
@@ -123,20 +140,7 @@ fn main() -> ExitCode {
         Err(e) => {
             let missing = e.downcast_ref::<ops::NotOnChain>();
             if json {
-                let err = match missing {
-                    Some(m) => serde_json::json!({
-                        "kind": m.kind(),
-                        "signature": m.signature,
-                        "status": m.status(),
-                        "message": m.to_string().lines().next().unwrap_or_default(),
-                        "fix": m.fix(),
-                    }),
-                    None => serde_json::json!({"kind": "error", "message": format!("{e:#}")}),
-                };
-                println!(
-                    "{}",
-                    serde_json::json!({"schema": "solwhy.error.v1", "error": err})
-                );
+                println!("{}", ops::error_json(&e));
             } else {
                 eprintln!("solwhy: {e:#}");
             }
@@ -161,6 +165,12 @@ fn run(cli: Cli) -> Result<u8> {
         Some(Cmd::Mcp) => mcp::serve(&o),
         Some(_) if cli.resim => {
             bail!("--resim works with a signature or `sim`, not with this command")
+        }
+        Some(Cmd::Batch(args)) => {
+            if out.md {
+                bail!("batch always writes JSON Lines");
+            }
+            batch::run(args, &o)
         }
         Some(Cmd::File { path }) => {
             let v: Value =
@@ -277,14 +287,32 @@ fn catalog_cmd(c: CatalogCmd, out: &Output) -> Result<u8> {
             }
             Ok(if bad == 0 { 0 } else { 1 })
         }
-        CatalogCmd::Gen { program } => {
-            let rpc = Rpc::new(rpc_url(&out.rpc));
-            let f = idl::fetch(&rpc, &program)?.with_context(|| format!("no on-chain IDL found for {program} (checked Program Metadata and the legacy Anchor IDL account)"))?;
-            let cat = idl::catalog_from_idl(&program, &f);
-            if cat.errors.is_empty() {
-                bail!("the IDL at {} has no errors section", f.address);
+        CatalogCmd::Gen {
+            program,
+            idl: path,
+            program_id,
+            output,
+        } => {
+            let cat = if let Some(path) = path {
+                private_catalog::from_idl(&path, program_id.as_deref())?
+            } else {
+                let program = program.context("missing program address")?;
+                let rpc = Rpc::new(rpc_url(&out.rpc));
+                let f = idl::fetch(&rpc, &program)?.with_context(|| format!("no on-chain IDL found for {program} (checked Program Metadata and the legacy Anchor IDL account)"))?;
+                let cat = idl::catalog_from_idl(&program, &f);
+                if cat.errors.is_empty() {
+                    bail!("the IDL at {} has no errors section", f.address);
+                }
+                cat
+            };
+            let text = toml::to_string(&cat)?;
+            if let Some(output) = output {
+                std::fs::File::create_new(&output)
+                    .with_context(|| format!("creating {}", output.display()))?
+                    .write_all(text.as_bytes())?;
+            } else {
+                print!("{text}");
             }
-            print!("{}", toml::to_string(&cat)?);
             Ok(0)
         }
         CatalogCmd::List => {

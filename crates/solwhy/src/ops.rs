@@ -77,7 +77,7 @@ static IDL_CACHE: Mutex<BTreeMap<(String, String), Option<catalog::CatalogFile>>
     Mutex::new(BTreeMap::new());
 const IDL_CACHE_MAX: usize = 512;
 
-fn idl_lookup(rpc: &Rpc) -> impl Fn(&str) -> Option<catalog::CatalogFile> + '_ {
+pub(crate) fn idl_lookup(rpc: &Rpc) -> impl Fn(&str) -> Option<catalog::CatalogFile> + '_ {
     move |p: &str| {
         let key = (rpc.host(), p.to_string());
         if let Some(hit) = IDL_CACHE.lock().ok().and_then(|c| c.get(&key).cloned()) {
@@ -104,6 +104,20 @@ pub fn report_json(report: &Report, rs: Option<&Resim>) -> Result<Value> {
         v["resim"] = serde_json::to_value(r)?;
     }
     Ok(v)
+}
+
+pub fn error_json(error: &anyhow::Error) -> Value {
+    let error = match error.downcast_ref::<NotOnChain>() {
+        Some(m) => json!({
+            "kind": m.kind(),
+            "signature": m.signature,
+            "status": m.status(),
+            "message": m.to_string().lines().next().unwrap_or_default(),
+            "fix": m.fix(),
+        }),
+        None => json!({"kind": "error", "message": format!("{error:#}")}),
+    };
+    json!({"schema": "solwhy.error.v1", "error": error})
 }
 
 pub fn is_signature(s: &str) -> bool {
@@ -200,6 +214,27 @@ pub fn explain_signature(sig: &str, do_resim: bool, o: &Opts) -> Result<(Report,
     if !o.no_idl {
         ex = ex.with_idl(&lookup);
     }
+    let tx = fetch_valid_signature(sig, &rpc)?;
+    let report = ex.explain(&tx);
+    let rs = if do_resim {
+        let bytes = rpc
+            .get_transaction_bytes(sig)
+            .context("fetching raw transaction for re-simulation")?;
+        Some(resim::resimulate(&rpc, &ex, &bytes).context("re-simulating")?)
+    } else {
+        None
+    };
+    Ok((report, rs))
+}
+
+pub fn fetch_signature(sig: &str, rpc: &Rpc) -> Result<TxInput> {
+    if !is_signature(sig) {
+        bail!("`{sig}` is not a transaction signature (expected 64 bytes of base58)");
+    }
+    fetch_valid_signature(sig, rpc)
+}
+
+fn fetch_valid_signature(sig: &str, rpc: &Rpc) -> Result<TxInput> {
     let v = match rpc.get_transaction(sig) {
         Ok(v) => v,
         Err(RpcError::NotFound(_)) => {
@@ -219,17 +254,7 @@ pub fn explain_signature(sig: &str, do_resim: bool, o: &Opts) -> Result<(Report,
         }
         Err(e) => return Err(e).with_context(|| format!("fetching {sig} from {}", rpc.host())),
     };
-    let tx = TxInput::from_get_transaction(sig, &v)?;
-    let report = ex.explain(&tx);
-    let rs = if do_resim {
-        let bytes = rpc
-            .get_transaction_bytes(sig)
-            .context("fetching raw transaction for re-simulation")?;
-        Some(resim::resimulate(&rpc, &ex, &bytes).context("re-simulating")?)
-    } else {
-        None
-    };
-    Ok((report, rs))
+    Ok(TxInput::from_get_transaction(sig, &v)?)
 }
 
 /// Simulate serialized transaction text (base64 or base58) and explain it.
@@ -265,31 +290,28 @@ pub fn explain_sim(text: &str, do_resim: bool, o: &Opts) -> Result<(Report, Opti
 
 /// Explain a saved getTransaction JSON response, offline.
 pub fn explain_json(v: &Value, o: &Opts) -> Result<Report> {
-    // Accept a bare getTransaction result, a JSON-RPC envelope, or a solwhy fixture.
-    let (tx, sig) = if let Some(t) = v.get("getTransaction") {
-        (
-            t.clone(),
-            v.get("signature")
-                .and_then(Value::as_str)
-                .unwrap_or("")
-                .to_string(),
-        )
-    } else if let Some(t) = v.get("result") {
-        (t.clone(), String::new())
-    } else {
-        (v.clone(), String::new())
-    };
-    let sig = if sig.is_empty() {
-        tx.pointer("/transaction/signatures/0")
-            .and_then(Value::as_str)
-            .unwrap_or("")
-            .to_string()
-    } else {
-        sig
-    };
     let catalogs = load_catalogs(&o.catalogs)?;
     let ex = Explainer::new(&catalogs);
-    Ok(ex.explain(&TxInput::from_get_transaction(&sig, &tx)?))
+    explain_saved(v, &ex)
+}
+
+pub fn explain_saved(v: &Value, ex: &Explainer<'_>) -> Result<Report> {
+    // Accept a bare getTransaction result, a JSON-RPC envelope, or a solwhy fixture.
+    let tx = v
+        .get("getTransaction")
+        .or_else(|| v.get("result"))
+        .unwrap_or(v);
+    let sig = v
+        .get("getTransaction")
+        .and_then(|_| v.get("signature"))
+        .and_then(Value::as_str)
+        .filter(|s| !s.is_empty())
+        .or_else(|| {
+            tx.pointer("/transaction/signatures/0")
+                .and_then(Value::as_str)
+        })
+        .unwrap_or("");
+    Ok(ex.explain(&TxInput::from_get_transaction(sig, tx)?))
 }
 
 pub fn parse_code(s: &str) -> Result<u32> {
