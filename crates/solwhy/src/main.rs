@@ -1,6 +1,7 @@
 //! solwhy: why did my Solana transaction fail?
 
 mod batch;
+mod jito;
 mod mcp;
 mod ops;
 mod private_catalog;
@@ -87,6 +88,9 @@ enum Cmd {
     Err { program: String, code: String },
     /// Explain signatures or saved responses in input order as JSON Lines.
     Batch(batch::Batch),
+    /// Look up Jito bundle status or explain captured evidence.
+    #[command(subcommand)]
+    Jito(jito::Command),
     /// Catalog tools.
     #[command(subcommand)]
     Catalog(CatalogCmd),
@@ -171,6 +175,12 @@ fn run(cli: Cli) -> Result<u8> {
                 bail!("batch always writes JSON Lines");
             }
             batch::run(args, &o)
+        }
+        Some(Cmd::Jito(command)) => {
+            if out.md {
+                bail!("jito commands write JSON");
+            }
+            jito::run(command, &o)
         }
         Some(Cmd::File { path }) => {
             let v: Value =

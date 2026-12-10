@@ -54,10 +54,10 @@ $ solwhy sim tx.b64 --resim
 cargo install solwhy
 ```
 
-Needs Rust 1.85 or newer. Prebuilt binaries for macOS, Linux and Windows are also on [Releases](https://github.com/0xNyk/solwhy/releases). Each comes with a SHA-256 checksum and a GitHub build-provenance attestation:
+Needs Rust 1.85 or newer. Prebuilt binaries for macOS, Linux and Windows are also on [Releases](https://github.com/vardekxyz/solwhy/releases). Each comes with a SHA-256 checksum and a GitHub build-provenance attestation:
 
 ```
-gh attestation verify solwhy-v0.2.0-<target>.tar.gz --repo 0xNyk/solwhy
+gh attestation verify solwhy-v0.3.0-<target>.tar.gz --repo vardekxyz/solwhy
 ```
 
 The library is [`solwhy-core`](https://crates.io/crates/solwhy-core) if you want to embed the explainer.
@@ -71,6 +71,8 @@ solwhy sim <tx|file|->             simulate a legacy, v0 or v1 transaction (base
 solwhy sim <tx> --resim            ...and measure the compute it really needs
 solwhy file <getTransaction.json>  explain a saved RPC response, offline
 solwhy batch [<list>|-]            explain signatures in order as JSON Lines
+solwhy jito status <bundle-id>     read Jito's in-flight and landed bundle status
+solwhy jito import <file|->        explain saved Jito evidence offline
 solwhy mcp                         run as an MCP server for coding agents
 solwhy err <program> <code>        look up an error code (decimal or 0x hex)
 solwhy catalog gen <program>       build a catalog from a program's on-chain IDL
@@ -99,6 +101,17 @@ Each stdout line is a `solwhy.batch.item.v1` object with the input, its original
 `--summary` writes one `solwhy.batch.summary.v1` object to stderr with the total number of inputs and counts by outcome, failure class, and originating program ID. Program counts use the top-level program when no CPI origin is available and omit failures with no identified program.
 
 [Generate and load a private catalog](docs/private-catalogs.md) to decode custom errors from your own programs.
+
+## Jito bundles
+
+```sh
+solwhy jito status "$BUNDLE_ID"
+solwhy jito import evidence.json --catalog bot-catalogs
+```
+
+Bundle status shows what Jito observed. To diagnose a rejection or an execution
+failure, import a captured submit response, Searcher result, or bundle simulation.
+See the [Jito evidence format](docs/jito.md).
 
 ## How decoding works
 

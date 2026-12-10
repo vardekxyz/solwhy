@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.0
+
+- `solwhy jito status` reads Jito's recent in-flight and landed bundle status. The report preserves both observations without inferring a rejection reason.
+- `solwhy jito import` explains saved submit responses, Searcher result events, and bundle simulations offline. It can use private catalogs to decode structured transaction failures.
+
 ## 0.2.0
 
 - `solwhy batch` processes signatures or saved RPC response paths from stdin or a file. It emits one JSON line per input and can summarize outcomes, failure classes, and originating programs.

@@ -10,7 +10,7 @@ description: >-
   sending a transaction you built, or to name a program error code. Read-only:
   it never signs or sends.
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
 ---
 
 # solwhy
@@ -20,7 +20,7 @@ runtime logs, finds the instruction that actually failed (even deep in a CPI
 chain), decodes the error from built-in catalogs, the program's on-chain IDL,
 or Anchor error logs, and prints a fix. It never signs or sends anything.
 
-Install: `cargo install solwhy`, or a binary from https://github.com/0xNyk/solwhy/releases.
+Install: `cargo install solwhy`, or a binary from https://github.com/vardekxyz/solwhy/releases.
 Check: `solwhy --version`.
 
 ## Which command
@@ -42,6 +42,10 @@ fetch errors and continues processing subsequent entries.
 For a private IDL, run `solwhy catalog gen --idl program.json --output catalog/program.toml`
 with an existing output directory. Add `--program <id>` when the address is absent.
 Use `solwhy catalog lint catalog` to validate it and `--catalog catalog` when decoding.
+
+For Jito bundles, use `solwhy jito status <bundle-id>` for recent in-flight and
+landed observations. Use `solwhy jito import <file|->` to explain captured submit
+responses, Searcher events, or bundle simulations offline.
 
 Flags work anywhere on the line. `--rpc <url|mainnet|devnet|localhost>` picks the
 cluster (default: `$SOLANA_RPC_URL`, then the Solana CLI config, then mainnet).
