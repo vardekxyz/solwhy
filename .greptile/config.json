@@ -1,0 +1,4 @@
+{
+  "strictness": 2,
+  "ignorePatterns": "**/*.lock\n**/package-lock.json\n**/pnpm-lock.yaml\n**/yarn.lock\n**/node_modules/**\n**/dist/**\n**/build/**\n**/coverage/**\n**/generated/**\n**/*.generated.*\n**/fixtures/**\n**/target/**"
+}
